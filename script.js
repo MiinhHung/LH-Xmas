@@ -10,17 +10,18 @@
      nick: biệt danh (hiện to), full: tên thật
      nose: vị trí cái mũi đỏ trong ảnh (% ngang, % dọc)
      ---------------------------------------------------------- */
+  // Thứ tự = thứ tự ảnh tl-1 … tl-5. lead: true → tuần lộc đầu đàn (đi đầu xe trượt, có huy hiệu)
   const TEAM = [
-    { nick: "Trựn", full: "Trượng", role: "Rudolph mũi đỏ dẫn đường", color: "#ff5a6e", img: "img/team/tl-1.webp", nose: [43.7, 66.2],
+    { nick: "Trựn", full: "Trượng", role: "Rudolph mũi đỏ soi đường", color: "#ff5a6e", img: "img/team/tl-1.webp", nose: [43.7, 66.2],
       wish: "Mũi em đỏ để soi đường cho cả xe. Chúc mỗi người nhà LightHuman cũng là một ngọn đèn nhỏ: tự sáng, và soi đường cho người bên cạnh." },
-    { nick: "Hùm", full: "Hùng", role: "Thợ thắp đèn LightHuman", color: "#ffd27a", img: "img/team/tl-2.webp", nose: [49.2, 66.0],
-      wish: "Light là ánh sáng, Human là con người. Chúc Anh, Chị, Em năm 2027 sáng như đèn Noel mà không bao giờ hết pin!" },
-    { nick: "Fuc", full: "Phúc", role: "Đại sứ chữ Phúc", color: "#3ee08f", img: "img/team/tl-3.webp", nose: [46.7, 70.3],
-      wish: "Tên em là Phúc nên em xin gửi đúng chữ Phúc: chúc cả nhà Noel an lành, năm mới hạnh phúc đầy ắp như túi quà ông già Noel." },
-    { nick: "Bống", full: "Bảo", role: "Người giữ kho báu", color: "#6fd2ff", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
-      wish: "Bảo là báu vật. Mà ở LightHuman, báu vật lớn nhất chính là con người. Chúc mọi người luôn được trân quý, được lắng nghe và được thương." },
-    { nick: "Kẹt", full: "Kiệt", role: "Chuyên gia gỡ kẹt", color: "#c39bff", img: "img/team/tl-5.webp", nose: [57.5, 67.4],
+    { nick: "Kẹt", full: "Kiệt", role: "Chuyên gia gỡ kẹt", color: "#c39bff", img: "img/team/tl-2.webp", nose: [49.2, 66.0],
       wish: "Chúc năm mới không kẹt xe, không kẹt deadline, không kẹt tiền. Chỉ được kẹt mãi trong tình thương của nhà LightHuman thôi!" },
+    { nick: "Bống", full: "Bảo", role: "Người giữ kho báu", color: "#6fd2ff", img: "img/team/tl-3.webp", nose: [46.7, 70.3],
+      wish: "Bảo là báu vật. Mà ở LightHuman, báu vật lớn nhất chính là con người. Chúc mọi người luôn được trân quý, được lắng nghe và được thương." },
+    { nick: "Hùm", full: "Hùng", role: "Tuần lộc đầu đàn", lead: true, color: "#ffd27a", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
+      wish: "Năm nay làm lead, mình hiểu ra: xe trượt đi xa không nhờ con tuần lộc đầu đàn, mà nhờ cả đàn cùng kéo về một hướng. Cảm ơn Anh, Chị, Em đã luôn chung tay như thế. Chúc nhà LightHuman một mùa Noel thật ấm, và năm 2027 mình lại cùng nhau đi thật xa!" },
+    { nick: "Fuc", full: "Phúc", role: "Đại sứ chữ Phúc", color: "#3ee08f", img: "img/team/tl-5.webp", nose: [57.5, 67.4],
+      wish: "Tên em là Phúc nên em xin gửi đúng chữ Phúc: chúc cả nhà Noel an lành, năm mới hạnh phúc đầy ắp như túi quà ông già Noel." },
   ];
 
   // Thứ tự treo trên cây thông: [x, y] trong khung 300×380. Hùm ở trên cùng.
@@ -420,7 +421,9 @@
     </svg>`;
 
   // Xe trượt: tuần lộc #1 dẫn đầu (bên phải ngoài cùng)
-  $("#deers").innerHTML = TEAM.map((m, i) => ({ m, i })).reverse().map(({ m, i }) => `
+  // tuần lộc đầu đàn đứng ngoài cùng bên phải (đi đầu), các bạn còn lại theo sau
+  const sleighOrder = TEAM.map((m, i) => ({ m, i })).sort((a, b) => (b.m.lead ? 1 : 0) - (a.m.lead ? 1 : 0));
+  $("#deers").innerHTML = sleighOrder.reverse().map(({ m, i }) => `
     <span class="deer" style="--i:${i}">
       ${DEER_SVG}
       <span class="deer__head"><img src="${m.img}" alt="" decoding="async" /><i class="nose-glow" style="left:${m.nose[0]}%;top:${m.nose[1]}%"></i></span>
@@ -428,8 +431,9 @@
 
   // Thẻ điểm danh
   $("#rail").innerHTML = TEAM.map((m, i) => `
-    <article class="card" style="--c:${m.color}" data-i="${i}">
+    <article class="card${m.lead ? " card--lead" : ""}" style="--c:${m.color}" data-i="${i}">
       <span class="card__no">0${i + 1} / 0${TEAM.length}</span>
+      ${m.lead ? `<span class="card__badge">${icon("crown")} Lead team</span>` : ""}
       <div class="card__face">
         <img src="${m.img}" alt="${m.full} (${m.nick}) đội mũ Noel, gắn sừng và mũi đỏ tuần lộc" decoding="async" />
         <button class="nose" type="button" style="left:${m.nose[0]}%;top:${m.nose[1]}%" aria-label="Bấm vào mũi của ${m.nick}"></button>
