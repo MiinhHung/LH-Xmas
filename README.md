@@ -15,7 +15,11 @@ Trang chúc Giáng sinh 2026 của **Team Ma Cà Tưng** gửi Anh, Chị, Em nh
 Easter egg: gõ `hohoho` để mưa quà · lắc điện thoại · chạm chỗ trống để tuyết bung.
 
 ## Sửa tên / lời chúc
-Mở `script.js`, sửa mảng `TEAM` (tên, biệt danh, lời chúc, màu) và `FORTUNES` (các lời dự báo) ở đầu file.
+Mở `script.js`, phần đầu file:
+- `TEAM`: biệt danh (`nick`), tên thật (`full`), chức danh vui, lời chúc, màu
+- `ORN_POS`: vị trí treo quả châu của từng người trên cây thông
+- `VOUCHER`: bật/tắt phiếu quà và tên món quà (mặc định "1 cây kẹo mút + 1 gói snack"). Mỗi máy chỉ có 1 phiếu, lưu trong trình duyệt
+- `FORTUNES`: các lời dự báo 2027 (kèm tên icon Phosphor)
 Nội dung lá thư nằm trong `index.html` (tìm `paper__body`).
 
 ## Chạy thử

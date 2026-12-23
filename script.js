@@ -7,43 +7,73 @@
 
   /* ----------------------------------------------------------
      1. DỮ LIỆU — sửa tên / lời chúc ở đây
+     nick: biệt danh (hiện to), full: tên thật
      nose: vị trí cái mũi đỏ trong ảnh (% ngang, % dọc)
      ---------------------------------------------------------- */
   const TEAM = [
-    { name: "Tuần lộc #1", role: "Rudolph dẫn đường", color: "#ff5a6e", img: "img/team/tl-1.webp", nose: [43.7, 66.2],
-      wish: "Chúc Anh, Chị, Em năm mới lúc nào cũng sáng suốt như cái mũi của em: đi đâu cũng thấy đường, làm gì cũng tới đích!" },
-    { name: "Tuần lộc #2", role: "Chuyên gia chạy deadline", color: "#ffd27a", img: "img/team/tl-2.webp", nose: [49.2, 66.0],
-      wish: "Chúc mọi người deadline đi chậm, lương thưởng về nhanh, Noel nào cũng được về sớm!" },
-    { name: "Tuần lộc #3", role: "Trưởng ban kéo quà", color: "#3ee08f", img: "img/team/tl-3.webp", nose: [46.7, 70.3],
-      wish: "Chúc nhà mình nhận quà nhiều tới mức xe trượt chở không nổi, ông già Noel phải thuê thêm tuần lộc!" },
-    { name: "Tuần lộc #4", role: "Bộ trưởng giữ ấm", color: "#6fd2ff", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
-      wish: "Chúc cả nhà một mùa Noel thật ấm: ngoài trời lạnh bao nhiêu thì văn phòng mình ấm bấy nhiêu." },
-    { name: "Tuần lộc #5", role: "Đại sứ Ho Ho Ho", color: "#c39bff", img: "img/team/tl-5.webp", nose: [57.5, 67.4],
-      wish: "Chúc Anh, Chị, Em cười nhiều như ông già Noel: ho ho ho suốt cả năm 2027!" },
+    { nick: "Trựn", full: "Trượng", role: "Rudolph mũi đỏ dẫn đường", color: "#ff5a6e", img: "img/team/tl-1.webp", nose: [43.7, 66.2],
+      wish: "Mũi em đỏ để soi đường cho cả xe. Chúc mỗi người nhà LightHuman cũng là một ngọn đèn nhỏ: tự sáng, và soi đường cho người bên cạnh." },
+    { nick: "Hùm", full: "Hùng", role: "Thợ thắp đèn LightHuman", color: "#ffd27a", img: "img/team/tl-2.webp", nose: [49.2, 66.0],
+      wish: "Light là ánh sáng, Human là con người. Chúc Anh, Chị, Em năm 2027 sáng như đèn Noel mà không bao giờ hết pin!" },
+    { nick: "Fuc", full: "Phúc", role: "Đại sứ chữ Phúc", color: "#3ee08f", img: "img/team/tl-3.webp", nose: [46.7, 70.3],
+      wish: "Tên em là Phúc nên em xin gửi đúng chữ Phúc: chúc cả nhà Noel an lành, năm mới hạnh phúc đầy ắp như túi quà ông già Noel." },
+    { nick: "Bống", full: "Bảo", role: "Người giữ kho báu", color: "#6fd2ff", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
+      wish: "Bảo là báu vật. Mà ở LightHuman, báu vật lớn nhất chính là con người. Chúc mọi người luôn được trân quý, được lắng nghe và được thương." },
+    { nick: "Kẹt", full: "Kiệt", role: "Chuyên gia gỡ kẹt", color: "#c39bff", img: "img/team/tl-5.webp", nose: [57.5, 67.4],
+      wish: "Chúc năm mới không kẹt xe, không kẹt deadline, không kẹt tiền. Chỉ được kẹt mãi trong tình thương của nhà LightHuman thôi!" },
   ];
 
+  // Thứ tự treo trên cây thông: [x, y] trong khung 300×380. Hùm ở trên cùng.
+  const ORN_POS = { Trựn: [102, 176], Hùm: [150, 100], Fuc: [198, 176], Bống: [82, 266], Kẹt: [218, 266] };
+
+  // Phiếu quà: bật / tắt và sửa tên món quà ở đây
+  const VOUCHER = {
+    enabled: true,
+    gift: "1 cây kẹo mút + 1 gói snack",
+    how: "Chụp màn hình phiếu này rồi tìm team Ma Cà Tưng để nhận quà nha!",
+  };
+
+  // i: tên icon Phosphor (xem sprite trong index.html)
   const FORTUNES = [
-    "💸 2027: lương tăng, cân giảm. (Hoặc ngược lại, tùy ông già Noel.)",
-    "⏳ Deadline năm sau sẽ tự giác lùi lại 3 ngày cho bạn.",
-    "☀️ Mỗi sáng thứ Hai của bạn sẽ có vị y như chiều thứ Sáu.",
-    "🍀 Năm 2027 bạn gặp may 365 lần, chia đều mỗi ngày một lần.",
-    "👏 Sếp sẽ khen bạn rất nhiều. Có thể là khen thầm trong lòng.",
-    "🧋 Bạn sẽ uống trà sữa thả ga mà không tăng ký nào (bằng niềm tin).",
-    "🔋 Wifi chỗ nào cũng mạnh, pin điện thoại lúc nào cũng 100%.",
-    "🛵 Bạn sẽ tìm được chỗ để xe ngay lần đầu tiên, mỗi ngày.",
-    "⏱️ Họp sẽ ngắn hơn, cười sẽ nhiều hơn.",
-    "🎁 Một khoản thưởng bất ngờ đang trên đường tới, tuần lộc đang kéo.",
-    "😴 Năm mới bạn sẽ ngủ đủ 8 tiếng (cộng thêm 15 phút báo thức lại).",
-    "📸 Bạn sẽ là người lên hình đẹp nhất trong ảnh team cuối năm.",
-    "💌 Người ấy sẽ nhắn tin cho bạn trước. Nhiều lần.",
-    "🐞 Mọi bug bạn gặp đều tự hết sau khi khởi động lại máy.",
-    "📜 Ông già Noel đã ghi tên bạn vào danh sách “ngoan”, ký tên đóng dấu.",
-    "🏖️ Năm 2027 bạn sẽ được nghỉ phép đúng lúc trời đẹp nhất.",
-    "☕ Bạn sẽ có một năm nhẹ như tuyết, ấm như ly cacao.",
-    "🍰 Tủ lạnh công ty sẽ luôn có đồ ăn mỗi lúc bạn đói.",
-    "🧠 Bạn sẽ học thêm được một kỹ năng mới. Ví dụ: đọc vị sếp.",
-    "🚀 2027 là năm của bạn. Còn 2028 thì… để tính sau!",
+    { i: "lightbulb-filament", t: "Năm 2027 bạn sẽ là “Light” của mọi cuộc họp: vừa bước vào là sáng cả phòng." },
+    { i: "coins", t: "Lương tăng, thưởng tăng. Riêng cân nặng thì… tùy bạn quyết." },
+    { i: "hourglass", t: "Deadline năm sau sẽ biết điều, tự giác lùi lại 3 ngày cho bạn." },
+    { i: "users-three", t: "Bạn sẽ có thêm nhiều đồng đội “Human” xịn sò, làm gì cũng có người chung tay." },
+    { i: "heart", t: "Personnel Love: năm 2027 bạn được thương gấp đôi năm nay, có giấy tờ hẳn hoi." },
+    { i: "handshake", t: "Việc nào bạn nhận cũng “match” đúng người, đúng lúc, đúng ý." },
+    { i: "sun", t: "Mỗi sáng thứ Hai của bạn sẽ có vị y như chiều thứ Sáu." },
+    { i: "clover", t: "Bạn sẽ gặp may 365 lần, chia đều mỗi ngày một lần." },
+    { i: "battery-full", t: "Pin năng lượng của bạn luôn 100%, kể cả sau 5 cuộc họp liên tiếp." },
+    { i: "chat-circle-dots", t: "Tin nhắn công việc chỉ tới trong giờ hành chính. Không ai nhắn lúc 11 giờ đêm nữa." },
+    { i: "coffee", t: "Ly cà phê buổi sáng của bạn sẽ luôn ngon, và luôn có người rủ uống chung." },
+    { i: "bug", t: "Mọi lỗi bạn gặp đều tự hết sau khi khởi động lại máy." },
+    { i: "calendar-heart", t: "Bạn sẽ được nghỉ phép đúng lúc trời đẹp nhất năm." },
+    { i: "crown", t: "Sếp sẽ khen bạn rất nhiều. Có thể là khen thầm, nhưng mà nhiều." },
+    { i: "star", t: "Ông già Noel đã ghi tên bạn vào danh sách “ngoan”, ký tên đóng dấu." },
+    { i: "rocket-launch", t: "2027 là năm bạn cất cánh. Cần thì 5 chú tuần lộc kéo giùm." },
+    { i: "camera", t: "Bạn sẽ là người lên hình đẹp nhất trong ảnh tập thể cuối năm." },
+    { i: "smiley", t: "Bạn sẽ cười nhiều tới đau bụng, mà là đau bụng vì vui." },
+    { i: "moon-stars", t: "Năm mới bạn ngủ đủ 8 tiếng (cộng thêm 15 phút báo thức lại)." },
+    { i: "hand-heart", t: "Bạn là ánh sáng của ai đó mà chính bạn không hề biết. Cảm ơn vì đã ở đây!" },
   ];
+
+  /* Hình vẽ (SVG) cho hiệu ứng rơi: thay cho emoji */
+  const SPRITES = {
+    giftR: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="10" y="27" width="44" height="31" rx="4" fill="#d62839"/><rect x="6" y="19" width="52" height="11" rx="3" fill="#ff4d5e"/><rect x="28" y="19" width="8" height="39" fill="#ffd27a"/><path d="M32 19c-5-11-17-10-13-2 2 4 9 3 13 2zm0 0c5-11 17-10 13-2-2 4-9 3-13 2z" fill="#ffd27a"/><rect x="10" y="27" width="44" height="4" fill="#0002"/></svg>`,
+    giftG: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="10" y="27" width="44" height="31" rx="4" fill="#1f8a5a"/><rect x="6" y="19" width="52" height="11" rx="3" fill="#2fbf73"/><rect x="28" y="19" width="8" height="39" fill="#fff"/><path d="M32 19c-5-11-17-10-13-2 2 4 9 3 13 2zm0 0c5-11 17-10 13-2-2 4-9 3-13 2z" fill="#fff"/><rect x="10" y="27" width="44" height="4" fill="#0002"/></svg>`,
+    giftY: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="10" y="27" width="44" height="31" rx="4" fill="#e9a62a"/><rect x="6" y="19" width="52" height="11" rx="3" fill="#ffc94d"/><rect x="28" y="19" width="8" height="39" fill="#d62839"/><path d="M32 19c-5-11-17-10-13-2 2 4 9 3 13 2zm0 0c5-11 17-10 13-2-2 4-9 3-13 2z" fill="#d62839"/><rect x="10" y="27" width="44" height="4" fill="#0002"/></svg>`,
+    lolli: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="30" y="34" width="4.5" height="28" rx="2" fill="#f6efe2"/><circle cx="32" cy="24" r="19" fill="#ff5a8a"/><path d="M32 24a4 4 0 0 1 4 4a8 8 0 0 1-8 8a12 12 0 0 1-12-12A16 16 0 0 1 32 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" transform="rotate(30 32 24)"/><circle cx="32" cy="24" r="19" fill="none" stroke="#fff6" stroke-width="2"/><path d="M28 36l-7 6 2 3 9-5zM36 36l7 6-2 3-9-5z" fill="#3ee08f"/></svg>`,
+    cane: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M26 60V22a10 10 0 0 1 20 0v5" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M26 60V22a10 10 0 0 1 20 0v5" stroke="#e63946" stroke-width="9" fill="none" stroke-dasharray="5 6"/></svg>`,
+    star: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 4l8.2 17.6 19.3 2.3-14.2 13.2 3.8 19.1L32 46.6 14.9 56.2l3.8-19.1L4.5 23.9l19.3-2.3z" fill="#ffd27a" stroke="#fff2c4" stroke-width="2" stroke-linejoin="round"/><path d="M32 14l4 9 9 1" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
+    bell: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M14 46c4-4 4-10 4-18a14 14 0 0 1 28 0c0 8 0 14 4 18z" fill="#ffcf5a" stroke="#e0a43a" stroke-width="2"/><circle cx="32" cy="50" r="5" fill="#c98a1c"/><path d="M22 12c-6-6-12-2-8 2l8 2zm20 0c6-6 12-2 8 2l-8 2z" fill="#e63946"/><path d="M24 26c0-4 3-7 6-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
+    heart: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 56S6 41 6 22A13 13 0 0 1 32 16a13 13 0 0 1 26 6c0 19-26 34-26 34z" fill="#ff4d6d"/><path d="M16 20a6 6 0 0 1 7-5" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
+    flake: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#e8f4ff" stroke-width="4" stroke-linecap="round" fill="none"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/><path d="M26 10l6 6 6-6M26 54l6-6 6 6M11 27l8-2-2-8M53 37l-8 2 2 8M11 37l8 2-2 8M53 27l-8-2 2-8"/></g></svg>`,
+    orn: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="26" y="6" width="12" height="9" rx="2" fill="#ffd27a"/><circle cx="32" cy="38" r="22" fill="#6fd2ff"/><path d="M12 34q20 10 40 0" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/><circle cx="24" cy="30" r="5" fill="#fff" opacity=".6"/></svg>`,
+    ginger: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 4a10 10 0 0 1 9 14l12 4a5 5 0 0 1-2 9l-10-2 2 12 7 11a5 5 0 0 1-8 5l-10-11-10 11a5 5 0 0 1-8-5l7-11 2-12-10 2a5 5 0 0 1-2-9l12-4A10 10 0 0 1 32 4z" fill="#c07a3a"/><circle cx="28" cy="13" r="1.8" fill="#3a2108"/><circle cx="36" cy="13" r="1.8" fill="#3a2108"/><path d="M28 18q4 3 8 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="32" cy="30" r="2.2" fill="#e63946"/><circle cx="32" cy="38" r="2.2" fill="#3ee08f"/></svg>`,
+  };
+  const GIFT_SET = ["giftR", "giftG", "giftY", "lolli", "cane", "ginger", "star"];
+  const RAIN_SET = ["giftR", "giftG", "giftY", "lolli", "cane", "star", "bell", "flake", "orn", "ginger"];
+  const LOVE_SET = ["heart", "heart", "star"];
 
   /* ----------------------------------------------------------
      2. TIỆN ÍCH
@@ -53,6 +83,9 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+  const icon = (n, c = "") => `<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const SPRITE_IMG = {};
+  for (const [k, svg] of Object.entries(SPRITES)) { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); SPRITE_IMG[k] = im; }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouch = matchMedia("(pointer: coarse)").matches;
 
@@ -315,9 +348,9 @@
         else if (p.type === "flake") { c.lineWidth = 1.4; flake(p.x, p.y, p.size, p.rot); }
         else if (p.type === "confetti") {
           c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(1, Math.cos(p.rot * 2)); c.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); c.restore();
-        } else if (p.type === "emoji") {
-          c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.font = `${p.size}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
-          c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(p.e, 0, 0); c.restore();
+        } else if (p.type === "sprite") {
+          const img = SPRITE_IMG[p.e];
+          if (img && img.complete) { c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.drawImage(img, -p.size / 2, -p.size / 2, p.size, p.size); c.restore(); }
         }
       }
       c.globalAlpha = 1;
@@ -344,11 +377,11 @@
           add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: .18, drag: .975, decay: rand(.006, .012), size: rand(7, 12), type: "confetti", color: pick(COLORS), rot: rand(0, 6), vr: rand(-.3, .3) });
         }
       },
-      emojis(x, y, list, n = 10, spread = 4) {
-        for (let i = 0; i < n; i++) add({ x: x + rand(-20, 20), y, vx: rand(-spread, spread), vy: rand(-6, -2), g: .2, drag: .99, decay: .006, size: rand(20, 34), type: "emoji", e: pick(list), rot: rand(-.5, .5), vr: rand(-.06, .06) });
+      pop(x, y, list, n = 10, spread = 4) {
+        for (let i = 0; i < n; i++) add({ x: x + rand(-20, 20), y, vx: rand(-spread, spread), vy: rand(-7, -2.5), g: .2, drag: .99, decay: .006, size: rand(26, 42), type: "sprite", e: pick(list), rot: rand(-.5, .5), vr: rand(-.06, .06) });
       },
-      rain(list = ["🎁", "🎄", "⭐", "🦌", "🔔", "❄️", "🍬", "🎅"], n = 50) {
-        for (let i = 0; i < n; i++) add({ x: rand(0, W), y: rand(-H * .6, -20), vx: rand(-.6, .6), vy: rand(2, 5), g: .05, drag: .995, decay: .0025, size: rand(22, 40), type: "emoji", e: pick(list), rot: rand(-.5, .5), vr: rand(-.04, .04) });
+      rain(list = RAIN_SET, n = 50) {
+        for (let i = 0; i < n; i++) add({ x: rand(0, W), y: rand(-H * .6, -20), vx: rand(-.6, .6), vy: rand(2, 5), g: .05, drag: .995, decay: .0025, size: rand(28, 48), type: "sprite", e: pick(list), rot: rand(-.5, .5), vr: rand(-.04, .04) });
       },
     };
   })();
@@ -398,26 +431,28 @@
     <article class="card" style="--c:${m.color}" data-i="${i}">
       <span class="card__no">0${i + 1} / 0${TEAM.length}</span>
       <div class="card__face">
-        <img src="${m.img}" alt="${m.name} đội mũ Noel, gắn sừng và mũi đỏ tuần lộc" decoding="async" />
-        <button class="nose" type="button" style="left:${m.nose[0]}%;top:${m.nose[1]}%" aria-label="Bấm vào mũi của ${m.name}"></button>
+        <img src="${m.img}" alt="${m.full} (${m.nick}) đội mũ Noel, gắn sừng và mũi đỏ tuần lộc" decoding="async" />
+        <button class="nose" type="button" style="left:${m.nose[0]}%;top:${m.nose[1]}%" aria-label="Bấm vào mũi của ${m.nick}"></button>
       </div>
-      <h3 class="card__name">${m.name}</h3>
+      <h3 class="card__name">${m.nick}<small>${m.full}</small></h3>
       <p class="card__role">${m.role}</p>
       <p class="card__wish">“${m.wish}”</p>
     </article>`).join("");
   $("#dots").innerHTML = TEAM.map(() => "<i></i>").join("");
 
   // Quả châu
-  const ORN_POS = [[150, 96], [110, 168], [192, 160], [84, 262], [216, 254]];
-  $("#orns").innerHTML = TEAM.map((m, i) => `
-    <button class="orn" type="button" style="--c:${m.color};--i:${i};left:${ORN_POS[i][0] / 3}%;top:${ORN_POS[i][1] / 3.8}%" aria-label="Thắp quả châu của ${m.name}">
+  $("#orns").innerHTML = TEAM.map((m, i) => {
+    const [x, y] = ORN_POS[m.nick] || [150, 200];
+    return `
+    <button class="orn" type="button" style="--c:${m.color};--i:${i};left:${x / 3}%;top:${y / 3.8}%" aria-label="Thắp quả châu của ${m.nick}">
       <span class="orn__ball"><img src="${m.img}" alt="" decoding="async" /></span>
-    </button>`).join("");
+      <span class="orn__name">${m.nick}</span>
+    </button>`;
+  }).join("");
 
   // Mặt cả team ở thư & màn kết
-  const faces = TEAM.map((m, i) => `<img src="${m.img}" alt="" style="--i:${i}" decoding="async" />`).join("");
-  $("#paperFaces").innerHTML = faces;
-  $("#finaleFaces").innerHTML = faces;
+  $("#paperFaces").innerHTML = TEAM.map((m, i) => `<img src="${m.img}" alt="" style="--i:${i}" decoding="async" />`).join("");
+  $("#finaleFaces").innerHTML = TEAM.map((m, i) => `<figure style="--i:${i};--c:${m.color}"><img src="${m.img}" alt="" decoding="async" /><figcaption>${m.nick}</figcaption></figure>`).join("");
 
   // Đèn trên dây kim tuyến của cây thông
   (() => {
@@ -634,7 +669,7 @@
     gsap.timeline().fromTo(b, { scale: 0, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 0, duration: .5, ease: "back.out(2.5)" }).to(b, { scale: 0, opacity: 0, duration: .3, delay: 1.3 });
     gsap.fromTo(".deer__head", { rotation: 6 }, { keyframes: [{ rotation: -10 }, { rotation: 14 }, { rotation: 6 }], duration: .6, stagger: .06 });
     const r = $(".sleigh").getBoundingClientRect();
-    FX.emojis(r.left + r.width * .3, r.top + r.height * .4, ["🎁", "🎁", "🍬", "⭐", "🧸"], 12, 3);
+    FX.pop(r.left + r.width * .3, r.top + r.height * .4, GIFT_SET, 12, 3);
     FX.sparkle(r.left + r.width * .5, r.top + r.height * .3, 18);
   });
 
@@ -656,7 +691,8 @@
       onUpdate: (s) => setActive(Math.round(s.progress * (TEAM.length - 1))),
     },
   });
-  gsap.from([".roster__head > *", "#rail .card:first-child", "#dots"], {
+  gsap.from(["#rail"], { opacity: 0, duration: 1, scrollTrigger: { trigger: "#rosterTrack", start: "top 70%", toggleActions: "play none none reverse" } });
+  gsap.from([".roster__head > *", "#dots"], {
     y: 50, opacity: 0, duration: .9, stagger: .1, ease: "power3.out",
     scrollTrigger: { trigger: "#rosterTrack", start: "top 70%", toggleActions: "play none none reverse" },
   });
@@ -666,7 +702,7 @@
     const face = btn.closest(".card__face");
     gsap.fromTo(face, { scaleX: 1.12, scaleY: .88 }, { scaleX: 1, scaleY: 1, duration: .8, ease: "elastic.out(1.2, .3)" });
     const r = btn.getBoundingClientRect();
-    FX.emojis(r.left + r.width / 2, r.top, ["❤️", "💖", "✨", "🔴"], 7, 2.5);
+    FX.pop(r.left + r.width / 2, r.top, LOVE_SET, 7, 2.5);
     FX.sparkle(r.left + r.width / 2, r.top + r.height / 2, 14, ["#ff5a6e", "#ffb1ba", "#fff"]);
   }));
 
@@ -699,7 +735,7 @@
     gsap.fromTo(orn, { scale: 1.35 }, { scale: 1, duration: .9, ease: "elastic.out(1.2, .3)" });
     const r = orn.getBoundingClientRect();
     FX.sparkle(r.left + r.width / 2, r.top + r.height / 2, 20, ["#fff", TEAM[i].color, "#ffd27a"]);
-    treeStatus.innerHTML = `Đã thắp <b>${litCount}</b>/5 quả châu · ${TEAM[i].name} xin chào! 👋`;
+    treeStatus.innerHTML = `Đã thắp <b>${litCount}</b>/5 quả châu · ${icon("hand-heart", "ic--gold")} ${TEAM[i].nick} xin chào!`;
     if (litCount === TEAM.length) setTimeout(lightTree, 450);
   }));
   function lightTree() {
@@ -713,7 +749,7 @@
     FX.confetti(tr.right - tr.width * .2, tr.bottom - 40, 50, 11);
     Snow.bump(1.2);
     treeStatus.classList.add("done");
-    treeStatus.innerHTML = "🎉 Cây thông LightHuman đã sáng rực! Chúc cả nhà một mùa Noel lung linh y như vậy nha!";
+    treeStatus.innerHTML = `${icon("sparkle", "ic--gold")} Cây thông LightHuman đã sáng rực! Mỗi người một chút sáng, gộp lại thành cả một mùa Noel lung linh.`;
     gsap.from(treeStatus, { y: 12, opacity: 0, duration: .6 });
   }
 
@@ -728,6 +764,52 @@
       </svg>
     </button>`).join("");
   gsap.from(".gift", { y: 80, scale: .5, opacity: 0, rotation: () => rand(-20, 20), duration: .9, stagger: .08, ease: "back.out(1.8)", scrollTrigger: { trigger: "#giftGrid", start: "top 85%" } });
+
+  // ---- tên người xem + phiếu quà (lưu trên máy bằng localStorage) ----
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem("lhx-" + k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem("lhx-" + k, JSON.stringify(v)); } catch (e) {} },
+  };
+  const nameInput = $("#nameInput"), voucher = $("#voucher");
+  let viewerName = store.get("name") || "";
+  function applyName() {
+    $("#greetName").textContent = viewerName ? `${viewerName} và cả` : "Anh, Chị, Em";
+    $("#voucherName").textContent = viewerName || "bạn (nhớ ghi tên ở trên nha)";
+    nameInput.value = viewerName;
+  }
+  $("#nameForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    viewerName = nameInput.value.trim().slice(0, 28);
+    store.set("name", viewerName);
+    applyName();
+    nameInput.blur();
+    const r = nameInput.getBoundingClientRect();
+    FX.sparkle(r.left + r.width * .5, r.top + r.height / 2, 18);
+    Sound.chime(3);
+    if (viewerName) fortuneText.innerHTML = `${icon("hand-heart")}Chào ${viewerName.replace(/[<>&"]/g, "")}! Giờ chọn một hộp quà nào.`;
+  });
+  function makeCode() {
+    const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let c = ""; for (let i = 0; i < 4; i++) c += abc[(Math.random() * abc.length) | 0];
+    return "MCT-" + c;
+  }
+  function showVoucher(animate) {
+    if (!VOUCHER.enabled) return;
+    let v = store.get("voucher");
+    if (!v) { v = { code: makeCode(), at: Date.now() }; store.set("voucher", v); }
+    $("#voucherGift").innerHTML = `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(SPRITES.lolli)}" alt="" />${VOUCHER.gift}`;
+    $("#voucherHow").textContent = VOUCHER.how;
+    $("#voucherCode").textContent = v.code;
+    applyName();
+    if (!voucher.hidden) return;
+    voucher.hidden = false;
+    if (animate) {
+      gsap.fromTo(voucher, { y: 40, opacity: 0, rotation: -4, scale: .9 }, { y: 0, opacity: 1, rotation: 0, scale: 1, duration: .9, delay: .9, ease: "back.out(1.6)",
+        onStart: () => { const r = voucher.getBoundingClientRect(); FX.confetti(r.left + r.width / 2, r.top + 20, 50, 10); Sound.arp(); } });
+    }
+  }
+  applyName();
+  if (store.get("voucher")) showVoucher(false);
 
   let pool = [];
   const fortuneText = $("#fortuneText"), giftReset = $("#giftReset");
@@ -749,9 +831,10 @@
       .to(lid, { y: -46, x: rand(-14, 14), rotation: rand(-35, 35), opacity: 0, duration: .7, ease: "power2.out" })
       .to(box, { scaleY: .92, transformOrigin: "50% 100%", duration: .12, yoyo: true, repeat: 1 }, "<")
       .to(fortuneText, { opacity: 0, y: -10, duration: .15 }, "<")
-      .add(() => { fortuneText.textContent = text; })
+      .add(() => { fortuneText.innerHTML = `${icon(text.i)}${text.t}`; })
       .fromTo(fortuneText, { opacity: 0, y: 16, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: "back.out(2)" })
       .fromTo("#fortune", { boxShadow: "0 0 0px #ffd27a00" }, { boxShadow: "0 0 40px #ffd27a55", duration: .4, yoyo: true, repeat: 1 }, "<");
+    showVoucher(true);
     if ($$(".gift").every((x) => x.disabled)) { giftReset.hidden = false; gsap.from(giftReset, { y: 10, opacity: 0, duration: .5, delay: 1.2 }); }
   }));
   giftReset.addEventListener("click", () => {
@@ -761,7 +844,7 @@
       gsap.set(g.querySelector(".gift__lid"), { clearProps: "all" });
       gsap.from(g, { y: -60, opacity: 0, duration: .7, delay: i * .07, ease: "bounce.out" });
     });
-    fortuneText.textContent = "Quà đã được xếp lại, bốc tiếp nào! 🎁";
+    fortuneText.innerHTML = `${icon("gift")}Quà đã được xếp lại, bốc tiếp nào!`;
   });
 
   // --- MÀN 6: thư từ Bắc Cực ---
@@ -941,7 +1024,7 @@
   // gõ "hohoho" để mưa quà
   let typed = "";
   addEventListener("keydown", (e) => {
-    if (e.key.length !== 1) return;
+    if (e.key.length !== 1 || e.target.closest?.("input, textarea")) return;
     typed = (typed + e.key.toLowerCase()).slice(-6);
     if (typed === "hohoho") { typed = ""; FX.rain(); Sound.hoho(); }
   });
