@@ -554,7 +554,7 @@ main { position: relative; z-index: 2; }
 .finale__fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .finale__inner { position: relative; z-index: 1; pointer-events: none; }
 .finale__inner .btn, .finale__inner kbd { pointer-events: auto; }
-.finale__logo { width: min(78vw, 480px); aspect-ratio: 327 / 141; margin: 10px auto 20px; }
+.finale__logo { width: min(78vw, 480px); aspect-ratio: 570 / 240; margin: 10px auto 20px; }
 .finale__logo img { width: 100%; height: auto; opacity: 0; filter: drop-shadow(0 0 22px #ffd27a77); }
 .finale__title { margin: 0; line-height: 1.05; }
 .finale__title .script { display: block; font-size: clamp(46px, 10vw, 96px); }

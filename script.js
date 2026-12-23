@@ -15,13 +15,13 @@
     { nick: "Trựn", full: "Trượng", role: "Rudolph mũi đỏ soi đường", color: "#ff5a6e", img: "img/team/tl-1.webp", nose: [43.7, 66.2],
       wish: "Mũi em đỏ để soi đường cho cả xe. Chúc mỗi người nhà LightHuman cũng là một ngọn đèn nhỏ: tự sáng, và soi đường cho người bên cạnh." },
     { nick: "Kẹt", full: "Kiệt", role: "Chuyên gia gỡ kẹt", color: "#c39bff", img: "img/team/tl-2.webp", nose: [49.2, 66.0],
-      wish: "Chúc năm mới không kẹt xe, không kẹt deadline, không kẹt tiền. Chỉ được kẹt mãi trong tình thương của nhà LightHuman thôi!" },
+      wish: "Chúc mọi người năm mới không kẹt xe, không kẹt deadline, không kẹt tiền. Chỉ được kẹt mãi trong tình thương của nhà LightHuman thôi!" },
     { nick: "Bống", full: "Bảo", role: "Người giữ kho báu", color: "#6fd2ff", img: "img/team/tl-3.webp", nose: [46.7, 70.3],
       wish: "Bảo là báu vật. Mà ở LightHuman, báu vật lớn nhất chính là con người. Chúc mọi người luôn được trân quý, được lắng nghe và được thương." },
     { nick: "Hùm", full: "Hùng", role: "Tuần lộc đầu đàn", lead: true, color: "#ffd27a", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
-      wish: "Năm nay làm lead, mình hiểu ra: xe trượt đi xa không nhờ con tuần lộc đầu đàn, mà nhờ cả đàn cùng kéo về một hướng. Cảm ơn Anh, Chị, Em đã luôn chung tay như thế. Chúc nhà LightHuman một mùa Noel thật ấm, và năm 2027 mình lại cùng nhau đi thật xa!" },
+      wish: "Năm nay làm lead, mình hiểu ra: xe trượt đi xa không nhờ con tuần lộc đầu đàn, mà nhờ cả đàn cùng kéo về một hướng. Cảm ơn Anh, Chị, Em đã luôn chung tay như thế. Chúc nhà LightHuman một mùa Noel thật ấm, và năm 2027 mình lại cùng nhau đi thật xa nhé!" },
     { nick: "Fuc", full: "Phúc", role: "Đại sứ chữ Phúc", color: "#3ee08f", img: "img/team/tl-5.webp", nose: [57.5, 67.4],
-      wish: "Tên em là Phúc nên em xin gửi đúng chữ Phúc: chúc cả nhà Noel an lành, năm mới hạnh phúc đầy ắp như túi quà ông già Noel." },
+      wish: "Tên em là Phúc nên em xin gửi trọn chữ Phúc: chúc cả nhà Noel an lành, năm mới phúc lộc đầy nhà, hạnh phúc đầy tim, may mắn đầy túi như túi quà ông già Noel. Ai gặp em cũng được thêm chút phúc nha!" },
   ];
 
   // Thứ tự treo trên cây thông: [x, y] trong khung 300×380. Hùm ở trên cùng.
@@ -843,7 +843,7 @@
     const v = store.get("voucher"); if (!v) return null;
     const F = '"Be Vietnam Pro", system-ui, sans-serif';
     await Promise.all(["400 30px", "700 30px", "800 30px"].map((w) => document.fonts.load(`${w} "Be Vietnam Pro"`)).concat(document.fonts.load('700 60px "Dancing Script"'))).catch(() => {});
-    const [logo, ...faces] = await Promise.all(["img/logo-lighthuman.png", ...TEAM.map((m) => m.img)].map(loadImg));
+    const [logo, ...faces] = await Promise.all(["img/logo-lighthuman-hd.png", ...TEAM.map((m) => m.img)].map(loadImg));
     const W = 1080, H = 900, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const c = cv.getContext("2d");
     // nền đêm + sao
@@ -852,7 +852,7 @@
     for (let i = 0; i < 140; i++) { c.globalAlpha = rand(.2, .9); c.fillStyle = "#fff"; c.beginPath(); c.arc(rand(0, W), rand(0, H), rand(.6, 2.4), 0, 6.283); c.fill(); }
     c.globalAlpha = 1;
     // logo + tiêu đề
-    c.drawImage(logo, W / 2 - 150, 34, 300, 300 * 141 / 327);
+    c.drawImage(logo, W / 2 - 150, 34, 300, 300 * 240 / 570);
     c.textAlign = "center"; c.fillStyle = "#ffe7ae"; c.shadowColor = "#ffb34a"; c.shadowBlur = 24;
     c.font = `700 64px "Dancing Script", cursive`; c.fillText("Merry Christmas 2026", W / 2, 236);
     c.shadowBlur = 0;
