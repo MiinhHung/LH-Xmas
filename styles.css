@@ -677,3 +677,24 @@ body.is-locked .layer--snow { z-index: 55; }
 .card__badge .ic { width: 14px; height: 14px; vertical-align: 0; }
 .card--lead .card__wish { font-size: clamp(13.5px, 1.8vh, 15.5px); }
 .card--lead.is-active { background: linear-gradient(180deg, #ffd27a1f, #ffffff08); }
+
+/* nút tải phiếu + khung xem ảnh */
+.voucher-actions { display: flex; justify-content: center; margin-top: 16px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+a.btn { text-decoration: none; }
+.vmodal {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center; padding: 20px;
+  background: #050816d9; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.vmodal__box {
+  width: min(560px, 100%); max-height: calc(var(--vh) - 40px); overflow: auto;
+  padding: 20px; border-radius: 24px; text-align: center;
+  background: linear-gradient(180deg, #1a2160, #10164a); border: 1px solid #ffd27a55;
+  box-shadow: 0 30px 80px #000a, 0 0 50px #ffd27a22;
+}
+.vmodal__title { margin: 0 0 12px; font-weight: 800; font-size: 18px; color: var(--gold-hi); }
+.vmodal__img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 10px 30px #0008; -webkit-touch-callout: default; user-select: auto; }
+.vmodal__hint { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.vmodal__hint b { color: var(--ink); }
+.vmodal__actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }

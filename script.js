@@ -31,7 +31,8 @@
   const VOUCHER = {
     enabled: true,
     gift: "1 cây kẹo mút + 1 gói snack",
-    how: "Chụp màn hình phiếu này rồi tìm team Ma Cà Tưng để nhận quà nha!",
+    how: "Bấm “Tải ảnh phiếu” (hoặc chụp màn hình) rồi tìm team Ma Cà Tưng để nhận quà nha!",
+    howImage: "Đưa ảnh phiếu này cho team Ma Cà Tưng để nhận quà nha!",
   };
 
   // i: tên icon Phosphor (xem sprite trong index.html)
@@ -807,13 +808,118 @@
     applyName();
     if (!voucher.hidden) return;
     voucher.hidden = false;
+    $("#voucherSave").hidden = false;
     if (animate) {
       gsap.fromTo(voucher, { y: 40, opacity: 0, rotation: -4, scale: .9 }, { y: 0, opacity: 1, rotation: 0, scale: 1, duration: .9, delay: .9, ease: "back.out(1.6)",
         onStart: () => { const r = voucher.getBoundingClientRect(); FX.confetti(r.left + r.width / 2, r.top + 20, 50, 10); Sound.arp(); } });
+      gsap.fromTo("#voucherSave", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6, delay: 1.5 });
     }
   }
   applyName();
   if (store.get("voucher")) showVoucher(false);
+
+  // ---- Tải ảnh phiếu quà: vẽ lại phiếu lên canvas rồi xuất PNG ----
+  const loadImg = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  function wrapText(c, text, x, y, maxW, lh) {
+    const words = text.split(" "); let line = "", yy = y;
+    for (const w of words) {
+      const test = line ? line + " " + w : w;
+      if (c.measureText(test).width > maxW && line) { c.fillText(line, x, yy); line = w; yy += lh; } else line = test;
+    }
+    if (line) c.fillText(line, x, yy);
+    return yy + lh;
+  }
+  function drawLollipop(c, x, y, s) {
+    c.save(); c.translate(x, y); c.scale(s / 64, s / 64);
+    c.fillStyle = "#f6efe2"; c.fillRect(29.8, 34, 4.5, 28);
+    c.fillStyle = "#ff5a8a"; c.beginPath(); c.arc(32, 24, 19, 0, 6.283); c.fill();
+    c.strokeStyle = "#fff"; c.lineWidth = 4.5; c.lineCap = "round"; c.beginPath();
+    for (let a = 0; a < 14; a += .1) { const r = 1.3 * a, px = 32 + Math.cos(a) * r, py = 24 + Math.sin(a) * r; a === 0 ? c.moveTo(px, py) : c.lineTo(px, py); }
+    c.stroke();
+    c.fillStyle = "#3ee08f"; c.beginPath(); c.moveTo(28, 36); c.lineTo(21, 42); c.lineTo(23, 45); c.lineTo(32, 40); c.moveTo(36, 36); c.lineTo(43, 42); c.lineTo(41, 45); c.lineTo(32, 40); c.fill();
+    c.restore();
+  }
+  async function renderVoucher() {
+    const v = store.get("voucher"); if (!v) return null;
+    const F = '"Be Vietnam Pro", system-ui, sans-serif';
+    await Promise.all(["400 30px", "700 30px", "800 30px"].map((w) => document.fonts.load(`${w} "Be Vietnam Pro"`)).concat(document.fonts.load('700 60px "Dancing Script"'))).catch(() => {});
+    const [logo, ...faces] = await Promise.all(["img/logo-lighthuman.png", ...TEAM.map((m) => m.img)].map(loadImg));
+    const W = 1080, H = 900, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const c = cv.getContext("2d");
+    // nền đêm + sao
+    const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#070b1f"); bg.addColorStop(1, "#141b4d");
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 140; i++) { c.globalAlpha = rand(.2, .9); c.fillStyle = "#fff"; c.beginPath(); c.arc(rand(0, W), rand(0, H), rand(.6, 2.4), 0, 6.283); c.fill(); }
+    c.globalAlpha = 1;
+    // logo + tiêu đề
+    c.drawImage(logo, W / 2 - 150, 34, 300, 300 * 141 / 327);
+    c.textAlign = "center"; c.fillStyle = "#ffe7ae"; c.shadowColor = "#ffb34a"; c.shadowBlur = 24;
+    c.font = `700 64px "Dancing Script", cursive`; c.fillText("Merry Christmas 2026", W / 2, 236);
+    c.shadowBlur = 0;
+    // phiếu
+    const tx = 60, ty = 276, tw = W - 120, th = 400, split = tx + tw * .7, notch = 26;
+    c.save();
+    c.beginPath(); c.roundRect(tx, ty, tw, th, 34); c.clip();
+    const tg = c.createLinearGradient(tx, ty, tx + tw, ty + th); tg.addColorStop(0, "#fff8e6"); tg.addColorStop(1, "#ffe9b8");
+    c.fillStyle = tg; c.fillRect(tx, ty, tw, th);
+    c.strokeStyle = "#e6394614"; c.lineWidth = 12;
+    for (let k = -th; k < tw; k += 26) { if (tx + k + th < split) continue; c.beginPath(); c.moveTo(Math.max(split, tx + k), ty + th - Math.max(0, split - tx - k)); c.lineTo(tx + k + th, ty); c.stroke(); }
+    c.restore();
+    // khoét 2 lỗ vé bằng chính màu nền
+    c.fillStyle = bg; c.beginPath(); c.arc(split, ty, notch, 0, 6.283); c.fill();
+    c.beginPath(); c.arc(split, ty + th, notch, 0, 6.283); c.fill();
+    c.save(); c.strokeStyle = "#c9922f"; c.lineWidth = 3; c.setLineDash([12, 10]);
+    c.beginPath(); c.moveTo(split, ty + notch + 8); c.lineTo(split, ty + th - notch - 8); c.stroke(); c.restore();
+    // nội dung trái
+    const lx = tx + 44; c.textAlign = "left"; c.textBaseline = "alphabetic";
+    c.fillStyle = "#b5121f"; c.font = `800 26px ${F}`; c.fillText("PHIẾU QUÀ GIÁNG SINH", lx, ty + 62);
+    drawLollipop(c, lx - 6, ty + 92, 92);
+    c.fillStyle = "#3a2108"; c.font = `800 46px ${F}`;
+    let y = wrapText(c, VOUCHER.gift, lx + 104, ty + 140, split - lx - 140, 56);
+    c.font = `400 32px ${F}`; c.fillStyle = "#3a2108"; const lbl = "Dành cho: "; c.fillText(lbl, lx, y + 20); const lblW = c.measureText(lbl).width;
+    c.font = `800 32px ${F}`; c.fillStyle = "#b5121f"; c.fillText(viewerName || "bạn", lx + lblW, y + 20);
+    c.font = `400 25px ${F}`; c.fillStyle = "#6b4a22"; wrapText(c, VOUCHER.howImage, lx, y + 74, split - lx - 40, 36);
+    // nội dung phải: mã + con dấu
+    const rx = split + (tx + tw - split) / 2;
+    c.save(); c.translate(rx, ty + 150); c.rotate(-Math.PI / 2); c.textAlign = "center";
+    c.font = `800 44px ui-monospace, Consolas, monospace`; c.fillStyle = "#3a2108"; c.fillText(v.code, 0, 14); c.restore();
+    c.fillStyle = "#2a9d68"; c.beginPath(); c.arc(rx, ty + 290, 34, 0, 6.283); c.fill();
+    c.strokeStyle = "#fff"; c.lineWidth = 7; c.lineCap = "round"; c.lineJoin = "round";
+    c.beginPath(); c.moveTo(rx - 15, ty + 291); c.lineTo(rx - 4, ty + 302); c.lineTo(rx + 17, ty + 278); c.stroke();
+    c.textAlign = "center"; c.font = `800 20px ${F}`; c.fillStyle = "#2a9d68"; c.fillText("MA CÀ TƯNG", rx, ty + 356);
+    // 5 chú tuần lộc + link
+    const fh = 110, gap = 6; let total = 0; const ws = faces.map((im) => fh * im.width / im.height); total = ws.reduce((a, b) => a + b, 0) + gap * 4;
+    let fx = W / 2 - total / 2;
+    faces.forEach((im, i) => { c.drawImage(im, fx, ty + th + 26, ws[i], fh); fx += ws[i] + gap; });
+    c.fillStyle = "#aab3dd"; c.font = `500 24px ${F}`; c.fillText("lighthuman-noel.vercel.app · Team Ma Cà Tưng", W / 2, H - 34);
+    return await new Promise((res) => cv.toBlob(res, "image/png"));
+  }
+
+  const vmodal = $("#vmodal"), vmodalImg = $("#vmodalImg");
+  let voucherUrl = null;
+  $("#voucherSave").addEventListener("click", async () => {
+    const btn = $("#voucherSave"); btn.disabled = true;
+    try {
+      const blob = await renderVoucher(); if (!blob) return;
+      const v = store.get("voucher"), name = `phieu-qua-noel-${v.code}.png`;
+      const file = new File([blob], name, { type: "image/png" });
+      if (isTouch && navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: "Phiếu quà Giáng sinh" }); return; } catch (e) { if (e.name === "AbortError") return; }
+      }
+      if (voucherUrl) URL.revokeObjectURL(voucherUrl);
+      voucherUrl = URL.createObjectURL(blob);
+      // máy tính: tải thẳng; điện thoại / Zalo / Messenger: hiện ảnh để nhấn giữ lưu
+      if (!isTouch) { const a = document.createElement("a"); a.href = voucherUrl; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+      vmodalImg.src = voucherUrl; $("#vmodalDl").href = voucherUrl; $("#vmodalDl").download = name;
+      vmodal.hidden = false; lenis?.stop();
+      gsap.fromTo(".vmodal__box", { y: 30, scale: .92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .5, ease: "back.out(1.7)" });
+      Sound.sparkle();
+    } finally { btn.disabled = false; }
+  });
+  const closeModal = () => { vmodal.hidden = true; lenis?.start(); };
+  $("#vmodalClose").addEventListener("click", closeModal);
+  vmodal.addEventListener("click", (e) => { if (e.target === vmodal) closeModal(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !vmodal.hidden) closeModal(); });
 
   let pool = [];
   const fortuneText = $("#fortuneText"), giftReset = $("#giftReset");
