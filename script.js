@@ -37,26 +37,26 @@
 
   // i: tên icon Phosphor (xem sprite trong index.html)
   const FORTUNES = [
-    { i: "lightbulb-filament", t: "Năm 2027 bạn sẽ là “Light” của mọi cuộc họp: vừa bước vào là sáng cả phòng." },
-    { i: "coins", t: "Lương tăng, thưởng tăng. Riêng cân nặng thì… tùy bạn quyết." },
-    { i: "hourglass", t: "Deadline năm sau sẽ biết điều, tự giác lùi lại 3 ngày cho bạn." },
-    { i: "users-three", t: "Bạn sẽ có thêm nhiều đồng đội “Human” xịn sò, làm gì cũng có người chung tay." },
-    { i: "heart", t: "Personnel Love: năm 2027 bạn được thương gấp đôi năm nay, có giấy tờ hẳn hoi." },
-    { i: "handshake", t: "Việc nào bạn nhận cũng “match” đúng người, đúng lúc, đúng ý." },
-    { i: "sun", t: "Mỗi sáng thứ Hai của bạn sẽ có vị y như chiều thứ Sáu." },
-    { i: "clover", t: "Bạn sẽ gặp may 365 lần, chia đều mỗi ngày một lần." },
-    { i: "battery-full", t: "Pin năng lượng của bạn luôn 100%, kể cả sau 5 cuộc họp liên tiếp." },
-    { i: "chat-circle-dots", t: "Tin nhắn công việc chỉ tới trong giờ hành chính. Không ai nhắn lúc 11 giờ đêm nữa." },
-    { i: "coffee", t: "Ly cà phê buổi sáng của bạn sẽ luôn ngon, và luôn có người rủ uống chung." },
-    { i: "bug", t: "Mọi lỗi bạn gặp đều tự hết sau khi khởi động lại máy." },
-    { i: "calendar-heart", t: "Bạn sẽ được nghỉ phép đúng lúc trời đẹp nhất năm." },
-    { i: "crown", t: "Sếp sẽ khen bạn rất nhiều. Có thể là khen thầm, nhưng mà nhiều." },
-    { i: "star", t: "Ông già Noel đã ghi tên bạn vào danh sách “ngoan”, ký tên đóng dấu." },
-    { i: "rocket-launch", t: "2027 là năm bạn cất cánh. Cần thì 5 chú tuần lộc kéo giùm." },
-    { i: "camera", t: "Bạn sẽ là người lên hình đẹp nhất trong ảnh tập thể cuối năm." },
-    { i: "smiley", t: "Bạn sẽ cười nhiều tới đau bụng, mà là đau bụng vì vui." },
-    { i: "moon-stars", t: "Năm mới bạn ngủ đủ 8 tiếng (cộng thêm 15 phút báo thức lại)." },
-    { i: "hand-heart", t: "Bạn là ánh sáng của ai đó mà chính bạn không hề biết. Cảm ơn vì đã ở đây!" },
+    { i: "lightbulb-filament", t: "Cả phòng họp đang bí, bạn buột miệng nói một câu, ai cũng “à” lên. Năm 2027 chuyện này sẽ lặp lại hơi nhiều." },
+    { i: "coins", t: "Tiền thưởng sẽ về đúng lúc giỏ hàng đang đầy. Còn nó ở lại với bạn được mấy ngày thì ông già Noel không dám đoán." },
+    { i: "hourglass", t: "Sẽ có một deadline tự dời đúng lúc bạn định mở miệng xin dời. Nhớ làm mặt tiếc nuối một chút." },
+    { i: "users-three", t: "Bạn than “trời ơi nhiều việc quá”, và có ba người kéo ghế qua phụ thật. Chuẩn bị tiền trà sữa đi là vừa." },
+    { i: "heart", t: "Personnel Love phiên bản 2027: hôm bạn mệt mà không nói với ai, vẫn có người nhận ra." },
+    { i: "handshake", t: "Người khó tính nhất bạn gặp trong năm 2027 sẽ trả lời bạn bằng đúng hai chữ: “Duyệt nha!”" },
+    { i: "sun", t: "Sẽ có một sáng thứ Hai bạn dậy trước báo thức mà không thấy bực. Đừng hoảng, đó là hạnh phúc." },
+    { i: "clover", t: "Bạn vừa tới là thang máy mở cửa, vừa tan làm là trời tạnh mưa. May mắn năm 2027 của bạn toàn loại xài được liền." },
+    { i: "battery-full", t: "Cuộc họp một tiếng sẽ xong trong 15 phút. Bạn dư hẳn 45 phút, và không ai hỏi bạn làm gì với nó." },
+    { i: "chat-circle-dots", t: "11 giờ đêm, nhóm công việc nhắn tin. Bạn hít một hơi rồi mở ra: “Mai ai ăn bún bò không?”" },
+    { i: "coffee", t: "Sẽ có người “lỡ mua dư một ly”, mà ly dư đó lần nào cũng đúng món bạn thích. Không phải tình cờ đâu." },
+    { i: "bug", t: "Máy treo đúng lúc bạn chưa kịp lưu. Mở lên, file còn nguyên. Phép màu Giáng sinh này có hạn dùng tới hết 2027." },
+    { i: "calendar-heart", t: "Điềm lành: 1/1/2027 rơi đúng thứ Sáu. Năm gì mà mới ngày đầu đã cho nghỉ, chắc chắn là hợp mệnh bạn." },
+    { i: "crown", t: "Sếp nhắn: “Qua gặp chút nha.” Tim bạn rớt một nhịp. Nhưng lần này là chuyện vui." },
+    { i: "star", t: "Ông già Noel dò danh sách bé ngoan, tới tên bạn thì ngập ngừng ba giây, rồi… đóng dấu. Hú hồn, qua rồi nha!" },
+    { i: "rocket-launch", t: "Việc bạn cứ hẹn “để năm sau” sẽ thành thật trong 2027. Lỡ kẹt giữa đường thì gọi Kẹt, chú tuần lộc chuyên gỡ kẹt." },
+    { i: "camera", t: "Ảnh tập thể cuối năm 2027: người nhắm mắt, người quay đi, riêng bạn đẹp xuất sắc. Và đó là tấm được đăng." },
+    { i: "smiley", t: "Giữa một cuộc họp rất nghiêm túc, bạn sẽ phải nhịn cười, và thất bại. Người ngồi cạnh cũng vậy." },
+    { i: "moon-stars", t: "Năm 2027 sẽ có nhiều đêm bạn đặt lưng xuống là ngủ, không nhớ ra việc nào chưa xong. Quý gần bằng thưởng Tết." },
+    { i: "hand-heart", t: "Cuối năm 2027, có người kể về năm của họ và nhắc tên bạn, vì một lần bạn giúp mà chính bạn đã quên." },
   ];
 
   /* Hình vẽ (SVG) cho hiệu ứng rơi: thay cho emoji */
@@ -265,20 +265,88 @@
   addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
   addEventListener("pointerleave", () => { pointer.x = pointer.y = -999; });
 
+  // Hình hạt tuyết vẽ sẵn một lần ra canvas nhỏ, mỗi khung hình chỉ việc dán lại (nhẹ máy)
+  const SnowArt = (() => {
+    const make = (size, draw) => {
+      const cv = document.createElement("canvas"); cv.width = cv.height = size;
+      const c = cv.getContext("2d"); c.translate(size / 2, size / 2); draw(c, size / 2); return cv;
+    };
+    // thu nhỏ đẹp sẵn về đúng cỡ hiển thị, để lúc tuyết rơi không phải thu nhỏ lại từng khung hình
+    const px = Math.min(devicePixelRatio || 1, 2);
+    const shrink = (src, size) => make(Math.round(size * px), (c, R) => { c.imageSmoothingQuality = "high"; c.drawImage(src, -R, -R, R * 2, R * 2); });
+    const blob = (c, x, y, r, a) => {
+      const g = c.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(.45, `rgba(246,250,255,${a * .6})`); g.addColorStop(1, "rgba(226,238,255,0)");
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
+    };
+    // bông xốp: vài cụm mờ chồng lên nhau nên méo nhẹ, không tròn vo
+    const puffs = Array.from({ length: 6 }, () => make(64, (c, R) => {
+      blob(c, 0, 0, R * .85, .9);
+      for (let i = 0; i < 6; i++) { const a = rand(0, 6.283), d = rand(.1, .32) * R; blob(c, Math.cos(a) * d, Math.sin(a) * d, rand(.4, .65) * R, .5); }
+    })).map((cv) => shrink(cv, 12));
+    // hạt sát ống kính: nhòe, ngoài vùng nét
+    const bokeh = make(128, (c, R) => {
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, R);
+      g.addColorStop(0, "rgba(255,255,255,.8)"); g.addColorStop(.5, "rgba(240,246,255,.55)"); g.addColorStop(1, "rgba(220,234,255,0)");
+      c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, 6.283); c.fill();
+    });
+    // tinh thể 6 cánh. hex: bản lục giác ở giữa, arms: [vị trí trên cánh, độ dài nhánh]
+    const SHAPES = [
+      { hex: .14, arms: [[.36, .26], [.56, .32], [.76, .18]] },
+      { hex: .1, arms: [[.26, .16], [.41, .26], [.56, .27], [.71, .19], [.85, .1]] },
+      { hex: .34, arms: [[.58, .24], [.79, .15]] },
+      { hex: .2, arms: [[.64, .3]] },
+      { hex: .26, arms: [[.48, .34], [.76, .17]] },
+    ];
+    const crystals = SHAPES.map(({ hex, arms }) => make(96, (c, R) => {
+      const L = R * .86;
+      blob(c, 0, 0, R, .22);
+      c.lineCap = c.lineJoin = "round";
+      const trace = () => {
+        for (let i = 0; i < 6; i++) {
+          c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -L); c.lineWidth = 4.2; c.stroke();
+          c.beginPath();
+          for (const [t, l] of arms) for (const d of [-1, 1]) { c.moveTo(0, -L * t); c.lineTo(d * L * l * .866, -L * (t + l * .5)); }
+          c.lineWidth = 3; c.stroke();
+          c.rotate(Math.PI / 3);
+        }
+      };
+      c.shadowColor = "rgba(170,208,255,.9)"; c.shadowBlur = 7; c.strokeStyle = "#dbe9ff"; trace();
+      c.shadowBlur = 0; c.strokeStyle = "rgba(255,255,255,.92)"; trace();
+      c.beginPath(); for (let i = 0; i < 6; i++) c.lineTo(Math.sin(i * Math.PI / 3) * L * hex, -Math.cos(i * Math.PI / 3) * L * hex); c.closePath();
+      c.fillStyle = "rgba(214,231,255,.55)"; c.fill(); c.lineWidth = 2.6; c.stroke();
+    })).map((cv) => shrink(cv, 28));
+    return { puffs, bokeh, crystals };
+  })();
+
   const Snow = (() => {
     const cv = $("#snow"), c = cv.getContext("2d");
-    let W, H, dpr, flakes = [], stars = [], boost = 0;
+    let W = 0, H = 0, dpr, flakes = [], stars = [], boost = 0, lastY = scrollY;
+    // z: độ gần. Càng gần càng to, rơi càng nhanh, bị gió đẩy và trôi theo cuộn trang càng nhiều
+    const LAYERS = [
+      { share: .56, kind: "puff", z: [.15, .4], size: [3, 6], vy: [.3, .6], a: [.35, .7] },
+      { share: .27, kind: "puff", z: [.45, .75], size: [7, 12], vy: [.65, 1.05], a: [.65, .95] },
+      { share: .13, kind: "crystal", z: [.75, 1], size: [14, 28], vy: [.75, 1.25], a: [.75, 1] },
+      { share: .04, kind: "bokeh", z: [1.4, 1.9], size: [26, 54], vy: [1.8, 2.6], a: [.1, .2] },
+    ];
+    function mk(L) {
+      const q = Math.random(), at = ([a, b]) => a + (b - a) * q; // hạt to thì cũng rơi nhanh hơn
+      return {
+        kind: L.kind, img: L.kind === "puff" ? pick(SnowArt.puffs) : L.kind === "crystal" ? pick(SnowArt.crystals) : SnowArt.bokeh,
+        x: rand(0, W), y: rand(0, H), z: at(L.z), s: at(L.size), vy: at(L.vy), a: rand(...L.a), vx: 0,
+        p: rand(0, 6.283), w: rand(.5, 1.3), sway: rand(.15, .5), rot: rand(0, 6.283), vr: rand(-.012, .012), tw: rand(.35, .9),
+      };
+    }
     function resize() {
+      const oW = W, oH = H;
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = innerWidth; H = innerHeight;
       cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(clamp(W * H / (reduceMotion ? 16000 : 7000), 50, 220));
-      flakes = Array.from({ length: n }, () => mk(true));
       stars = Array.from({ length: Math.round(clamp(W / 14, 40, 110)) }, () => ({ x: rand(0, W), y: rand(0, H * .7), r: rand(.4, 1.3), p: rand(0, 6.28), s: rand(.5, 2) }));
-    }
-    function mk(any) {
-      const r = Math.pow(Math.random(), 2) * 2.8 + .6;
-      return { x: rand(0, W), y: any ? rand(0, H) : rand(-40, -5), r, vy: .35 + r * .32, vx: 0, p: rand(0, 6.28), a: rand(.45, .95) };
+      // điện thoại ẩn/hiện thanh địa chỉ cũng gọi resize: giữ nguyên tuyết đang rơi, đừng rải lại
+      if (oW === W && Math.abs(oH - H) < 160) return;
+      const n = Math.round(clamp(W * H / (reduceMotion ? 16000 : 5000), reduceMotion ? 40 : 80, 280));
+      flakes = LAYERS.flatMap((L) => Array.from({ length: Math.max(2, Math.round(n * L.share)) }, () => mk(L))).sort((a, b) => a.z - b.z);
     }
     function step(t, k) {
       c.clearRect(0, 0, W, H);
@@ -287,19 +355,27 @@
         c.fillStyle = "#fff8e0"; c.beginPath(); c.arc(s.x, s.y, s.r, 0, 6.283); c.fill();
       }
       boost *= Math.pow(.985, k);
-      const speed = 1 + boost * 2.4, wind = Math.sin(t * .2) * .35;
-      c.fillStyle = "#fff";
+      const speed = 1 + boost * 2.4;
+      const wind = Math.sin(t * .13) * .45 + Math.sin(t * .37 + 1.7) * .25 + Math.sin(t * .9) * .08; // gió đổi hướng từ từ, không đều
+      const scrolled = clamp(scrollY - lastY, -90, 90); lastY = scrollY;
       for (const f of flakes) {
         const dx = f.x - pointer.x, dy = f.y - pointer.y, d2 = dx * dx + dy * dy;
-        if (d2 < 9000) { const d = Math.sqrt(d2) || 1, push = (1 - d / 95) * 1.6; f.vx += dx / d * push; f.y += dy / d * push * .6; }
-        f.vx *= .94;
-        f.x += (Math.sin(t * .9 + f.p) * .35 + wind * f.r * .4 + f.vx) * k;
-        f.y += f.vy * speed * k;
-        if (f.y > H + 6) Object.assign(f, mk(false));
-        if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
-        c.globalAlpha = f.a;
-        c.beginPath(); c.arc(f.x, f.y, f.r, 0, 6.283); c.fill();
-        if (f.r > 2.4) { c.globalAlpha = f.a * .18; c.beginPath(); c.arc(f.x, f.y, f.r * 2.4, 0, 6.283); c.fill(); }
+        if (d2 < 9000) { const d = Math.sqrt(d2) || 1, push = (1 - d / 95) * 1.6 * k; f.vx += dx / d * push; f.y += dy / d * push * .6; }
+        f.vx *= Math.pow(.94, k);
+        const flutter = Math.sin(t * f.w + f.p);
+        f.x += (flutter * f.sway + wind * f.z + f.vx) * k;
+        f.y += f.vy * speed * (1 - Math.abs(flutter) * .18) * k - scrolled * f.z * .2;
+        if (f.y > H + f.s) { f.y = -f.s - rand(0, 30); f.x = rand(0, W); f.vx = 0; }
+        else if (f.y < -f.s - 40) { f.y = H + f.s * .9; f.x = rand(0, W); f.vx = 0; }
+        if (f.x < -f.s) f.x = W + f.s; else if (f.x > W + f.s) f.x = -f.s;
+        if (f.kind === "crystal") {
+          // lật nghiêng khi rơi như chiếc lá, lúc xoay thẳng mặt thì bắt sáng
+          const face = Math.abs(Math.cos(t * f.tw + f.p));
+          f.rot += f.vr * k;
+          c.globalAlpha = f.a * (.55 + .45 * face);
+          c.save(); c.translate(f.x, f.y); c.rotate(flutter * .35); c.scale(1, .4 + .6 * face); c.rotate(f.rot);
+          c.drawImage(f.img, -f.s / 2, -f.s / 2, f.s, f.s); c.restore();
+        } else { c.globalAlpha = f.a; c.drawImage(f.img, f.x - f.s / 2, f.y - f.s / 2, f.s, f.s); }
       }
       c.globalAlpha = 1;
     }
@@ -326,11 +402,6 @@
       for (let i = 0; i < 4; i++) { c.lineTo(0, -r); c.rotate(Math.PI / 4); c.lineTo(0, -r * .28); c.rotate(Math.PI / 4); }
       c.closePath(); c.fill(); c.restore();
     }
-    function flake(x, y, r, rot) {
-      c.save(); c.translate(x, y); c.rotate(rot); c.beginPath();
-      for (let i = 0; i < 6; i++) { c.moveTo(0, 0); c.lineTo(0, -r); c.moveTo(0, -r * .55); c.lineTo(r * .25, -r * .75); c.moveTo(0, -r * .55); c.lineTo(-r * .25, -r * .75); c.rotate(Math.PI / 3); }
-      c.stroke(); c.restore();
-    }
     function step(k) {
       c.clearRect(0, 0, W, H);
       if (!parts.length) return;
@@ -347,7 +418,7 @@
           c.beginPath(); c.arc(p.x, p.y, p.size, 0, 6.283); c.fill();
           c.globalAlpha = a * .25; c.beginPath(); c.arc(p.x, p.y, p.size * 3, 0, 6.283); c.fill();
         } else if (p.type === "star") { star(p.x, p.y, p.size * (0.6 + a * .4), p.rot); }
-        else if (p.type === "flake") { c.lineWidth = 1.4; flake(p.x, p.y, p.size, p.rot); }
+        else if (p.type === "snow") { c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.drawImage(p.img, -p.size / 2, -p.size / 2, p.size, p.size); c.restore(); }
         else if (p.type === "confetti") {
           c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(1, Math.cos(p.rot * 2)); c.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); c.restore();
         } else if (p.type === "sprite") {
@@ -369,8 +440,8 @@
       },
       snowBurst(x, y, n = 10) {
         for (let i = 0; i < n; i++) {
-          const a = rand(0, 6.283), s = rand(1, 3.5);
-          add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, g: .04, decay: rand(.012, .022), size: rand(4, 9), type: Math.random() < .55 ? "flake" : "dot", color: Math.random() < .8 ? "#fff" : "#cfe6ff", rot: rand(0, 3), vr: rand(-.06, .06), drag: .96 });
+          const a = rand(0, 6.283), s = rand(1, 3.5), crystal = Math.random() < .55;
+          add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, g: .04, decay: rand(.012, .022), size: crystal ? rand(14, 24) : rand(8, 15), type: "snow", img: pick(crystal ? SnowArt.crystals : SnowArt.puffs), rot: rand(0, 3), vr: rand(-.05, .05), drag: .96 });
         }
       },
       confetti(x, y, n = 60, power = 9) {
