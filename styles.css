@@ -330,8 +330,13 @@ main { position: relative; z-index: 2; }
   will-change: transform;
 }
 .sleigh { width: calc(var(--u) * 246px); height: calc(var(--u) * 174px); flex: none; overflow: visible; position: relative; z-index: 2; }
-.sleigh img { position: absolute; left: -5.88%; top: -18.33%; width: 111.77%; max-width: none; height: auto; }
-.sleigh img:first-child { filter: drop-shadow(0 6px 14px #0008); will-change: transform; } /* đổ bóng riêng phần đứng yên, khỏi tính lại mỗi khung hình */
+.sleigh > img { position: absolute; left: -5.88%; top: -18.33%; width: 111.77%; max-width: none; height: auto; }
+.sleigh .sleigh__body { filter: drop-shadow(0 6px 14px #0008); will-change: transform; } /* đổ bóng riêng phần đứng yên, khỏi tính lại mỗi khung hình */
+/* 2 xe chở quà nối đuôi, vẽ bằng tools/wagon.html */
+.wagons { position: absolute; right: calc(100% - var(--u) * 1px); bottom: 3.5%; display: flex; align-items: flex-end; }
+.wagons img { width: calc(var(--u) * 184px); max-width: none; height: auto; margin-right: calc(var(--u) * -12px); filter: drop-shadow(0 6px 12px #0007); will-change: transform; transform-origin: 50% 100%; animation: wagonBob .9s ease-in-out infinite alternate; }
+.wagons img:first-child { animation-delay: -.45s; }
+@keyframes wagonBob { from { transform: rotate(-.8deg); } to { transform: translateY(calc(var(--u) * -3px)) rotate(.8deg); } }
 .sleigh .santa__head { left: 36.4%; top: -14.2%; width: 33%; transform-origin: 58% 88%; animation: jolly 1.6s ease-in-out infinite alternate; }
 @keyframes jolly { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-1.5%); } }
 .sleigh .santa__arm { transform-origin: 63% 54%; animation: wave 1s ease-in-out infinite alternate; }

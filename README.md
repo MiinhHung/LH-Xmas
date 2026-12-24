@@ -40,6 +40,7 @@ HTML/CSS/JS thuần · GSAP (ScrollTrigger, SplitText, MotionPath) · Lenis · C
 Hình được vẽ bằng code, muốn đổi thì sửa rồi xuất lại (cần Python, Pillow, Chrome):
 
 - `tools/santa.html`: ghép ảnh chân dung (nền trắng) vào ông già Noel, ra `img/art/santa-head.webp` và `sleigh-empty.webp`. Muốn về ông già Noel vẽ tay: trong `index.html` đổi `sleigh-empty.webp` thành `sleigh.webp` và bỏ thẻ ảnh `santa__head`
+- `tools/wagon.html`: vẽ 2 xe chở quà nối đuôi `img/art/wagon-1.webp`, `wagon-2.webp` (màu xe, cách chất quà nằm trong `WAGONS`)
 - `tools/human.html`: tạo ảnh đầu không sừng `img/team/tl-N-h.webp` từ `tl-N.webp`, chạy lại khi đổi ảnh
 - `python tools/church.py [church|door|town]`: nhà thờ và phố Noel màn mở đầu
 - `python tools/gifts.py`: 6 hộp quà dựng 3D (three.js) ở màn bốc quà, nơ và giấy gói của 6 tấm thiệp, hộp quà rơi. Cần mạng khi chạy

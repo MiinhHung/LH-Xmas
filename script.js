@@ -960,7 +960,7 @@
   // --- MÀN 2: chuyến bay ---
   // Cuộn tới mốc nào thì cảnh đó tự diễn trọn vẹn: 5 anh em lần lượt nhảy ra → biến thành tuần lộc → xe tới đón, cả đàn nhảy vào dây kéo → bay.
   // Cuộn ngược lên thì diễn lùi lại. Riêng đoạn bay chạy theo tay cuộn.
-  const train = $("#train"), sleighEl = $(".sleigh"), deersEl = $("#deers"), ground = $("#flightGround"), sayEl = $("#broSay"), broCount = $("#broCount");
+  const train = $("#train"), sleighEl = $(".sleigh"), wagonsEl = $(".wagons"), deersEl = $("#deers"), ground = $("#flightGround"), sayEl = $("#broSay"), broCount = $("#broCount");
   const flightTl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: { trigger: "#flightTrack", start: "top top", end: "bottom bottom", scrub: 1, invalidateOnRefresh: true },
@@ -990,14 +990,17 @@
     function layout() {
       const W = $(".flight__stage").clientWidth, H = $(".flight__stage").clientHeight, b = bros[0].el.offsetWidth, h = bros[0].el.offsetHeight;
       const gap = Math.min(b * 1.14, (W - b * 1.25) / 4), tight = gap < b * .9; // màn hẹp: đứng so le hai hàng như chụp ảnh nhóm
-      const tw = train.offsetWidth, th = train.offsetHeight, fit = Math.min(1, (W - 44) / tw), x0 = (W - tw) / 2 - (W < tw ? 8 : 0), y0 = H * .72 - th / 2;
+      const tw = train.offsetWidth, th = train.offsetHeight, cw = -wagonsEl.offsetLeft; // cw: hai xe quà nối đuôi, dài ra phía trái xe trượt
+      const nose = bros[0].deer.offsetWidth * .24; // đầu tuần lộc đi đầu nhô ra khỏi khung
+      const whole = (W - 44) / (tw + cw + nose) >= .72; // màn rộng: cả đoàn đứng lọt màn hình. Màn hẹp: xe quà chờ ngoài mép trái, lúc bay mới lướt qua
+      const fit = Math.min(1, (W - 44) / (tw + nose + (whole ? cw : 0))), x0 = (W - tw + ((whole ? cw : 0) - nose) * fit) / 2, y0 = H * .72 - th / 2;
       const slots = bros.map((_, k) => ({ x: W / 2 + (k - 2) * gap, y: H * .93 - (tight && k % 2 ? b * .62 : 0) }));
       const from = bros.map(({ deer }, k) => {
         const cx = deersEl.offsetLeft + deer.offsetLeft + deer.offsetWidth / 2, by = deersEl.offsetTop + deer.offsetTop + deer.offsetHeight * .94;
         return { x: (slots[k].x - x0 - tw / 2) / fit + tw / 2 - cx, y: (slots[k].y - y0 - th / 2) / fit + th / 2 - by };
       });
       bros.forEach(({ el }, k) => { el.style.zIndex = tight && k % 2 ? 1 : 2; });
-      L = { W, H, b, h, tw, th, fit, x0, y0, slots, from, tight };
+      L = { W, H, b, h, tw, th, cw, fit, x0, y0, slots, from, tight };
       said = -1; lastS = -1;
     }
     const burst = (x, y, n) => { FX.snowBurst(x, y, n); FX.sparkle(x, y, Math.round(n * .8)); };
@@ -1053,7 +1056,7 @@
       train.classList.toggle("is-ground", S < 6.9);
       train.style.pointerEvents = S >= 7 ? "auto" : "none";
       // đường bay: nhấc lên khỏi mặt tuyết, lướt ngang mặt trăng rồi vút ra góc phải
-      const P = [[L.x0, L.y0], [L.x0 + W * .03, H * .5 - L.th / 2], [L.x0 + W * .24, H * .46 - L.th / 2], [W + 90, H * .2 - L.th / 2]], u = 1 - fly;
+      const P = [[L.x0, L.y0], [L.x0 + W * .03, H * .5 - L.th / 2], [L.x0 + W * .24, H * .46 - L.th / 2], [W + 90 + L.cw, H * .2 - L.th / 2]], u = 1 - fly;
       const at = (i) => u * u * u * P[0][i] + 3 * u * u * fly * P[1][i] + 3 * u * fly * fly * P[2][i] + fly * fly * fly * P[3][i];
       gsap.set(train, { x: at(0), y: at(1), rotation: -12 * ease(seg(fly, 0, .3)), scale: mix(fit, 1, ease(seg(fly, 0, .6))) });
       ground.style.transform = `translateY(${ease(seg(fly, .1, .5)) * 110}%)`;
@@ -1093,7 +1096,7 @@
       const moving = Math.abs(fly - lastX) > .0004 || (S > 6.35 && S < 6.8); lastX = fly; lastS = S;
       render(time);
       if (visible && moving && fly < .99) { // vệt sáng sau xe trượt
-        const r = sleighEl.getBoundingClientRect(), ex = r.left + r.width * .08, ey = r.top + r.height * .9;
+        const r = [...wagonsEl.children, sleighEl].map((e) => e.getBoundingClientRect()).find((r) => r.left > -r.width * .3) || sleighEl.getBoundingClientRect(), ex = r.left + r.width * .08, ey = r.top + r.height * .9; // từ xe cuối cùng còn thấy trên màn hình
         for (let i = 0; i < 3; i++) FX.add({ x: ex + rand(-6, 6), y: ey + rand(-10, 10), vx: rand(-1.2, -.2), vy: rand(-.3, .6), g: .01, decay: rand(.012, .022), size: rand(1.5, 3.2), type: Math.random() < .4 ? "star" : "dot", color: pick(["#fff", "#ffd27a", "#fff2c4", "#6fd2ff"]), rot: rand(0, 3), drag: .98 });
       }
     });
@@ -1107,6 +1110,7 @@
     const r = $(".sleigh").getBoundingClientRect();
     FX.pop(r.left + r.width * .3, r.top + r.height * .4, GIFT_SET, 12, 3);
     FX.sparkle(r.left + r.width * .5, r.top + r.height * .3, 18);
+    for (const w of wagonsEl.children) { const q = w.getBoundingClientRect(); if (q.right > 0) FX.pop(q.left + q.width * .45, q.top + q.height * .35, GIFT_SET, 7, 3); }
   });
 
   // --- MÀN 3: điểm danh (cuộn dọc → trượt ngang) ---
