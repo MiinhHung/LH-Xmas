@@ -631,7 +631,7 @@ body.is-locked .layer--snow { z-index: 55; }
 .tree { width: min(108vw, 720px, calc(var(--vh) * .88 * 400 / 440)); aspect-ratio: 400 / 440; left: 50%; margin: 64px 0 0; translate: -50% 0; }
 .orn.is-lit .orn__ball::after { opacity: .3; }
 .orn__ball { border-width: 3.5px; background: radial-gradient(circle at 35% 30%, #fff6, transparent 45%), linear-gradient(180deg, #2a3170, #151a46); }
-.orn__ball img { top: 50%; width: 128%; transform: translate(-50%, -57%); }
+.orn__ball img { transform: none; } /* cỡ và vị trí từng mặt: ORN_FACE trong script.js */
 .orn__name {
   position: absolute; left: 50%; top: 100%; margin-top: 4px; transform: translateX(-50%);
   padding: 2px 9px; border-radius: 99px;

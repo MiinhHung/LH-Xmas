@@ -10,7 +10,7 @@
      nick: biệt danh (hiện to), full: tên thật
      nose: vị trí cái mũi đỏ trong ảnh (% ngang, % dọc)
      ---------------------------------------------------------- */
-  // Thứ tự = thứ tự ảnh tl-1 … tl-5. lead: true → tuần lộc đầu đàn (đi đầu xe trượt, có huy hiệu)
+  // Thứ tự = thứ tự thẻ điểm danh, đổi chỗ thoải mái vì mỗi người có ảnh riêng ở img. lead: true → tuần lộc đầu đàn (đi đầu xe trượt, có huy hiệu)
   const TEAM = [
     { nick: "Trựn", full: "Trượng", role: "Rudolph mũi đỏ soi đường", color: "#ff5a6e", img: "img/team/tl-1.webp", nose: [43.7, 66.2],
       wish: "Mũi em đỏ để soi đường cho cả xe. Chúc mỗi người nhà LightHuman cũng là một ngọn đèn nhỏ: tự sáng, và soi đường cho người bên cạnh." },
@@ -18,14 +18,17 @@
       wish: "Chúc mọi người năm mới không kẹt xe, không kẹt deadline, không kẹt tiền. Chỉ được kẹt mãi trong tình thương của nhà LightHuman thôi!" },
     { nick: "Bống", full: "Bảo", role: "Người giữ kho báu", color: "#6fd2ff", img: "img/team/tl-3.webp", nose: [46.7, 70.3],
       wish: "Bảo là báu vật. Mà ở LightHuman, báu vật lớn nhất chính là con người. Chúc mọi người luôn được trân quý, được lắng nghe và được thương." },
-    { nick: "Hùm", full: "Hùng", role: "Tuần lộc đầu đàn", lead: true, color: "#ffd27a", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
-      wish: "Năm nay làm lead, mình hiểu ra: xe trượt đi xa không nhờ con tuần lộc đầu đàn, mà nhờ cả đàn cùng kéo về một hướng. Cảm ơn Anh, Chị, Em đã luôn chung tay như thế. Chúc nhà LightHuman một mùa Noel thật ấm, và năm 2027 mình lại cùng nhau đi thật xa nhé!" },
     { nick: "Fuc", full: "Phúc", role: "Đại sứ chữ Phúc", color: "#3ee08f", img: "img/team/tl-5.webp", nose: [57.5, 67.4],
       wish: "Tên em là Phúc nên em xin gửi trọn chữ Phúc: chúc cả nhà Noel an lành, năm mới phúc lộc đầy nhà, hạnh phúc đầy tim, may mắn đầy túi như túi quà ông già Noel. Ai gặp em cũng được thêm chút phúc nha!" },
+    { nick: "Hùm", full: "Hùng", role: "Tuần lộc đầu đàn", lead: true, color: "#ffd27a", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
+      wish: "Năm nay làm lead, mình hiểu ra: xe trượt đi xa không nhờ con tuần lộc đầu đàn, mà nhờ cả đàn cùng kéo về một hướng. Cảm ơn Anh, Chị, Em đã luôn chung tay như thế. Chúc nhà LightHuman một mùa Noel thật ấm, và năm 2027 mình lại cùng nhau đi thật xa nhé!" },
   ];
 
   // Thứ tự treo trên cây thông: [x, y] là tâm quả châu, trong khung 400×440. Hùm ở trên cùng.
   const ORN_POS = { Trựn: [132, 212], Hùm: [200, 122], Fuc: [268, 212], Bống: [94, 318], Kẹt: [306, 318] };
+
+  // Canh mặt vào giữa quả châu: [tâm mặt theo chiều ngang, vành mũ, cằm], tính theo % bề ngang ảnh. Đổi ảnh thì đo lại
+  const ORN_FACE = { Trựn: [48.7, 26, 95], Kẹt: [49, 26.7, 99.3], Bống: [49.7, 28.3, 105], Hùm: [50.3, 34.3, 126.7], Fuc: [50, 26.7, 105] };
 
   // Phần quà trong thiệp: bật / tắt và sửa tên món quà ở đây
   const VOUCHER = {
@@ -583,7 +586,7 @@
   // arms: góc tay [trái, phải], 0 là buông xuôi, 100 là giơ ngang vai · wave: tay nào vẫy (0 trái, 1 phải) · say: câu nói khi nhảy ra
   const BROS = {
     Fuc: { top: "#23935f", dark: "#0f5538", pants: "#3a4470", boot: "#6b4022", knit: "band", w: .82, chin: .54, arms: [102, 14], wave: 0, item: "lixi", say: "Có phúc cùng hưởng, có xe cùng kéo!" },
-    Bống: { top: "#3f8fd2", dark: "#1d4f86", pants: "#4a3a34", boot: "#2f3a63", knit: "puff", w: .82, chin: .46, arms: [-48, -44], item: "gift", say: "Quà cứ để em ôm, rớt một món em đền!" },
+    Bống: { top: "#f58ab8", dark: "#b8447c", pants: "#4a3a34", boot: "#2f3a63", knit: "puff", w: .82, chin: .46, arms: [-48, -44], item: "gift", say: "Quà cứ để em ôm, rớt một món em đền!" },
     Kẹt: { top: "#8b62cf", dark: "#4c2f86", pants: "#2b3358", boot: "#e9e4da", knit: "hood", w: .8, chin: .485, drop: 5, arms: [12, 112], wave: 1, item: "wrench", say: "Kẹt xe hả? Nghề của em là gỡ kẹt!" },
     Trựn: { top: "#d3343f", dark: "#8a1422", pants: "#5a4632", boot: "#2c2430", knit: "star", w: .84, chin: .46, arms: [22, 10], item: "lantern", say: "Trời tối đã có em soi đường!" },
     Hùm: { top: "#e0a63c", dark: "#97631a", pants: "#2c3a4f", boot: "#7a2230", knit: "plain", scarf: "#c8202f", w: .72, chin: .5, arms: [18, 104], wave: 1, say: "Đủ 5 anh em rồi, lên đồ thôi!" },
@@ -626,9 +629,9 @@
       ${b.arms}</svg>`;
   }
   $("#bros").innerHTML = sleighOrder.map(({ m }, k) => {
-    const o = BROS[m.nick], n = TEAM.indexOf(m) + 1;
+    const o = BROS[m.nick], human = m.img.replace(".webp", "-h.webp");
     return `<div class="bro" style="--hw:${o.w};--hx:${o.chin};--hd:${o.drop || 0}"><i class="bro__shadow"></i><div class="bro__in">${broSvg(o, "bro" + k)}
-      <span class="bro__head"><img src="img/team/tl-${n}-h.webp" alt="" decoding="async" /><img class="bro__horn" src="${m.img}" alt="" decoding="async" /></span></div></div>`;
+      <span class="bro__head"><img src="${human}" alt="" decoding="async" /><img class="bro__horn" src="${m.img}" alt="" decoding="async" /></span></div></div>`;
   }).join("");
 
   // Thẻ điểm danh
@@ -648,10 +651,11 @@
 
   // Quả châu
   $("#orns").innerHTML = TEAM.map((m, i) => {
-    const [x, y] = ORN_POS[m.nick] || [200, 230];
+    const [x, y] = ORN_POS[m.nick] || [200, 230], [fx, brim, chin] = ORN_FACE[m.nick] || [50, 28, 106];
+    const z = 86 / (chin - brim); // vành mũ ở 6%, cằm ở 92% quả châu
     return `
     <button class="orn" type="button" style="--c:${m.color};--i:${i};left:${x / 4}%;top:${y / 4.4}%" aria-label="Thắp quả châu của ${m.nick}">
-      <span class="orn__ball"><img src="${m.img}" alt="" decoding="async" /></span>
+      <span class="orn__ball"><img src="${m.img}" style="width:${(z * 100).toFixed(1)}%;left:${(50 - fx * z).toFixed(1)}%;top:${(92 - chin * z).toFixed(1)}%" alt="" decoding="async" /></span>
       <span class="orn__name">${m.nick}</span>
     </button>`;
   }).join("");
