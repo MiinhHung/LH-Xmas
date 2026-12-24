@@ -18,8 +18,9 @@ Easter egg: gõ `hohoho` để mưa quà · lắc điện thoại · chạm ch�
 Mở `script.js`, phần đầu file:
 - `TEAM`: biệt danh (`nick`), tên thật (`full`), chức danh vui, lời chúc, màu
 - `ORN_POS`: vị trí treo quả châu của từng người trên cây thông
-- `VOUCHER`: bật/tắt phiếu quà và tên món quà (mặc định "1 cây kẹo mút + 1 gói snack"). Mỗi máy chỉ có 1 phiếu, lưu trong trình duyệt
-- `FORTUNES`: các lời dự báo 2027 (kèm tên icon Phosphor)
+- `VOUCHER`: bật/tắt phần quà trong thiệp và tên món quà (mặc định "1 cây kẹo mút + 1 gói snack")
+- `FORTUNES`: các lời dự báo 2027 in trong thiệp
+- `CARDS`: lời chúc và màu chữ của 6 tấm thiệp, theo thứ tự 6 hộp quà. Mỗi lần mở trang chỉ bốc được 1 hộp, tải lại trang thì bốc hộp mới
 Nội dung lá thư nằm trong `index.html` (tìm `paper__body`).
 
 ## Chạy thử
@@ -30,3 +31,13 @@ Mở `http://localhost:5173` (thêm `?skip` để bỏ qua màn nhà thờ khi c
 
 ## Công nghệ
 HTML/CSS/JS thuần · GSAP (ScrollTrigger, SplitText, MotionPath) · Lenis · Canvas · Web Audio (chuông & Jingle Bells tự tổng hợp, không dùng file nhạc).
+
+## Hình vẽ
+
+Hình được vẽ bằng code, muốn đổi thì sửa rồi xuất lại (cần Python, Pillow, Chrome):
+
+- `python tools/church.py [church|door|town]`: nhà thờ và phố Noel màn mở đầu
+- `python tools/gifts.py`: 6 hộp quà dựng 3D (three.js) ở màn bốc quà, nơ và giấy gói của 6 tấm thiệp, hộp quà rơi. Cần mạng khi chạy
+- `python tools/art.py card`: cành thông, đèn và cảnh tuyết trang trí 6 tấm phiếu quà
+- `python tools/art.py envelope`: phong bì đỏ ở màn thư (thân, nắp, giấy lót, đèn)
+- `python tools/art.py [village|tree|items]`: phố, rừng thông, xe trượt, cây thông, hộp quà, phiếu quà… trong `img/art`
