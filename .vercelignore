@@ -2,3 +2,4 @@ print
 README.md
 .env*
 tools
+.playwright-mcp
