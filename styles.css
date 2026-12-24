@@ -82,18 +82,49 @@ main { position: relative; z-index: 2; }
 
 .music {
   position: fixed; top: max(14px, env(safe-area-inset-top)); right: 14px; z-index: 70;
-  display: flex; align-items: center; gap: 8px;
-  height: 42px; padding: 0 14px;
+  display: flex; align-items: center;
+  height: 42px;
   border-radius: 999px; border: 1px solid #ffffff2a;
   background: #0b1030aa; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  cursor: pointer;
 }
+.music button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.music svg:not(.ic) { width: 18px; height: 18px; fill: currentColor; display: block; }
+.music__open { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 4px 0 14px; border-radius: 999px 0 0 999px; min-width: 0; }
+.music__now { max-width: 190px; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music__skip { display: grid; place-items: center; width: 42px; height: 100%; padding: 0; color: var(--gold) !important; border-radius: 0 999px 999px 0; }
 .music__icon { font-size: 18px; color: var(--gold); }
 .music__bars { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
 .music__bars i { width: 3px; height: 100%; background: var(--gold); border-radius: 2px; transform-origin: bottom; animation: eq .9s ease-in-out infinite; }
 .music__bars i:nth-child(2) { animation-delay: -.3s; }
 .music__bars i:nth-child(3) { animation-delay: -.6s; }
-.music[aria-pressed="false"] .music__bars i { animation: none; transform: scaleY(.25); opacity: .5; }
+.music.is-off .music__bars i { animation: none; transform: scaleY(.25); opacity: .5; }
+.music__panel {
+  position: absolute; top: calc(100% + 10px); right: 0; transform-origin: 100% 0;
+  width: min(330px, calc(100vw - 28px)); padding: 16px 10px 10px;
+  border-radius: 20px; border: 1px solid #ffffff2a; background: #0d1338f7; box-shadow: 0 18px 50px #000a;
+}
+.music__label, .music__title, .music__artist { margin: 0; padding: 0 10px; text-align: center; }
+.music__label { font-size: 12px; font-weight: 700; color: var(--gold); }
+.music__title { margin-top: 4px; font-size: 17px; font-weight: 800; line-height: 1.35; text-wrap: balance; }
+.music__artist { margin-top: 2px; font-size: 13px; color: var(--muted); }
+.music__ctrl { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 12px 0; }
+.music__ctrl button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.music__ctrl button:hover, .music__list button:hover { background: #ffffff14; }
+.music__ctrl .music__play { width: 52px; height: 52px; background: var(--gold); color: #2a1a05; }
+.music__ctrl .music__play:hover { background: var(--gold-hi); }
+.music__play .p-pause, .music__play.is-on .p-play { display: none; }
+.music__play.is-on .p-pause { display: inline; }
+.music__list { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px solid #ffffff1c; max-height: min(300px, 42vh); overflow-y: auto; overscroll-behavior: contain; position: relative; scrollbar-width: thin; scrollbar-color: #ffffff3a transparent; }
+.music__list button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 12px; text-align: left; }
+.music__list i { flex: none; width: 1.6em; font-style: normal; font-size: 13px; color: var(--muted); text-align: center; }
+.music__list span { min-width: 0; }
+.music__list b, .music__list small { display: block; line-height: 1.35; }
+.music__list b { font-size: 14px; font-weight: 700; }
+.music__list small { font-size: 12px; color: var(--muted); }
+.music__list .is-now { background: #ffd27a24; }
+.music__list .is-now b, .music__list .is-now i { color: var(--gold-hi); }
+.music__list .is-blocked { opacity: .5; }
+@media (max-width: 640px) { .music__now { max-width: 34vw; } }
 .yt-host { position: fixed; bottom: 0; right: 0; width: 2px; height: 2px; opacity: .01; pointer-events: none; z-index: -1; }
 @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
 
@@ -258,7 +289,7 @@ main { position: relative; z-index: 2; }
 .stage { position: sticky; top: 0; height: var(--vh); overflow: hidden; }
 
 /* ---------- FLIGHT ---------- */
-.flight__track { height: 420vh; }
+.flight__track { height: 720vh; }
 .flight__moon { width: min(52vw, 46vh); aspect-ratio: 1; left: 50%; top: 50%; margin: calc(min(52vw, 46vh) / -2) 0 0 calc(min(52vw, 46vh) / -2); }
 
 .caps { position: absolute; left: 0; right: 0; top: max(70px, 11vh); display: grid; padding: 0 20px; z-index: 3; }
@@ -270,7 +301,26 @@ main { position: relative; z-index: 2; }
   opacity: 0;
 }
 .cap b { color: var(--gold-hi); }
-.flight__tip { position: absolute; left: 0; right: 0; bottom: max(24px, 5vh); text-align: center; margin: 0; font-size: 14px; color: var(--ink); text-shadow: 0 1px 6px #0a0f38; }
+.cap__sub { display: block; font-size: .72em; font-weight: 500; color: #d6ddff; }
+
+/* 5 anh em lúc còn là người */
+.flight__ground { position: absolute; left: -12%; right: -12%; bottom: 0; height: 15%; border-radius: 50% 50% 0 0 / 62% 62% 0 0; background: linear-gradient(#aebaf0, #5c68b8 45%, #2c3578); box-shadow: 0 -8px 40px #93a4ff44; z-index: 1; }
+.bros { --b: min(28vw, 21vh, 190px); position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.bro { position: absolute; left: 0; top: 0; width: var(--b); aspect-ratio: 120 / 170; visibility: hidden; will-change: transform; }
+.bro__in { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; }
+.bro__body { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bro__head { position: absolute; width: calc(var(--b) * var(--hw)); left: calc(var(--b) * (.5 - var(--hw) * var(--hx))); bottom: calc(86.5% - var(--hd) * 1%); transform-origin: calc(var(--hx) * 100%) 100%; will-change: transform; }
+.bro__head img { display: block; width: 100%; height: auto; }
+.bro__head .bro__horn { position: absolute; inset: 0; opacity: 0; }
+.bro__shadow { position: absolute; left: 8%; right: 8%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, #0a1040aa, transparent); }
+.bro-say {
+  position: absolute; z-index: 4; margin: 0; width: max-content; max-width: min(216px, 62vw); padding: 10px 14px; border-radius: 16px;
+  background: #fff; color: #a5121f; font-size: clamp(14px, 1.5vw, 16px); font-weight: 800; line-height: 1.4; text-align: center; text-wrap: balance;
+  box-shadow: 0 6px 20px #0006; opacity: 0; transform: scale(.4); transform-origin: var(--tail, 50%) 100%; pointer-events: none;
+}
+.bro-say::after { content: ""; position: absolute; left: var(--tail, 50%); top: calc(100% - 1px); margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+.bro-say.is-on { opacity: 1; transform: none; transition: transform .35s cubic-bezier(.3, 1.7, .5, 1), opacity .15s; }
+.flight__tip { position: absolute; left: 0; right: 0; bottom: max(24px, 5vh); z-index: 3; pointer-events: none; text-align: center; margin: 0; font-size: 14px; color: var(--ink); text-shadow: 0 1px 6px #0a0f38; }
 
 .train {
   --u: 1.12;
@@ -279,14 +329,17 @@ main { position: relative; z-index: 2; }
   padding: 0; border: 0; background: none; cursor: pointer;
   will-change: transform;
 }
-.sleigh { width: calc(var(--u) * 246px); height: calc(var(--u) * 174px); flex: none; overflow: visible; position: relative; z-index: 2; filter: drop-shadow(0 6px 14px #0008); }
+.sleigh { width: calc(var(--u) * 246px); height: calc(var(--u) * 174px); flex: none; overflow: visible; position: relative; z-index: 2; }
 .sleigh img { position: absolute; left: -5.88%; top: -18.33%; width: 111.77%; max-width: none; height: auto; }
+.sleigh img:first-child { filter: drop-shadow(0 6px 14px #0008); will-change: transform; } /* đổ bóng riêng phần đứng yên, khỏi tính lại mỗi khung hình */
+.sleigh .santa__head { left: 36.4%; top: -14.2%; width: 33%; transform-origin: 58% 88%; animation: jolly 1.6s ease-in-out infinite alternate; }
+@keyframes jolly { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-1.5%); } }
 .sleigh .santa__arm { transform-origin: 63% 54%; animation: wave 1s ease-in-out infinite alternate; }
-@keyframes wave { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+@keyframes wave { from { transform: rotate(0deg); } to { transform: rotate(22deg); } }
 .train__deers { display: flex; flex-direction: row; align-items: flex-end; margin-left: calc(var(--u) * -4px); margin-bottom: calc(var(--u) * 34px); position: relative; }
 .train__deers::before {
   content: ""; position: absolute; left: calc(var(--u) * -30px); right: calc(var(--u) * 40px); top: calc(var(--u) * 34px);
-  height: 2px; background: linear-gradient(90deg, #ffd27a, #ffd27acc); box-shadow: 0 0 6px #ffd27a;
+  height: 2px; background: linear-gradient(90deg, #ffd27a, #ffd27acc); box-shadow: 0 0 6px #ffd27a; opacity: var(--rope, 1);
 }
 .deer {
   position: relative; flex: none;
@@ -299,13 +352,13 @@ main { position: relative; z-index: 2; }
 .deer svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .deer .leg { transform-box: fill-box; transform-origin: 50% 0; animation: gallop .5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.12s); }
 .deer .leg--b { animation-direction: alternate-reverse; }
+.train.is-ground .leg { animation: none; } /* còn đứng dưới đất thì chưa phi */
 @keyframes gallop { from { transform: rotate(-32deg); } to { transform: rotate(26deg); } }
 .deer__head {
   position: absolute; width: calc(var(--u) * 84px); left: calc(var(--u) * 52px); bottom: calc(var(--u) * 42px);
   transform: rotate(6deg); transform-origin: 30% 90%;
-  filter: drop-shadow(0 4px 8px #0007);
 }
-.deer__head img { width: 100%; height: auto; }
+.deer__head img { width: 100%; height: auto; filter: drop-shadow(0 4px 8px #0007); will-change: transform; }
 .nose-glow {
   position: absolute; width: 18%; aspect-ratio: 1; border-radius: 50%;
   transform: translate(-50%, -50%);
@@ -316,7 +369,7 @@ main { position: relative; z-index: 2; }
 }
 @keyframes noseGlow { from { opacity: .45; transform: translate(-50%, -50%) scale(.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.25); } }
 .train__bubble {
-  position: absolute; left: calc(var(--u) * 84px); top: calc(var(--u) * -40px); z-index: 3;
+  position: absolute; left: calc(var(--u) * 84px); top: calc(var(--u) * -68px); z-index: 3;
   padding: 8px 14px; border-radius: 16px 16px 16px 4px;
   background: #fff; color: #c1121f; font-weight: 800; font-size: 16px; white-space: nowrap;
   box-shadow: 0 6px 20px #0006;

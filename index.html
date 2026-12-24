@@ -26,10 +26,26 @@
 
   <div class="progress" aria-hidden="true"><span class="progress__fill" id="progressFill"></span></div>
 
-  <button class="music" type="button" id="music" hidden aria-pressed="true" aria-label="Tắt / bật nhạc">
-    <span class="music__icon"><svg class="ic" aria-hidden="true"><use href="#i-music-notes"/></svg></span>
-    <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i></span>
-  </button>
+  <div class="music is-off" id="music" hidden>
+    <button class="music__open" type="button" id="musicOpen" aria-expanded="false" aria-controls="musicPanel" aria-label="Chọn nhạc">
+      <span class="music__icon"><svg class="ic" aria-hidden="true"><use href="#i-music-notes"/></svg></span>
+      <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="music__now" id="musicNow"></span>
+    </button>
+    <button class="music__skip" type="button" data-music="next" aria-label="Qua bài kế"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13l10-6.5zM16.5 5H19v14h-2.5z"/></svg></button>
+    <div class="music__panel" id="musicPanel" hidden data-lenis-prevent>
+      <p class="music__label" id="musicLabel">Đang chọn</p>
+      <p class="music__title" id="musicTitle" aria-live="polite"></p>
+      <p class="music__artist" id="musicArtist"></p>
+      <div class="music__ctrl">
+        <button type="button" data-music="prev" aria-label="Bài trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5.5v13L9 12zM5 5h2.5v14H5z"/></svg></button>
+        <button class="music__play" type="button" id="musicPlay" aria-label="Phát nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-play" d="M7 4.5v15L20 12z"/><path class="p-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <button type="button" data-music="next" aria-label="Bài kế"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13L15 12zM16.5 5H19v14h-2.5z"/></svg></button>
+      </div>
+      <ol class="music__list" id="musicList"></ol>
+    </div>
+  </div>
+
   <div id="ytMusicHost" class="yt-host" aria-hidden="true"></div>
 
   <!-- ===================== MÀN 0: NHÀ THỜ & CHUÔNG ===================== -->
@@ -126,16 +142,23 @@
           <img class="forest" src="img/art/forest.webp" width="1920" height="276" alt="" loading="lazy" />
 
           <div class="caps" id="flightCaps">
-            <p class="cap" data-a="0" data-b=".2">Bắc Cực, đêm 24/12… ông già Noel đang ngồi thở dài thườn thượt…</p>
-            <p class="cap" data-a=".2" data-b=".38">Đàn tuần lộc của ông xin nghỉ phép hết rồi. Quà thì chưa giao, xe thì không ai kéo…</p>
-            <p class="cap" data-a=".38" data-b=".78">May quá! Có <b>5 chú tuần lộc mũi đỏ</b> từ LightHuman xung phong kéo xe <svg class="ic ic--gold" aria-hidden="true"><use href="#i-sparkle"/></svg></p>
-            <p class="cap" data-a=".78" data-b="1.01">Mà 5 chú tuần lộc này là ai vậy ta? Cuộn tiếp để điểm danh nè <svg class="ic ic--gold" aria-hidden="true"><use href="#i-arrow-down"/></svg></p>
+            <p class="cap" data-a="0" data-b=".075">Bắc Cực, đêm 24/12… ông già Noel đang ngồi thở dài thườn thượt…</p>
+            <p class="cap" data-a=".075" data-b=".16">Đàn tuần lộc của ông xin nghỉ phép hết rồi. Quà thì chưa giao, xe thì không ai kéo…</p>
+            <p class="cap" data-a=".16" data-b=".475">“Ông ơi, để tụi con kéo cho!”<span class="cap__sub">Đã có <b id="broCount">0</b>/5 anh em xung phong</span></p>
+            <p class="cap" data-a=".475" data-b=".57">Đủ <b>5 anh em</b> rồi! Mà khoan… sao mũi ai cũng đỏ vậy ta?</p>
+            <p class="cap" data-a=".57" data-b=".665">Úm ba la… hô <b>biến!</b></p>
+            <p class="cap" data-a=".665" data-b=".9">May quá! Có <b>5 chú tuần lộc mũi đỏ</b> từ LightHuman xung phong kéo xe <svg class="ic ic--gold" aria-hidden="true"><use href="#i-sparkle"/></svg></p>
+            <p class="cap" data-a=".9" data-b="1.01">Mà 5 chú tuần lộc này là ai vậy ta? Cuộn tiếp để điểm danh nè <svg class="ic ic--gold" aria-hidden="true"><use href="#i-arrow-down"/></svg></p>
           </div>
+
+          <div class="flight__ground" id="flightGround" aria-hidden="true"></div>
+          <div class="bros" id="bros" aria-hidden="true"></div>
+          <p class="bro-say" id="broSay" aria-hidden="true"></p>
 
           <button class="train" type="button" id="train" aria-label="Xe trượt của ông già Noel, bấm để ông chào">
             <span class="train__bubble" id="trainBubble" aria-hidden="true">Ho ho ho! Merry Christmas!</span>
             <span class="sleigh" aria-hidden="true">
-              <img src="img/art/sleigh.webp" alt="" /><img class="santa__arm" src="img/art/arm.webp" alt="" />
+              <img src="img/art/sleigh-empty.webp" alt="" /><img class="santa__head" src="img/art/santa-head.webp" alt="" /><img class="santa__arm" src="img/art/arm.webp" alt="" />
             </span>
             <span class="train__deers" id="deers"></span>
           </button>

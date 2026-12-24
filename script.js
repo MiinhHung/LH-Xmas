@@ -206,6 +206,8 @@
     // thu nhỏ đẹp sẵn về đúng cỡ hiển thị, để lúc tuyết rơi không phải thu nhỏ lại từng khung hình
     const px = Math.min(devicePixelRatio || 1, 2);
     const shrink = (src, size) => make(Math.round(size * px), (c, R) => { c.imageSmoothingQuality = "high"; c.drawImage(src, -R, -R, R * 2, R * 2); });
+    // giữ dưới dạng ảnh thường: canvas vẽ sẵn sẽ bị xóa trắng nếu card đồ họa khởi động lại (máy ngủ dậy), ảnh thì không
+    const keep = (cv) => { const im = new Image(); im.src = cv.toDataURL(); return im; };
     const blob = (c, x, y, r, a) => {
       const g = c.createRadialGradient(x, y, 0, x, y, r);
       g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(.45, `rgba(246,250,255,${a * .6})`); g.addColorStop(1, "rgba(226,238,255,0)");
@@ -215,13 +217,13 @@
     const puffs = Array.from({ length: 6 }, () => make(64, (c, R) => {
       blob(c, 0, 0, R * .85, .9);
       for (let i = 0; i < 6; i++) { const a = rand(0, 6.283), d = rand(.1, .32) * R; blob(c, Math.cos(a) * d, Math.sin(a) * d, rand(.4, .65) * R, .5); }
-    })).map((cv) => shrink(cv, 12));
+    })).map((cv) => keep(shrink(cv, 12)));
     // hạt sát ống kính: nhòe, ngoài vùng nét
-    const bokeh = make(128, (c, R) => {
+    const bokeh = keep(make(128, (c, R) => {
       const g = c.createRadialGradient(0, 0, 0, 0, 0, R);
       g.addColorStop(0, "rgba(255,255,255,.8)"); g.addColorStop(.5, "rgba(240,246,255,.55)"); g.addColorStop(1, "rgba(220,234,255,0)");
       c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, 6.283); c.fill();
-    });
+    }));
     // tinh thể 6 cánh. hex: bản lục giác ở giữa, arms: [vị trí trên cánh, độ dài nhánh]
     const SHAPES = [
       { hex: .14, arms: [[.36, .26], [.56, .32], [.76, .18]] },
@@ -247,7 +249,7 @@
       c.shadowBlur = 0; c.strokeStyle = "rgba(255,255,255,.92)"; trace();
       c.beginPath(); for (let i = 0; i < 6; i++) c.lineTo(Math.sin(i * Math.PI / 3) * L * hex, -Math.cos(i * Math.PI / 3) * L * hex); c.closePath();
       c.fillStyle = "rgba(214,231,255,.55)"; c.fill(); c.lineWidth = 2.6; c.stroke();
-    })).map((cv) => shrink(cv, 28));
+    })).map((cv) => keep(shrink(cv, 28)));
     return { puffs, bokeh, crystals };
   })();
 
@@ -311,6 +313,7 @@
       }
       c.globalAlpha = 1;
     }
+    cv.addEventListener("contextrestored", resize);
     resize();
     return { resize, step, bump(v = 1) { boost = Math.min(boost + v, 2.2); } };
   })();
@@ -325,6 +328,7 @@
       dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
       cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    cv.addEventListener("contextrestored", resize);
     function add(p) {
       if (parts.length > 900) parts.shift();
       parts.push(Object.assign({ x: 0, y: 0, vx: 0, vy: 0, g: 0, drag: .985, life: 1, decay: .012, size: 3, color: "#fff", type: "dot", rot: 0, vr: 0 }, p));
@@ -409,24 +413,28 @@
 
   // Nhạc nền YouTube playlist
   const Music = (() => {
+    // [mã video YouTube, tên bài, ca sĩ]. Thêm / bớt / đổi thứ tự bài ở đây
     const PLAYLIST = [
-      "aAkMkVFwAoo",
-      "E8gmARGvPlI",
-      "gset79KMmt0",
-      "nlR0MkrRklg",
-      "CQ9q5DD-oUI",
-      "cRbLtqbPYjU",
-      "DiDlmn2tHWM",
-      "iikUeWvZrTU",
-      "TFsZy9t-qDc",
-      "Rnil5LyK_B0",
-      "DkXIJe8CaIc",
-      "ks4xy_HVD9I",
-    ];
+      ["aAkMkVFwAoo", "All I Want for Christmas Is You", "Mariah Carey"],
+      ["E8gmARGvPlI", "Last Christmas", "Wham!"],
+      ["gset79KMmt0", "Snowman", "Sia"],
+      ["nlR0MkrRklg", "Santa Tell Me", "Ariana Grande"],
+      ["CQ9q5DD-oUI", "Jingle Bell Rock", "Bobby Helms"],
+      ["cRbLtqbPYjU", "Feliz Navidad", "José Feliciano"],
+      ["DiDlmn2tHWM", "It’s Beginning to Look a Lot Like Christmas", "Michael Bublé"],
+      ["iikUeWvZrTU", "White Christmas", "Timeless Music"],
+      ["TFsZy9t-qDc", "Rockin’ Around the Christmas Tree", "Brenda Lee"],
+      ["Rnil5LyK_B0", "Let It Snow! Let It Snow! Let It Snow!", "Dean Martin"],
+      ["DkXIJe8CaIc", "Sleigh Ride", "The Ronettes"],
+      ["ks4xy_HVD9I", "Underneath the Tree", "Kelly Clarkson"],
+    ].map(([id, title, artist]) => ({ id, title, artist }));
     let player = null, ready = false, wantPlay = false, warmed = false, playing = false, idx = 0, errors = 0, apiLoaded = false;
     const api = {
-      onChange: null,
+      onChange: null, onTrack: null, onBlocked: null,
+      list: PLAYLIST,
       get playing() { return playing; },
+      get wanted() { return wantPlay; },
+      get index() { return idx; },
       init() {
         if (apiLoaded) return;
         apiLoaded = true;
@@ -438,7 +446,7 @@
           player = new YT.Player("ytMusicHost", {
             width: 200,
             height: 200,
-            videoId: PLAYLIST[0],
+            videoId: PLAYLIST[idx].id,
             playerVars,
             events: {
               onReady() {
@@ -472,6 +480,7 @@
               },
               onError() {
                 errors++;
+                api.onBlocked?.(idx);
                 if (errors < PLAYLIST.length) api.next();
                 else { playing = false; wantPlay = false; api.onChange?.(false); }
               },
@@ -511,10 +520,14 @@
         if (ready && player) player.pauseVideo();
         api.onChange?.(false);
       },
-      next() {
-        idx = (idx + 1) % PLAYLIST.length;
-        if (ready && player) player.loadVideoById(PLAYLIST[idx]);
+      select(i) {
+        idx = (i + PLAYLIST.length) % PLAYLIST.length;
+        api.onTrack?.(idx);
+        if (!ready || !player) return;
+        if (wantPlay) player.loadVideoById(PLAYLIST[idx].id); else player.cueVideoById(PLAYLIST[idx].id);
       },
+      next() { api.select(idx + 1); },
+      prev() { api.select(idx - 1); },
     };
     api.init();
     const unlock = () => {
@@ -564,6 +577,59 @@
       ${DEER_SVG}
       <span class="deer__head"><img src="${m.img}" alt="" decoding="async" /><i class="nose-glow" style="left:${m.nose[0]}%;top:${m.nose[1]}%"></i></span>
     </span>`).join("");
+
+  // 5 anh em lúc còn là người thường: đầu là ảnh thật (bản bỏ sừng tl-N-h.webp), thân vẽ SVG.
+  // top/dark/pants: màu đồ · w: bề ngang đầu so với thân · chin: cằm nằm ở đâu theo chiều ngang ảnh · drop: hạ đầu xuống (ảnh có cổ)
+  // arms: góc tay [trái, phải], 0 là buông xuôi, 100 là giơ ngang vai · wave: tay nào vẫy (0 trái, 1 phải) · say: câu nói khi nhảy ra
+  const BROS = {
+    Fuc: { top: "#23935f", dark: "#0f5538", pants: "#3a4470", boot: "#6b4022", knit: "band", w: .82, chin: .54, arms: [102, 14], wave: 0, item: "lixi", say: "Có phúc cùng hưởng, có xe cùng kéo!" },
+    Bống: { top: "#3f8fd2", dark: "#1d4f86", pants: "#4a3a34", boot: "#2f3a63", knit: "puff", w: .82, chin: .46, arms: [-48, -44], item: "gift", say: "Quà cứ để em ôm, rớt một món em đền!" },
+    Kẹt: { top: "#8b62cf", dark: "#4c2f86", pants: "#2b3358", boot: "#e9e4da", knit: "hood", w: .8, chin: .485, drop: 5, arms: [12, 112], wave: 1, item: "wrench", say: "Kẹt xe hả? Nghề của em là gỡ kẹt!" },
+    Trựn: { top: "#d3343f", dark: "#8a1422", pants: "#5a4632", boot: "#2c2430", knit: "star", w: .84, chin: .46, arms: [22, 10], item: "lantern", say: "Trời tối đã có em soi đường!" },
+    Hùm: { top: "#e0a63c", dark: "#97631a", pants: "#2c3a4f", boot: "#7a2230", knit: "plain", scarf: "#c8202f", w: .72, chin: .5, arms: [18, 104], wave: 1, say: "Đủ 5 anh em rồi, lên đồ thôi!" },
+  };
+  function broSvg(o, id) {
+    const SKIN = "#f0c09a", ARM = "M42 31 Q31 45 27 62", LEG = "M50 86 L47.500 150", BOOT = "M38 144h19v17q0 4-4 4H31q-5 0-4-6 1.500-6 11-8z";
+    const TORSO = "M43 20 Q60 13 77 20 Q86 24 86 36 L83 90 Q60 97 37 90 L34 36 Q34 24 43 20Z";
+    const flip = (s, right) => right ? `<g transform="translate(120 0) scale(-1 1)">${s}</g>` : s;
+    const items = {
+      lixi: `<g transform="rotate(-102 24 76)"><rect x="13" y="62" width="22" height="30" rx="2.500" fill="#d9202e" stroke="#ffd67a" stroke-width="1.500"/><circle cx="24" cy="77" r="7.500" fill="#ffd67a"/><text x="24" y="80" font-size="7.500" font-weight="800" text-anchor="middle" fill="#b5121f" font-family="Be Vietnam Pro, sans-serif">Phúc</text></g>`,
+      gift: `<g transform="rotate(48 25 73)"><rect x="4" y="52" width="42" height="36" rx="3" fill="#d9303c"/><path d="M4 55a3 3 0 0 1 3-3h36a3 3 0 0 1 3 3v7H4z" fill="#ee5560"/><path d="M21 52h8v36h-8z" fill="#ffe2a0"/><path d="M25 52c-5-13-19-10-14-3 3 4 10 4 14 3zm0 0c5-13 19-10 14-3-3 4-10 4-14 3z" fill="#ffd67a" stroke="#c98a2c" stroke-width=".8"/></g>`,
+      wrench: `<g transform="rotate(-14 25 74)"><path d="M25 66v32" stroke="#c9d2e6" stroke-width="6" stroke-linecap="round"/><path d="M25 91a10 10 0 1 0 .1 0zm-3.500 21v-9h7v9z" fill="#c9d2e6"/><path d="M21.500 103h7v11h-7z" fill="#4c2f86" opacity="0"/><path d="M23.500 68v26" stroke="#fff" stroke-width="1.500" opacity=".7"/></g>`,
+      lantern: `<g transform="rotate(-22 24 76)"><circle cx="24" cy="98" r="34" fill="url(#${id}l)"/><path d="M16 86q8-14 16 0" stroke="#7a4a14" stroke-width="2.200" fill="none"/><path d="M14 87h20l-2 5H16z" fill="#8a5414"/><path d="M15.500 92h17l1.500 18h-20z" fill="#ffe9a8" stroke="#8a5414" stroke-width="2"/><path d="M24 107c-5-3-4-8 0-12 4 4 5 9 0 12z" fill="#ff9148"/><path d="M12.500 110h23v4h-23z" fill="#8a5414"/></g>`,
+    };
+    const limbs = (out) => {
+      const arm = (right) => `<g class="b-arm b-arm--${right ? "r" : "l"}">${out
+        ? `<path d="${ARM}" stroke="#fff" stroke-width="23"/><circle cx="25" cy="73" r="11.500" fill="#fff"/>`
+        : `<path d="M31 69q6 3 4 9" stroke="${SKIN}" stroke-width="5"/><circle cx="25" cy="73" r="7.800" fill="${SKIN}"/><path d="M21.500 77v3M25 78v3M28.500 77v2.500" stroke="#c98d66" stroke-width="1.100"/>
+          <path d="${ARM}" stroke="${o.dark}" stroke-width="17"/><path d="${ARM}" stroke="${o.top}" stroke-width="14"/><path d="M37 33Q28 46 24.500 58" stroke="#fff" stroke-width="2.500" opacity=".28"/>
+          <path d="M20 61.500L33.500 65" stroke="${o.dark}" stroke-width="7.500"/><path d="M20 61.500L33.500 65" stroke="#fff" stroke-width="5" opacity=".82"/>${o.item && right === (o.item === "wrench") ? items[o.item] : ""}`}</g>`;
+      const leg = (right) => `<g class="b-leg b-leg--${right ? "r" : "l"}">${out
+        ? `<path d="${LEG}" stroke="#fff" stroke-width="27"/><path d="${BOOT}" fill="#fff" stroke="#fff" stroke-width="8"/>`
+        : `<path d="${LEG}" stroke="${o.pants}" stroke-width="20"/><path d="M45 92L42.500 140" stroke="#fff" stroke-width="2.500" opacity=".16"/><path d="M57 96L55 142" stroke="#000" stroke-width="3" opacity=".18"/>
+          <path d="${BOOT}" fill="${o.boot}"/><path d="M28 163.500h29" stroke="#0005" stroke-width="3"/><path d="M37 146h21" stroke="#fff" stroke-width="6.500" opacity=".92"/>`}</g>`;
+      return { arms: flip(arm(true), true) + arm(false), legs: flip(leg(true), true) + leg(false) };
+    };
+    const knit = {
+      band: `<path d="M30 44h60M30 60h60" stroke="#fff" stroke-width="2"/><path d="M32 52l5-4 5 4 5-4 5 4 5-4 5 4 5-4 5 4 5-4 5 4 5-4" stroke="#ffd67a" stroke-width="2.200" fill="none"/><path d="M38 70l4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5" stroke="#e8505b" stroke-width="2.400" fill="none"/>`,
+      puff: `<path d="M32 36q28 8 56 0M32 50q28 8 56 0M32 64q28 8 56 0M32 78q28 8 56 0" stroke="${o.dark}" stroke-width="2" fill="none"/><path d="M34 40q26 7 52 0M34 54q26 7 52 0M34 68q26 7 52 0" stroke="#fff" stroke-width="1.500" fill="none" opacity=".35"/><path d="M60 18v76" stroke="#ffe2a0" stroke-width="2.500"/>`,
+      hood: `<path d="M44 66h32l5 20H39z" fill="${o.dark}" opacity=".55"/><path d="M53 24v20M67 24v16" stroke="#fff" stroke-width="2"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M60 45v15M53.500 48.800l13 7.500M66.500 48.800l-13 7.500"/></g>`,
+      star: `<path d="M60 38l4.500 9.300 10.200 1.300-7.500 7 1.900 10.100-9.100-5-9.100 5 1.900-10.100-7.500-7 10.200-1.300z" fill="#ffd67a"/><path d="M30 76h60M30 82h60" stroke="#fff" stroke-width="2.600"/><path d="M34 34h2m6 4h2m32-4h2m6 6h2M38 62h2m40 2h2" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>`,
+      plain: `<path d="M46 30v60M53 30v62M67 30v62M74 30v60" stroke="${o.dark}" stroke-width="1.600" opacity=".55"/><path d="M57 36l6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6M63 36l-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6" stroke="#fff" stroke-width="1.700" fill="none" opacity=".6"/>`,
+    };
+    const a = limbs(true), b = limbs(false);
+    return `<svg class="bro__body" viewBox="0 0 120 170" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <defs><clipPath id="${id}c"><path d="${TORSO}"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>${o.item === "lantern" ? `<radialGradient id="${id}l"><stop offset="0" stop-color="#ffd67a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb23e" stop-opacity="0"/></radialGradient>` : ""}</defs>
+      ${a.legs}${a.arms}<path d="${TORSO}" fill="#fff" stroke="#fff" stroke-width="8"/>
+      ${b.legs}<path d="${TORSO}" fill="${o.top}"/><g clip-path="url(#${id}c)">${knit[o.knit]}<path d="M34 88q26 9 52 0" stroke="${o.dark}" stroke-width="9"/><path d="M30 10h60v90H30z" fill="url(#${id}g)"/></g>
+      <path d="M46 20q14 10 28 0" stroke="${o.scarf || o.dark}" stroke-width="${o.scarf ? 11 : 8}"/>${o.scarf ? `<path d="M69 24l5 30" stroke="${o.scarf}" stroke-width="11"/><path d="M69 36l9-1.500M70.500 44l9-1.500" stroke="#ffd67a" stroke-width="2.200"/>` : ""}
+      ${b.arms}</svg>`;
+  }
+  $("#bros").innerHTML = sleighOrder.map(({ m }, k) => {
+    const o = BROS[m.nick], n = TEAM.indexOf(m) + 1;
+    return `<div class="bro" style="--hw:${o.w};--hx:${o.chin};--hd:${o.drop || 0}"><i class="bro__shadow"></i><div class="bro__in">${broSvg(o, "bro" + k)}
+      <span class="bro__head"><img src="img/team/tl-${n}-h.webp" alt="" decoding="async" /><img class="bro__horn" src="${m.img}" alt="" decoding="async" /></span></div></div>`;
+  }).join("");
 
   // Thẻ điểm danh
   $("#rail").innerHTML = TEAM.map((m, i) => `
@@ -749,13 +815,43 @@
   /* ----------------------------------------------------------
      10. VÀO TRANG CHÍNH
      ---------------------------------------------------------- */
-  const musicBtn = $("#music");
-  Music.onChange = (on) => musicBtn.setAttribute("aria-pressed", String(on));
+  const musicBtn = $("#music"), musicPanel = $("#musicPanel"), musicOpen = $("#musicOpen"), musicPlay = $("#musicPlay"), musicList = $("#musicList");
+  function showMusic(on) {
+    musicBtn.classList.toggle("is-off", !on);
+    musicPlay.classList.toggle("is-on", on);
+    $("#musicLabel").textContent = on ? "Đang phát" : "Đang chọn";
+    musicPlay.setAttribute("aria-label", on ? "Tạm dừng nhạc" : "Phát nhạc");
+  }
+  function showTrack(i) {
+    const t = Music.list[i];
+    $("#musicNow").textContent = $("#musicTitle").textContent = t.title;
+    $("#musicArtist").textContent = t.artist;
+    musicOpen.setAttribute("aria-label", `Chọn nhạc. Đang chọn: ${t.title}, ${t.artist}`);
+    $$("button", musicList).forEach((b, k) => { b.classList.toggle("is-now", k === i); if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    gsap.fromTo("#musicNow", { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: .35 });
+  }
+  musicList.innerHTML = Music.list.map((t, i) => `<li><button type="button" data-track="${i}"><i>${i + 1}</i><span><b>${t.title}</b><small>${t.artist}</small></span></button></li>`).join("");
+  Music.onChange = showMusic;
+  Music.onTrack = showTrack;
+  Music.onBlocked = (i) => { const b = $$("button", musicList)[i]; b.classList.add("is-blocked"); b.querySelector("small").textContent = "Bài này không phát được ở đây"; };
   function setMusic(on) {
     if (on) Music.play(); else Music.pause();
-    musicBtn.setAttribute("aria-pressed", String(on));
+    showMusic(on);
   }
-  musicBtn.addEventListener("click", () => setMusic(!Music.playing));
+  function openMusic(open) {
+    if (open === !musicPanel.hidden) return;
+    musicPanel.hidden = !open; musicOpen.setAttribute("aria-expanded", String(open));
+    if (!open) return;
+    gsap.fromTo(musicPanel, { y: -10, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .3, ease: "back.out(1.6)" });
+    const now = $(".is-now", musicList); musicList.scrollTop = now.offsetTop - musicList.clientHeight / 2 + now.offsetHeight / 2;
+  }
+  musicOpen.addEventListener("click", () => openMusic(musicPanel.hidden));
+  musicPlay.addEventListener("click", () => setMusic(!Music.playing));
+  $$("[data-music]", musicBtn).forEach((b) => b.addEventListener("click", () => { Music.play(); showMusic(true); Music[b.dataset.music](); }));
+  musicList.addEventListener("click", (e) => { const b = e.target.closest("[data-track]"); if (b) { Music.play(); showMusic(true); Music.select(+b.dataset.track); } });
+  addEventListener("pointerdown", (e) => { if (!e.target.closest("#music")) openMusic(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !musicPanel.hidden) { openMusic(false); musicOpen.focus(); } });
+  showTrack(0); showMusic(false);
 
   // Dây đèn giăng trên đầu màn Merry Christmas + tia lấp lánh quanh chữ.
   // Mỗi thứ gom vào 3 lớp nháy lệch nhịp, trình duyệt chỉ phải đổi độ mờ của lớp.
@@ -858,44 +954,146 @@
   gsap.to(".hero__inner", { y: -80, opacity: .2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
   // --- MÀN 2: chuyến bay ---
-  const train = $("#train");
-  gsap.set(train, { x: -3000, y: 0 });
-  function trainPath() {
-    const W = innerWidth, H = innerHeight, tw = train.offsetWidth, th = train.offsetHeight;
-    return [
-      { x: -tw - 60, y: H * .8 - th / 2 },
-      { x: W * .5 - tw / 2, y: H * .5 - th / 2 },
-      { x: W + 80, y: H * .12 - th / 2 },
-    ];
-  }
+  // Cuộn tới mốc nào thì cảnh đó tự diễn trọn vẹn: 5 anh em lần lượt nhảy ra → biến thành tuần lộc → xe tới đón, cả đàn nhảy vào dây kéo → bay.
+  // Cuộn ngược lên thì diễn lùi lại. Riêng đoạn bay chạy theo tay cuộn.
+  const train = $("#train"), sleighEl = $(".sleigh"), deersEl = $("#deers"), ground = $("#flightGround"), sayEl = $("#broSay"), broCount = $("#broCount");
   const flightTl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: { trigger: "#flightTrack", start: "top top", end: "bottom bottom", scrub: 1, invalidateOnRefresh: true },
   });
-  flightTl
-    .fromTo(".flight__moon", { scale: .55, y: 120 }, { scale: 1.08, y: -30, duration: 1 }, 0)
-    .to(train, { motionPath: () => ({ path: trainPath(), curviness: 1.1, autoRotate: true, fromCurrent: false }), duration: .56, ease: "power1.inOut" }, .34);
+  flightTl.fromTo(".flight__moon", { scale: .55, y: 120 }, { scale: 1.08, y: -30, duration: 1 }, 0);
   $$("#flightCaps .cap").forEach((cap, i, all) => {
     const a = +cap.dataset.a, b = +cap.dataset.b;
-    flightTl.fromTo(cap, { autoAlpha: 0, y: 30, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: .05, ease: "power2.out" }, Math.max(0, a));
-    if (i < all.length - 1) flightTl.to(cap, { autoAlpha: 0, y: -30, filter: "blur(6px)", duration: .05, ease: "power2.in" }, b - .05);
+    flightTl.fromTo(cap, { autoAlpha: 0, y: 30, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: .022, ease: "power2.out" }, Math.max(0, a));
+    if (i < all.length - 1) flightTl.to(cap, { autoAlpha: 0, y: -30, filter: "blur(6px)", duration: .02, ease: "power2.in" }, b - .02);
   });
-  flightTl.fromTo(".flight__tip", { autoAlpha: 0 }, { autoAlpha: 1, duration: .04 }, .4).to(".flight__tip", { autoAlpha: 0, duration: .04 }, .88);
+  flightTl.fromTo(".flight__tip", { autoAlpha: 0 }, { autoAlpha: 1, duration: .02 }, .76).to(".flight__tip", { autoAlpha: 0, duration: .02 }, .9);
   flightTl.set({}, {}, 1);
 
-  // vệt sáng sau xe trượt
-  let lastTrainX = null, flightVisible = false;
-  ScrollTrigger.create({ trigger: "#flightTrack", start: "top bottom", end: "bottom top", onToggle: (s) => (flightVisible = s.isActive) });
-  tickers.push(() => {
-    if (!flightVisible) return;
-    const x = gsap.getProperty(train, "x");
-    if (lastTrainX !== null && Math.abs(x - lastTrainX) > .4) {
-      const r = $(".sleigh").getBoundingClientRect();
-      const ex = r.left + r.width * .08, ey = r.top + r.height * .9;
-      for (let i = 0; i < 3; i++) FX.add({ x: ex + rand(-6, 6), y: ey + rand(-10, 10), vx: rand(-1.2, -.2), vy: rand(-.3, .6), g: .01, decay: rand(.012, .022), size: rand(1.5, 3.2), type: Math.random() < .4 ? "star" : "dot", color: pick(["#fff", "#ffd27a", "#fff2c4", "#6fd2ff"]), rot: rand(0, 3), drag: .98 });
+  (() => {
+    const MARKS = [.17, .23, .29, .35, .41, .57, .665];        // mốc cuộn (0..1) của 5 cú nhảy, biến hình, xe tới
+    const TIME = [.95, .95, .95, .95, .95, 2.300, 2.100];      // mỗi cảnh diễn mấy giây
+    const FLY = [.76, .95];                                    // đoạn cuộn dành cho chuyến bay
+    const bros = $$(".bro").map((el, k) => ({
+      el, o: BROS[sleighOrder[k].m.nick], inner: $(".bro__in", el), head: $(".bro__head", el), horn: $(".bro__horn", el), shadow: $(".bro__shadow", el),
+      armL: $$(".b-arm--l", el), armR: $$(".b-arm--r", el), legL: $$(".b-leg--l", el), legR: $$(".b-leg--r", el), deer: $$(".deer")[k],
+    }));
+    const ease = (t) => t * t * (3 - 2 * t), out = (t) => 1 - Math.pow(1 - t, 3), back = (t) => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2);
+    const seg = (v, a, d) => clamp((v - a) / d, 0, 1), mix = (a, b, t) => a + (b - a) * t;
+    let L = null, S = 0, fly = 0, said = -1, visible = false, lastX = 0, lastS = -1;
+
+    // vị trí đứng của từng người và chỗ của từng chú trong dây kéo
+    function layout() {
+      const W = $(".flight__stage").clientWidth, H = $(".flight__stage").clientHeight, b = bros[0].el.offsetWidth, h = bros[0].el.offsetHeight;
+      const gap = Math.min(b * 1.14, (W - b * 1.25) / 4), tight = gap < b * .9; // màn hẹp: đứng so le hai hàng như chụp ảnh nhóm
+      const tw = train.offsetWidth, th = train.offsetHeight, fit = Math.min(1, (W - 44) / tw), x0 = (W - tw) / 2 - (W < tw ? 8 : 0), y0 = H * .72 - th / 2;
+      const slots = bros.map((_, k) => ({ x: W / 2 + (k - 2) * gap, y: H * .93 - (tight && k % 2 ? b * .62 : 0) }));
+      const from = bros.map(({ deer }, k) => {
+        const cx = deersEl.offsetLeft + deer.offsetLeft + deer.offsetWidth / 2, by = deersEl.offsetTop + deer.offsetTop + deer.offsetHeight * .94;
+        return { x: (slots[k].x - x0 - tw / 2) / fit + tw / 2 - cx, y: (slots[k].y - y0 - th / 2) / fit + th / 2 - by };
+      });
+      bros.forEach(({ el }, k) => { el.style.zIndex = tight && k % 2 ? 1 : 2; });
+      L = { W, H, b, h, tw, th, fit, x0, y0, slots, from, tight };
+      said = -1; lastS = -1;
     }
-    lastTrainX = x;
-  });
+    const burst = (x, y, n) => { FX.snowBurst(x, y, n); FX.sparkle(x, y, Math.round(n * .8)); };
+    const stageTop = () => $(".flight__stage").getBoundingClientRect().top;
+    // những thứ chỉ xảy ra một lần khi cảnh chạy tới (tuyết bung, tiếng động)
+    function events(a, b) {
+      const hit = (t) => a < t && b >= t, top = stageTop();
+      bros.forEach((_, k) => {
+        const p = L.slots[k];
+        if (hit(k + .05)) Sound.pop();
+        if (hit(k + .62)) { FX.snowBurst(p.x, top + p.y, 12); Sound.chime(k); }
+        if (hit(5 + (.12 * k + .1) / 1.9)) Sound.chime(k + 2);
+        if (hit(5 + (.95 + .11 * k + .18) / 1.9)) { burst(p.x, top + p.y - L.b * .7, 16); Sound.pop(); }
+      });
+      if (hit(6.3)) Sound.whoosh();
+      if (hit(6.9)) Sound.sparkle();
+    }
+
+    function render(time) {
+      const { W, H, b, h, fit, slots, from } = L, still = reduceMotion ? 0 : 1;
+      const morph = clamp(S - 5, 0, 1) * 1.9, hitch = clamp(S - 6, 0, 1);
+      bros.forEach((r, k) => {
+        const q = clamp(S - k, 0, 1), p = slots[k], horn = seg(morph, .12 * k, .35), poof = seg(morph, .95 + .11 * k, .4);
+        const show = q > 0 && poof < .5;
+        r.el.style.visibility = show ? "visible" : "hidden";
+        if (show) {
+          const t = Math.min(1, q / .62), land = seg(q, .62, .38), air = Math.pow(Math.sin(Math.PI * Math.min(1, q / .8)), .7);
+          const y = (1 - t) * h * 1.7 - 4 * t * (1 - t) * h * .95;
+          const squash = land < 1 ? Math.sin(land * Math.PI * 2) * (1 - land) * .2 : 0, breathe = Math.sin(time * 2.600 + k * 1.300) * .012 * land * still;
+          const shrink = poof * 2;
+          r.el.style.transform = `translate(${p.x - b / 2 - (1 - t) * b * .9}px, ${p.y - h + y}px)`;
+          r.inner.style.transform = `rotate(${(1 - t) * -26 + Math.sin(shrink * 18) * 5 * Math.sign(shrink)}deg) scale(${(1 + squash * .7 - breathe) * (1 - shrink * .55)}, ${(1 - squash + breathe) * (1 + shrink * .12)})`;
+          r.shadow.style.transform = `translateY(${-y}px) scale(${.35 + .65 * t})`; r.shadow.style.opacity = t * .8;
+          const w = Math.sin(time * 6.500 + k) * 13 * land * still, up = Math.max(air, seg(morph, .5 + .11 * k, .4));
+          const set = (els, ang, o) => { const v = `rotate(${ang.toFixed(1)} ${o})`; if (els.last !== v) { els.last = v; els.forEach((e) => e.setAttribute("transform", v)); } }; // tay chân đứng yên thì khỏi vẽ lại
+          set(r.armL, mix(r.o.arms[0] + (r.o.wave === 0 ? w : 0), 120, up), "42 31"); set(r.armR, mix(r.o.arms[1] + (r.o.wave === 1 ? w : 0), 120, up), "42 31");
+          set(r.legL, air * 24, "50 86"); set(r.legR, air * 24, "50 86");
+          r.head.style.transform = `rotate(${Math.sin(time * 1.700 + k * 2) * 2.500 * still - air * 6}deg) scale(${1 + Math.sin(Math.PI * horn) * .16})`;
+          r.horn.style.opacity = horn > .3 ? 1 : 0;
+        }
+        // tuần lộc: hiện ra đúng chỗ người vừa đứng, rồi nhảy vào dây kéo
+        const born = seg(poof, .5, .5), hop = seg(hitch, .06 + .08 * k, .3), e = ease(hop), f = from[k];
+        r.deer.style.opacity = born > 0 ? 1 : 0;
+        r.deer.style.translate = `${f.x * (1 - e)}px ${f.y * (1 - e) - 4 * hop * (1 - hop) * H * .2 / fit}px`;
+        r.deer.style.scale = mix(1.12, 1, e) * (born < 1 ? .3 + .7 * back(born) : 1);
+        r.deer.style.rotate = `${Math.sin(hop * Math.PI * 2) * -14}deg`;
+      });
+      // đàn vào hàng xong thì xe trượt sà xuống từ góc trái, móc dây
+      const come = out(seg(hitch, .32, .52));
+      sleighEl.style.translate = `${-(L.x0 + L.tw) / fit * (1 - come)}px ${-H * .45 / fit * (1 - come)}px`;
+      sleighEl.style.rotate = `${(1 - come) * 14}deg`;
+      deersEl.style.setProperty("--rope", seg(hitch, .86, .14));
+      train.classList.toggle("is-ground", S < 6.9);
+      train.style.pointerEvents = S >= 7 ? "auto" : "none";
+      // đường bay: nhấc lên khỏi mặt tuyết, lướt ngang mặt trăng rồi vút ra góc phải
+      const P = [[L.x0, L.y0], [L.x0 + W * .03, H * .5 - L.th / 2], [L.x0 + W * .24, H * .46 - L.th / 2], [W + 90, H * .2 - L.th / 2]], u = 1 - fly;
+      const at = (i) => u * u * u * P[0][i] + 3 * u * u * fly * P[1][i] + 3 * u * fly * fly * P[2][i] + fly * fly * fly * P[3][i];
+      gsap.set(train, { x: at(0), y: at(1), rotation: -12 * ease(seg(fly, 0, .3)), scale: mix(fit, 1, ease(seg(fly, 0, .6))) });
+      ground.style.transform = `translateY(${ease(seg(fly, .1, .5)) * 110}%)`;
+
+      // bóng thoại của người vừa nhảy ra
+      const idx = S < 5.030 ? Math.floor(S - .7) : -1;
+      if (idx !== said) {
+        said = idx; sayEl.classList.remove("is-on");
+        if (idx >= 0) {
+          sayEl.textContent = bros[idx].o.say;
+          const p = slots[idx], w = sayEl.offsetWidth, left = clamp(p.x - w / 2, 12, W - w - 12), headTop = (k) => slots[k].y - h - bros[k].head.offsetHeight * .93;
+          const top = (L.tight && idx ? Math.min(headTop(1), headTop(idx)) : headTop(idx)) - sayEl.offsetHeight - 8; // hai hàng: nói phía trên hàng sau, khỏi che mặt ai
+          sayEl.style.left = left + "px"; sayEl.style.top = top + "px"; sayEl.style.setProperty("--tail", clamp(p.x - left, 18, w - 18) + "px");
+          sayEl.classList.add("is-on");
+        }
+      }
+      const n = String(clamp(Math.floor(S + .4), 0, 5)); if (broCount.textContent !== n) broCount.textContent = n;
+    }
+
+    ScrollTrigger.create({ trigger: "#flightTrack", start: "top bottom", end: "bottom top", onToggle: (s) => (visible = s.isActive) });
+    ScrollTrigger.addEventListener("refresh", () => { layout(); render(0); });
+    layout(); render(0);
+    tickers.push((time, k) => {
+      const p = flightTl.scrollTrigger.progress, goal = MARKS.filter((m) => p >= m).length, before = S;
+      if (!visible && S === goal) return;
+      if (reduceMotion || !visible) S = goal;
+      else if (S < goal || (S > goal && fly < .01)) {
+        const dir = Math.sign(goal - S), at = clamp(dir > 0 ? Math.floor(S + 1e-6) : Math.ceil(S - 1e-6) - 1, 0, 6), hurry = 1 + Math.max(0, Math.abs(goal - S) - 1) * .7;
+        const next = S + dir * k / 60 / TIME[at] * hurry * (dir < 0 ? 1.8 : 1), edge = dir > 0 ? at + 1 : at;
+        S = dir > 0 ? Math.min(next, edge) : Math.max(next, edge);
+        if (dir > 0) events(before, S);
+      }
+      const want = S >= 7 ? clamp((p - FLY[0]) / (FLY[1] - FLY[0]), 0, 1) : 0;
+      fly = visible && !reduceMotion ? fly + (want - fly) * (1 - Math.pow(.88, k)) : want;
+      if (Math.abs(want - fly) < .0005) fly = want;
+      if (S === lastS && (S === 0 || S === 7) && fly === want && lastX === fly) return; // đứng yên thì khỏi vẽ lại
+      const moving = Math.abs(fly - lastX) > .0004 || (S > 6.35 && S < 6.8); lastX = fly; lastS = S;
+      render(time);
+      if (visible && moving && fly < .99) { // vệt sáng sau xe trượt
+        const r = sleighEl.getBoundingClientRect(), ex = r.left + r.width * .08, ey = r.top + r.height * .9;
+        for (let i = 0; i < 3; i++) FX.add({ x: ex + rand(-6, 6), y: ey + rand(-10, 10), vx: rand(-1.2, -.2), vy: rand(-.3, .6), g: .01, decay: rand(.012, .022), size: rand(1.5, 3.2), type: Math.random() < .4 ? "star" : "dot", color: pick(["#fff", "#ffd27a", "#fff2c4", "#6fd2ff"]), rot: rand(0, 3), drag: .98 });
+      }
+    });
+  })();
 
   // bấm vào xe: ông già Noel chào + rơi quà
   train.addEventListener("click", () => {
@@ -1522,7 +1720,7 @@
      ---------------------------------------------------------- */
   // chạm vào chỗ trống: tuyết lấp lánh bung ra
   addEventListener("pointerdown", (e) => {
-    if (e.target.closest("button, a, .rope, #finale, input")) return;
+    if (e.target.closest("button, a, .rope, #finale, input, .music")) return;
     FX.snowBurst(e.clientX, e.clientY, 9);
   });
   // gõ "hohoho" để mưa quà
@@ -1544,7 +1742,7 @@
   if (/[?&]skip\b/.test(location.search)) {
     opened = true; intro.remove();
     document.body.classList.remove("is-locked");
-    lenis?.start(); musicBtn.hidden = false; musicBtn.setAttribute("aria-pressed", "false");
+    lenis?.start(); musicBtn.hidden = false; showMusic(false);
     requestAnimationFrame(() => ScrollTrigger.refresh());
   }
 

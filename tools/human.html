@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Cắt sừng, tai nai khỏi ảnh team</title>
+<!--
+  Tạo img/team/tl-N-h.webp (bản "người thường": bỏ sừng + tai nai, giữ mũ Noel và khuôn mặt) từ img/team/tl-N.webp.
+  Chạy http-server ở thư mục gốc, mở /tools/human.html, bấm vào từng ảnh để tải về.
+  CUT: đường mép mũ theo điểm ảnh của ảnh gốc (ngang 520). l: mép trái từ dưới lên, r: mép phải từ trên xuống.
+-->
+<body style="margin:0;background:#2b6;font:14px sans-serif">
+<div id="out" style="display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start"></div>
+<script>
+  const CUT = {
+    1: { l: [[80,212],[85,202],[86,188],[94,162],[104,141],[117,127],[134,110],[150,101],[139,82]], r: [[374,42],[383,53],[399,72],[422,95],[438,116],[449,140],[457,163],[462,186],[470,190],[485,193],[497,202],[505,215],[509,230],[520,232]] },
+    2: { l: [[78,214],[84,205],[87,191],[96,168],[108,150],[122,132],[136,117],[151,104],[141,82]], r: [[374,32],[384,47],[400,64],[420,84],[437,107],[449,135],[456,163],[458,188],[467,190],[484,197],[495,208],[502,225],[504,240],[520,242]] },
+    3: { l: [[76,226],[82,214],[82,196],[86,176],[94,159],[104,146],[117,134],[130,120],[143,111],[154,104],[146,86]], r: [[374,30],[377,54],[399,71],[419,91],[436,112],[450,137],[459,165],[465,191],[469,211],[483,211],[496,219],[506,233],[512,251],[520,253]] },
+    4: { l: [[70,256],[76,250],[79,240],[88,211],[100,188],[117,165],[134,149],[150,138],[147,112]], r: [[370,48],[379,64],[398,86],[421,109],[438,132],[452,158],[461,188],[466,219],[472,227],[485,229],[502,236],[512,249],[516,263],[520,265]] },
+    5: { l: [[68,214],[77,212],[79,200],[87,174],[97,154],[111,134],[127,117],[143,103],[138,80]], r: [[375,28],[379,42],[398,59],[421,81],[441,106],[455,135],[464,161],[468,188],[476,191],[490,197],[505,208],[513,225],[520,237]] },
+  };
+  const OUT = 400; // bề ngang ảnh xuất ra
+  const load = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+  const canvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };
+  window.results = {};
+  window.done = (async () => {
+    for (const [n, { l, r }] of Object.entries(CUT)) {
+      const im = await load(`../img/team/tl-${n}.webp`), W = im.naturalWidth, H = im.naturalHeight;
+      // vùng bỏ: bên trái mép trái và bên phải mép phải của mũ
+      const region = (c) => {
+        const [bx, by] = l[0], [gx, gy] = l.at(-1), [rx, ry] = r[0]; // hai đầu nới thêm vào khe trống giữa gạc và mũ
+        c.beginPath(); c.moveTo(-9, by + 14); c.lineTo(bx - 9, by + 14); l.forEach((p) => c.lineTo(...p)); c.lineTo(gx + 19, gy - 30); c.lineTo(gx + 40, -9); c.lineTo(-9, -9); c.closePath();
+        c.moveTo(rx - 14, -9); c.lineTo(rx - 9, ry - 12); r.forEach((p) => c.lineTo(...p)); c.lineTo(W + 9, r.at(-1)[1]); c.lineTo(W + 9, -9); c.closePath();
+      };
+      const [cut, a] = canvas(W, H); a.drawImage(im, 0, 0);
+      a.globalCompositeOperation = "destination-out"; a.filter = "blur(.7px)"; region(a); a.fill();
+      // viền trắng mới dọc theo mép vừa cắt, chỉ nằm trong bóng ảnh cũ nên không làm dày viền chỗ khác
+      const [sil, b] = canvas(W, H); b.drawImage(cut, 0, 0); b.globalCompositeOperation = "source-in"; b.fillStyle = "#fff"; b.fillRect(0, 0, W, H);
+      const [ring, d] = canvas(W, H); for (let i = 0; i < 32; i++) d.drawImage(sil, Math.cos(i / 32 * 6.2832) * 10, Math.sin(i / 32 * 6.2832) * 10);
+      d.globalCompositeOperation = "destination-in"; d.drawImage(im, 0, 0);
+      const [o, e] = canvas(OUT, Math.round(H * OUT / W)); e.imageSmoothingQuality = "high";
+      e.drawImage(ring, 0, 0, o.width, o.height); e.drawImage(cut, 0, 0, o.width, o.height);
+      // gọt mấy mẩu gạc li ti còn dính ở mép: làm mờ bóng ảnh rồi chỉ giữ phần đặc
+      const [m, g] = canvas(o.width, o.height); g.filter = "blur(5px)"; g.drawImage(o, 0, 0); g.filter = "none";
+      const px = g.getImageData(0, 0, m.width, m.height); for (let i = 3; i < px.data.length; i += 4) px.data[i] = Math.max(0, Math.min(255, (px.data[i] - 104) * 9)); g.putImageData(px, 0, 0);
+      e.globalCompositeOperation = "destination-in"; e.drawImage(m, 0, 0);
+      const url = o.toDataURL("image/webp", .86); results[n] = url;
+      const link = document.createElement("a"); link.href = url; link.download = `tl-${n}-h.webp`; const pic = new Image(); pic.src = url; pic.width = 355; link.append(pic); out.append(link);
+    }
+    return Object.keys(results).length;
+  })();
+</script>

@@ -5,7 +5,7 @@ Trang chúc Giáng sinh 2026 của **Team Ma Cà Tưng** gửi Anh, Chị, Em nh
 ## Câu chuyện
 0. **Nhà thờ trong đêm tuyết** – kéo dây chuông 3 lần → cửa nhà thờ mở, bay xuyên qua cửa
 1. **Merry Christmas** – logo LightHuman, trăng, phố tuyết
-2. **Chuyến bay** – cuộn để ông già Noel cưỡi xe do 5 tuần lộc kéo bay qua mặt trăng (bấm vào xe!)
+2. **Chuyến bay** – cuộn tới đâu, 5 anh em lần lượt nhảy ra tới đó (người thường, mỗi người một câu) → hô biến thành 5 tuần lộc → xe trượt sà tới, cả đàn kéo ông già Noel bay qua mặt trăng (bấm vào xe!)
 3. **Điểm danh tuần lộc** – cuộn dọc → trượt ngang từng thẻ, bấm vào mũi đỏ
 4. **Cây thông LightHuman** – thắp 5 quả châu, đỉnh cây là logo LightHuman
 5. **Bốc quà dự báo 2027**
@@ -21,6 +21,9 @@ Mở `script.js`, phần đầu file:
 - `VOUCHER`: bật/tắt phần quà trong thiệp và tên món quà (mặc định "1 cây kẹo mút + 1 gói snack")
 - `FORTUNES`: các lời dự báo 2027 in trong thiệp
 - `CARDS`: lời chúc và màu chữ của 6 tấm thiệp, theo thứ tự 6 hộp quà. Mỗi lần mở trang chỉ bốc được 1 hộp, tải lại trang thì bốc hộp mới
+- `BROS`: câu nói, quần áo của 5 anh em ở màn chuyến bay
+- `PLAYLIST`: danh sách nhạc (mã video YouTube, tên bài, ca sĩ)
+
 Nội dung lá thư nằm trong `index.html` (tìm `paper__body`).
 
 ## Chạy thử
@@ -30,12 +33,14 @@ npx http-server -p 5173 -c-1
 Mở `http://localhost:5173` (thêm `?skip` để bỏ qua màn nhà thờ khi chỉnh sửa).
 
 ## Công nghệ
-HTML/CSS/JS thuần · GSAP (ScrollTrigger, SplitText, MotionPath) · Lenis · Canvas · Web Audio (chuông & Jingle Bells tự tổng hợp, không dùng file nhạc).
+HTML/CSS/JS thuần · GSAP (ScrollTrigger, SplitText, MotionPath) · Lenis · Canvas · Web Audio (chuông và tiếng động tự tổng hợp) · nhạc nền phát từ YouTube, bấm nút nhạc góc phải để chọn bài hoặc qua bài.
 
 ## Hình vẽ
 
 Hình được vẽ bằng code, muốn đổi thì sửa rồi xuất lại (cần Python, Pillow, Chrome):
 
+- `tools/santa.html`: ghép ảnh chân dung (nền trắng) vào ông già Noel, ra `img/art/santa-head.webp` và `sleigh-empty.webp`. Muốn về ông già Noel vẽ tay: trong `index.html` đổi `sleigh-empty.webp` thành `sleigh.webp` và bỏ thẻ ảnh `santa__head`
+- `tools/human.html`: tạo ảnh đầu không sừng `img/team/tl-N-h.webp` từ `tl-N.webp`, chạy lại khi đổi ảnh
 - `python tools/church.py [church|door|town]`: nhà thờ và phố Noel màn mở đầu
 - `python tools/gifts.py`: 6 hộp quà dựng 3D (three.js) ở màn bốc quà, nơ và giấy gói của 6 tấm thiệp, hộp quà rơi. Cần mạng khi chạy
 - `python tools/art.py card`: cành thông, đèn và cảnh tuyết trang trí 6 tấm phiếu quà

@@ -1,0 +1,74 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Ghép mặt vào ông già Noel</title>
+<!--
+  Tạo img/art/santa-head.webp (đầu ông già Noel từ ảnh chân dung nền trắng, đã đội mũ) và img/art/sleigh-empty.webp (xe trượt bỏ đầu vẽ cũ).
+  Chạy http-server ở thư mục gốc, mở /tools/santa.html, chọn ảnh, bấm vào từng hình để tải về.
+  JAW, BEARD theo điểm ảnh của ảnh gốc 529x593; đổi ảnh khác thì chỉnh lại. Ảnh gốc không để trong repo.
+-->
+<body style="margin:0;background:#26306e;font:14px sans-serif;color:#fff">
+<input type="file" id="file" accept="image/*" /> <label><input type="checkbox" id="beard" checked /> râu</label>
+<div id="out" style="display:flex;gap:10px;align-items:flex-start"></div>
+<script>
+  const JAW = [[150,384],[172,388],[178,425],[192,454],[215,477],[245,491],[285,498],[320,495],[345,484],[366,466],[384,440],[402,404],[430,398]];
+  const BEARD_IN = [[164,372],[177,404],[198,434],[228,456],[262,468],[300,471],[338,464],[368,446],[392,416],[408,384]];
+  const BEARD_OUT = [[152,376],[154,430],[172,486],[208,532],[250,560],[288,572],[326,560],[366,530],[398,482],[414,430],[420,384]];
+  const canvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d", { willReadFrequently: true })]; };
+  let seed = 7; const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * seed / 2147483647; };
+  const along = (pts, t) => { const f = t * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)), u = f - i; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u]; };
+  const smooth = (c, pts, first = true) => { if (first) c.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) { const [a, b] = pts[i], [d, e] = pts[i + 1]; c.quadraticCurveTo(a, b, (a + d) / 2, (b + e) / 2); } c.lineTo(...pts.at(-1)); };
+
+  async function head(im, withBeard) {
+    seed = 7;
+    const W = im.naturalWidth, H = im.naturalHeight, PAD = 14, [c, x] = canvas(W, H); x.drawImage(im, 0, 0);
+    // tách nền: loang từ mép ảnh qua các điểm trắng tinh, nên răng, mũ và tròng kính không bị thủng
+    const d = x.getImageData(0, 0, W, H), p = d.data, bg = new Uint8Array(W * H), st = [], white = (i) => Math.min(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]) >= 250;
+    const push = (i) => { if (!bg[i] && white(i)) { bg[i] = 1; st.push(i); } };
+    for (let a = 0; a < W; a++) for (let b = 0; b < H; b++) if (b < 8 || b > H - 4) bg[b * W + a] = 1;
+    for (let a = 0; a < W; a++) push(8 * W + a); for (let b = 8; b < H - 4; b++) { push(b * W); push(b * W + W - 1); }
+    push(150 * W + 156); // khe giữa đuôi mũ và mũ
+    while (st.length) { const i = st.pop(), a = i % W; if (a) push(i - 1); if (a < W - 1) push(i + 1); push(i - W); push(i + W); }
+    // tăng nét nhẹ (unsharp), không vẽ thêm chi tiết nên mặt giữ nguyên
+    const [bl, y] = canvas(W, H); y.filter = "blur(1.6px)"; y.drawImage(im, 0, 0); const q = y.getImageData(0, 0, W, H).data;
+    for (let i = 0; i < p.length; i += 4) for (let k = 0; k < 3; k++) p[i + k] = Math.max(0, Math.min(255, p[i + k] + (p[i + k] - q[i + k]) * .75));
+    x.putImageData(d, 0, 0);
+    const [m, g] = canvas(W, H), md = g.createImageData(W, H); for (let i = 0; i < bg.length; i++) md.data[i * 4 + 3] = bg[i] ? 0 : 255; g.putImageData(md, 0, 0);
+    const [m2, g2] = canvas(W, H); g2.filter = "blur(1.4px)"; g2.drawImage(m, 0, 0); const mm = g2.getImageData(0, 0, W, H); for (let i = 3; i < mm.data.length; i += 4) mm.data[i] = Math.max(0, Math.min(255, (mm.data[i] - 140) * 2.6)); g2.putImageData(mm, 0, 0);
+    x.globalCompositeOperation = "destination-in"; x.drawImage(m2, 0, 0);
+    x.beginPath(); x.moveTo(-9, -9); x.lineTo(-9, 384); smooth(x, [[-9, 384], ...JAW], false); x.lineTo(W + 9, 398); x.lineTo(W + 9, -9); x.closePath(); x.fill(); x.globalCompositeOperation = "source-over";
+    if (withBeard) {
+      const [b, z] = canvas(W, H); z.beginPath(); smooth(z, BEARD_OUT); smooth(z, [...BEARD_IN].reverse(), false); z.closePath();
+      const gr = z.createLinearGradient(0, 380, 0, 575); gr.addColorStop(0, "#fbfcff"); gr.addColorStop(.55, "#eef2fd"); gr.addColorStop(1, "#c3cdee"); z.fillStyle = gr; z.fill(); z.lineCap = "round";
+      for (let k = 0; k < 520; k++) { // sợi râu
+        const t = rnd(0, 1), [ax, ay] = along(BEARD_IN, t), [ox, oy] = along(BEARD_OUT, t), s = rnd(-.04, .55), e = s + rnd(.35, .6), w = rnd(-9, 9);
+        z.beginPath(); z.moveTo(ax + (ox - ax) * s, ay + (oy - ay) * s); z.quadraticCurveTo(ax + (ox - ax) * (s + e) / 2 + w, ay + (oy - ay) * (s + e) / 2, ax + (ox - ax) * e + w * .4, ay + (oy - ay) * e);
+        z.strokeStyle = rnd(0, 1) < .62 ? "#ffffff" : "#b4c0e6"; z.globalAlpha = rnd(.45, .9); z.lineWidth = rnd(1.4, 3.6); z.stroke();
+      }
+      x.shadowColor = "#5a2c1c88"; x.shadowBlur = 7; x.shadowOffsetY = -1; x.drawImage(b, 0, 0); x.shadowColor = "transparent";
+    }
+    // viền trắng kiểu nhãn dán như đầu 5 anh em
+    const [sil, s] = canvas(W, H); s.drawImage(c, 0, 0); s.globalCompositeOperation = "source-in"; s.fillStyle = "#fff"; s.fillRect(0, 0, W, H);
+    const X0 = 68 - PAD, Y0 = 20 - PAD, OW = 446 - 68 + PAD * 2, OH = (withBeard ? 574 : 498) - 20 + PAD * 2, [o, e] = canvas(OW, OH);
+    for (let i = 0; i < 40; i++) e.drawImage(sil, -X0 + Math.cos(i / 40 * 6.2832) * 7, -Y0 + Math.sin(i / 40 * 6.2832) * 7);
+    e.drawImage(c, -X0, -Y0); return o;
+  }
+
+  async function sleigh() {
+    const im = new Image(); im.src = "../img/art/sleigh.webp"; await im.decode();
+    const [o, c] = canvas(im.naturalWidth, im.naturalHeight), K = 3.6; c.drawImage(im, 0, 0); c.setTransform(K, 0, 0, K, 100 - 64, 22 * K); // toạ độ như sleigh() trong tools/art.py
+    const rim = (t) => { const u = 1 - t; return [u * u * 142 + 2 * u * t * 76 + t * t * 10, u * u * 57 + 2 * u * t * 66 + t * t * 54]; };
+    c.globalCompositeOperation = "destination-out"; c.beginPath(); c.moveTo(71.5, -21); c.lineTo(132, -21); for (let t = .06; t <= .56; t += .02) { const [a, b] = rim(t); if (a >= 71.5 && a <= 132) c.lineTo(a, b - 1.9); } c.closePath(); c.fill();
+    c.globalCompositeOperation = "destination-over"; // áo choàng vẽ lại phía sau thành xe
+    const g = c.createRadialGradient(92, 50, 2, 98, 62, 30); g.addColorStop(0, "#f05a5e"); g.addColorStop(.5, "#c9202f"); g.addColorStop(1, "#7a0f1e"); c.fillStyle = g;
+    c.beginPath(); c.moveTo(72, 70); c.bezierCurveTo(71, 52, 82, 45, 92, 44); c.lineTo(107, 44); c.bezierCurveTo(118, 46, 126, 54, 125, 70); c.closePath(); c.fill();
+    return o;
+  }
+
+  async function run(src) {
+    const im = new Image(); im.src = src; await im.decode(); out.innerHTML = ""; window.results = {};
+    for (const [name, c, q] of [["santa-head", await head(im, beard.checked), .9], ["sleigh-empty", await sleigh(), .88]]) {
+      const url = c.toDataURL("image/webp", q), a = document.createElement("a"), pic = new Image(); results[name] = url; pic.src = url; a.href = url; a.download = name + ".webp"; a.append(pic); out.append(a);
+    }
+  }
+  let last; file.onchange = () => run(last = URL.createObjectURL(file.files[0])); beard.onchange = () => last && run(last);
+</script>
