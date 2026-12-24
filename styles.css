@@ -225,6 +225,8 @@ main { position: relative; z-index: 2; }
   box-shadow: 0 0 60px #fff1c988, 0 0 160px #ffe6a044;
 }
 .hero__inner { position: relative; z-index: 1; max-width: 760px; }
+/* chữ viết tay rộng hơn cột trên điện thoại: khóa cột lại để nội dung không lệch phải */
+.hero { grid-template-columns: minmax(0, 1fr); justify-items: center; }
 .hero__string { position: absolute; top: 0; left: 50%; width: max(100%, 860px); aspect-ratio: 1200 / 130; transform: translateX(-50%); pointer-events: none; }
 .hero__string svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .hero__string .tw { will-change: opacity; animation: twinkle 1.8s ease-in-out infinite; }
@@ -382,6 +384,7 @@ main { position: relative; z-index: 2; }
 
 /* ---------- TREE ---------- */
 .xtree { position: relative; padding: 16vh 0 14vh; }
+.xtree { overflow-x: clip; } /* cây rộng hơn màn hình điện thoại */
 .tree {
   position: relative;
   width: min(86vw, 420px, calc(var(--vh) * .62 * 300 / 380));
