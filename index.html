@@ -176,7 +176,7 @@
           <img class="forest" src="img/art/forest.webp" width="1920" height="276" alt="" loading="lazy" />
           <header class="roster__head">
             <p class="kicker">Điểm danh</p>
-            <h2 class="sec-title" id="rosterTitle">5 chú tuần lộc <span class="script neon-gold">Ma Cà Tưng</span></h2>
+            <h2 class="sec-title" id="rosterTitle">Sếp Minh và <span class="script neon-gold">5 chú tuần lộc</span></h2>
             <p class="roster__tip"><svg class="ic" aria-hidden="true"><use href="#i-hand-tap"/></svg> Bấm vào Sếp Minh và mũi đỏ thử xem</p>
           </header>
           <div class="rail" id="rail"></div>
@@ -260,40 +260,6 @@
         <button class="btn" type="button" id="voucherSave" hidden><svg class="ic" aria-hidden="true"><use href="#i-download-simple"/></svg> Tải ảnh thiệp</button>
       </div>
 
-      <!-- Thể lệ giải đặc biệt, tách riêng với phần bốc quà -->
-      <!-- Giải đặc biệt: một hộp quà lớn, giấy gói + nơ + chân tuyết vẽ bằng tools/art.py bonus -->
-      <aside class="bonus" id="bonus" aria-labelledby="bonusTitle">
-        <div class="bonus__lid" aria-hidden="true"><img src="img/art/bow.webp" width="336" height="288" alt="" loading="lazy" /></div>
-        <div class="bonus__box">
-          <div class="bonus__paper">
-            <p class="bonus__count"><svg viewBox="-32 -32 64 64" aria-hidden="true"><circle r="25" fill="#c9922f"/><circle r="25" fill="none" stroke="#c9922f" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 9.817"/><circle r="22" fill="#b3232e" stroke="#ffe39a" stroke-width="1.4"/></svg><span><b>4</b> giải</span></p>
-            <p class="bonus__kicker">Giải đặc biệt</p>
-            <h3 class="bonus__title" id="bonusTitle">Buổi ăn Giáng sinh ấm áp</h3>
-            <p class="bonus__place">tại <b>Nhà hàng ChanKanKun</b></p>
-            <p class="bonus__lead">Giải này tách riêng với quà trong hộp, bốc trúng món gì bạn vẫn còn cơ hội. Đăng bài kèm ảnh chương trình lên mạng xã hội, để chế độ <b>công khai</b> và gắn đủ 2 hashtag:</p>
-            <p class="bonus__tag"><span data-tag>#NoelLightHuman2026</span> <span data-tag>#LightHuman</span></p>
-            <p class="bonus__more">Gắn thêm cho vui: <b data-tag>#PersonnelLove</b> <b data-tag>#GiangSinhAmAp</b> <b data-tag>#MaCaTung</b></p>
-            <button class="bonus__copy" id="tagCopy" type="button" aria-live="polite">Chép cả 5 hashtag</button>
-            <p class="bonus__lead">Rồi rủ mọi người vào tương tác. <b>4 bài đăng điểm cao nhất</b> sẽ được đi ăn!</p>
-            <ul class="bonus__points" aria-label="Cách tính điểm">
-              <li><b>1 <small>điểm</small></b><span>mỗi lượt thích</span></li>
-              <li><b>2 <small>điểm</small></b><span>mỗi bình luận</span></li>
-              <li><b>3 <small>điểm</small></b><span>mỗi lượt chia sẻ</span></li>
-            </ul>
-            <p class="bonus__deadline">Chốt điểm lúc <b>12:00 trưa 26/12</b></p>
-            <div class="bonus__notes">
-              <h4>Lưu ý nhỏ</h4>
-              <ul>
-                <li>Mỗi người chỉ bốc quà <b>1 lần</b>. Ban Tổ Chức đã khóa phần bốc lại, nên chọn hộp thật kỹ nha!</li>
-                <li>Bình luận nào cũng được cộng điểm, một người bình luận nhiều lần vẫn tính hết. Chỉ trừ kiểu đếm số “1, 2, 3…” thôi nha!</li>
-                <li>Bài phải để công khai và có đủ 2 hashtag chính thì Ban Tổ Chức mới tìm thấy để chấm điểm.</li>
-                <li>Ban Tổ Chức là đơn vị đưa ra quyết định cuối cùng.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="bonus__foot" aria-hidden="true"></div>
-      </aside>
     </section>
 
     <!-- ===================== MÀN 6: THƯ TỪ BẮC CỰC ===================== -->
@@ -368,9 +334,10 @@
     <div class="vmodal__box">
       <p class="vmodal__title" id="vmodalTitle">Ảnh thiệp của bạn</p>
       <img class="vmodal__img" id="vmodalImg" alt="Ảnh thiệp Giáng sinh" />
-      <p class="vmodal__hint">Trên điện thoại: <b>nhấn giữ vào ảnh</b> rồi chọn “Lưu ảnh”.</p>
+      <p class="vmodal__hint">Bấm <b>Tải về</b>. Nếu máy không cho tải thì <b>nhấn giữ vào ảnh</b> rồi chọn “Lưu ảnh”.</p>
       <div class="vmodal__actions">
         <a class="btn" id="vmodalDl" href="#" download><svg class="ic" aria-hidden="true"><use href="#i-download-simple"/></svg> Tải về</a>
+        <button class="btn btn--ghost" type="button" id="vmodalShare" hidden>Chia sẻ</button>
         <button class="btn btn--ghost" type="button" id="vmodalClose">Đóng</button>
       </div>
     </div>

@@ -1,8 +1,8 @@
 // Gộp docs/*.md thành một trang docs/tong-hop.html (nhúng sẵn hình và font, gửi riêng file vẫn xem được)
 // Chạy: node tools/docs.js   (cần mạng để tải font)
 const fs = require("fs"), path = require("path"), R = path.join(__dirname, "..");
-const FILES = ["README.md", "1-qua-va-phan-bo.md", "2-cau-chuc.md", "3-giai-dac-biet.md", "4-van-hanh.md"];
-const NAV = ["Tóm tắt", "Quà", "Câu chúc", "Giải đặc biệt", "Vận hành"];
+const FILES = ["README.md", "1-qua-va-phan-bo.md", "2-cau-chuc.md", "3-van-hanh.md"];
+const NAV = ["Tóm tắt", "Quà", "Câu chúc", "Vận hành"];
 const img = (n) => `data:image/webp;base64,${fs.readFileSync(path.join(R, "img/art", n)).toString("base64")}`;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const inline = (s) => esc(s).split(/(`[^`]+`)/).map((p) => p[0] === "`" ? `<code>${p.slice(1, -1)}</code>` : p
@@ -94,7 +94,7 @@ footer img { display: block; width: 100%; height: auto; }
 </style>
 </head>
 <body>
-<header><img src="${img("bow.webp")}" alt="" /><h1>Noel LightHuman 2026</h1><p>Tổng hợp quà, câu chúc, thể lệ và cách vận hành của team Ma Cà Tưng</p></header>
+<header><img src="${img("bow.webp")}" alt="" /><h1>Noel LightHuman 2026</h1><p>Tổng hợp quà, câu chúc và cách vận hành của team Ma Cà Tưng</p></header>
 <nav aria-label="Mục lục">${NAV.map((n, k) => `<a href="#s${k}">${n}</a>`).join("")}</nav>
 <main>
 ${body}

@@ -1401,26 +1401,29 @@
   }
 
   const vmodal = $("#vmodal"), vmodalImg = $("#vmodalImg");
-  let voucherUrl = null;
+  let voucherUrl = null, voucherFile = null;
+  const isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   $("#voucherSave").addEventListener("click", async () => {
     const btn = $("#voucherSave"); btn.disabled = true;
     try {
-      const blob = await renderCard(); if (!blob) return;
-      const name = `thiep-noel-${picked.code}.png`;
-      const file = new File([blob], name, { type: "image/png" });
-      if (isTouch && navigator.canShare?.({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: "Thiệp Giáng sinh" }); return; } catch (e) { if (e.name === "AbortError") return; }
-      }
+      const blob = await renderCard(); if (!blob) throw new Error("no image");
+      const name = `thiep-noel-${picked.code}.png`, dl = $("#vmodalDl");
+      voucherFile = new File([blob], name, { type: "image/png" });
       if (voucherUrl) URL.revokeObjectURL(voucherUrl);
       voucherUrl = URL.createObjectURL(blob);
-      // máy tính: tải thẳng; điện thoại / Zalo / Messenger: hiện ảnh để nhấn giữ lưu
-      if (!isTouch) { const a = document.createElement("a"); a.href = voucherUrl; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
-      vmodalImg.src = voucherUrl; $("#vmodalDl").href = voucherUrl; $("#vmodalDl").download = name;
+      vmodalImg.src = dl.href = voucherUrl; dl.download = name;
+      let share = false; try { share = isPhone && !!navigator.canShare?.({ files: [voucherFile] }); } catch (e) {}
+      $("#vmodalShare").hidden = !share;
       vmodal.hidden = false; lenis?.stop();
       gsap.fromTo(".vmodal__box", { y: 30, scale: .92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .5, ease: "back.out(1.7)" });
       Sound.sparkle();
+      if (!isPhone) dl.click(); // máy tính (kể cả máy có cảm ứng): tải thẳng. Điện thoại, Zalo, Messenger: hiện ảnh để tự bấm hoặc nhấn giữ
+    } catch (e) {
+      console.error(e); say("Chưa tạo được ảnh thiệp. Bạn bấm lại, hoặc chụp màn hình tấm thiệp giúp nha!");
     } finally { btn.disabled = false; }
   });
+  // bảng chia sẻ của điện thoại chỉ mở khi người xem tự bấm, không bắt nút tải phải chờ
+  $("#vmodalShare").addEventListener("click", () => { navigator.share({ files: [voucherFile], title: "Thiệp Giáng sinh" }).catch(() => {}); });
   const closeModal = () => { vmodal.hidden = true; lenis?.start(); };
   $("#vmodalClose").addEventListener("click", closeModal);
   vmodal.addEventListener("click", (e) => { if (e.target === vmodal) closeModal(); });
@@ -1475,16 +1478,6 @@
         gsap.fromTo("#voucherSave", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6, delay: 1.7 });
       }, "-=.35");
   }));
-
-  // chép cả bộ hashtag trong bảng giải đặc biệt
-  $("#tagCopy").addEventListener("click", async (e) => {
-    const b = e.currentTarget, tags = $$("#bonus [data-tag]").map((t) => t.textContent).join(" ");
-    let ok = true;
-    try { await navigator.clipboard.writeText(tags); }
-    catch (err) { const t = document.createElement("textarea"); t.value = tags; t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove(); b.focus({ preventScroll: true }); }
-    b.textContent = ok ? "Đã chép, dán vào bài đăng nha!" : "Máy không cho chép, bạn gõ tay giúp nha!";
-    clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = "Chép cả 5 hashtag"; }, 3000);
-  });
 
   // --- MÀN 6: thư từ Bắc Cực ---
   const paper = $("#paper"), paperBody = $(".paper__body"), envBack = $(".env__back");

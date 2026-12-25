@@ -11,7 +11,7 @@ git pull
 npx vercel --prod
 ```
 
-Chạy xong, mở trang thật rồi bấm Ctrl + F5. Thấy 6 hộp quà thắt nơ lấp lánh và bảng Giải đặc biệt hình hộp quà đỏ là đã lên bản mới.
+Chạy xong, mở trang thật rồi bấm Ctrl + F5. Thấy 6 hộp quà thắt nơ lấp lánh và phần điểm danh có tiêu đề "Sếp Minh và 5 chú tuần lộc" là đã lên bản mới.
 
 ## 2. Bốc thử
 
