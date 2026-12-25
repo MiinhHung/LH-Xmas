@@ -693,6 +693,7 @@ body.is-locked .layer--snow { z-index: 55; }
 .gcard__gift p { margin: 0; }
 .gcard__gift b { display: block; text-wrap: balance; font-size: 17px; font-weight: 800; line-height: 1.35; }
 .gcard__gift span { display: block; font-size: 13.5px; line-height: 1.45; color: #6b5a45; text-wrap: balance; }
+.gcard__gift .gcard__sweet { font-size: 15px; font-weight: 700; color: #33251a; }
 .gcard__code { writing-mode: vertical-rl; transform: rotate(180deg); font: 800 27px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .04em; color: var(--ink); }
 .gcard__seal { text-align: center; font-size: 14px; font-weight: 800; color: var(--ink); }
 .gcard__seal img { display: block; width: 76px; height: 76px; margin: 0 auto 2px; }

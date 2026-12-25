@@ -31,13 +31,16 @@
   const ORN_FACE = { Trựn: [48.7, 26, 95], Kẹt: [49, 26.7, 99.3], Bống: [49.7, 28.3, 105], Hùm: [50.3, 34.3, 126.7], Fuc: [50, 26.7, 105] };
 
   // Phần quà trong thiệp: bật / tắt và sửa tên món quà ở đây. sweets: bánh kẹo của 6 thiệp, theo thứ tự 6 hộp.
-  // Món bí mật bốc từ hộp quà thật, web không đếm được số quà còn lại nên không báo trúng món gì
+  // gifts: [tên món, số lượng], số lượng càng nhiều càng dễ trúng. Web không trừ được số quà đã trúng ở máy khác
   const VOUCHER = {
     enabled: true,
     sweets: ["Kẹo ngọt ngào, bánh giòn tan", "Kẹo yêu thương, bánh ấm lòng", "Kẹo vui vẻ, bánh thơm lừng", "Kẹo lấp lánh, bánh may mắn", "Kẹo dịu dàng, bánh mềm môi", "Kẹo rộn ràng, bánh no nê"],
-    secret: "1 món bí mật",
-    how: "Tải ảnh thiệp (hoặc chụp màn hình) rồi tìm team Ma Cà Tưng để bốc hộp quà thật nha!",
-    howImage: "Đưa thiệp cho team Ma Cà Tưng để bốc hộp quà thật nha!",
+    gifts: [
+      ["1 chiếc cài tóc xinh", 4], ["1 chiếc vòng tay", 3], ["1 chiếc đồng hồ", 13], ["1 chiếc nhẫn", 6],
+      ["1 cái ôm nồng cháy với 1 bạn tùy chọn", 4], ["1 ly cà phê CEO mời", 3], ["1 bữa trưa thân thương cùng CEO", 3],
+    ],
+    how: "Tải ảnh thiệp (hoặc chụp màn hình) rồi tìm team Ma Cà Tưng để nhận quà nha!",
+    howImage: "Đưa thiệp cho team Ma Cà Tưng để nhận quà nha!",
   };
 
   const FORTUNES = [
@@ -1239,7 +1242,10 @@
   store.set("pick", null);
   let picked = null;
 
-  const giftName = () => `${VOUCHER.sweets[picked.box]} + ${VOUCHER.secret}`;
+  function drawGift() {
+    let n = Math.random() * VOUCHER.gifts.reduce((s, g) => s + g[1], 0);
+    return VOUCHER.gifts.find((g) => (n -= g[1]) < 0)[0];
+  }
   function say(text) {
     giftStatus.hidden = false; giftStatus.textContent = text;
     gsap.fromTo(giftStatus, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: .4 });
@@ -1252,7 +1258,8 @@
       gcard.style.setProperty("--" + v, `url("${new URL(`img/art/${f.replace("#", picked.box)}.webp`, document.baseURI)}")`);
     $("#cardWish").textContent = t.wish;
     $("#fortuneText").textContent = FORTUNES[picked.fortune];
-    $("#voucherGift").textContent = giftName();
+    $("#voucherGift").textContent = picked.gift;
+    $("#voucherSweet").textContent = "+ " + VOUCHER.sweets[picked.box];
     $("#voucherHow").textContent = VOUCHER.how;
     $("#voucherCode").textContent = picked.code;
     $(".gcard__gift").hidden = !VOUCHER.enabled;
@@ -1338,8 +1345,9 @@
     k.fillStyle = "#33251a"; k.font = `700 ${fs}px ${F}`; wrapText(k, text, lx, 328 + ty, tw, fs * 1.4);
     if (VOUCHER.enabled) {
       k.drawImage(treat, lx - 8, 450, 88, 88);
-      k.fillStyle = "#33251a"; let gs = 32; do k.font = `800 ${gs}px ${F}`; while (k.measureText(giftName()).width > iw - 98 && --gs > 20); k.fillText(giftName(), lx + 98, 490, iw - 98);
-      k.fillStyle = "#6b5a45"; k.font = `500 21px ${F}`; k.fillText(VOUCHER.howImage, lx + 98, 524, iw - 98);
+      k.fillStyle = "#33251a"; let gs = 32; do k.font = `800 ${gs}px ${F}`; while (k.measureText(picked.gift).width > iw - 98 && --gs > 20); k.fillText(picked.gift, lx + 98, 474, iw - 98);
+      k.font = `700 24px ${F}`; k.fillText("+ " + VOUCHER.sweets[picked.box], lx + 98, 507, iw - 98);
+      k.fillStyle = "#6b5a45"; k.font = `500 21px ${F}`; k.fillText(VOUCHER.howImage, lx + 98, 537, iw - 98);
     }
     // cuống vé: mã + con dấu
     const rx = split + (w - e - split) / 2;
@@ -1398,7 +1406,7 @@
     const lastF = store.get("lastFortune");
     if (FORTUNES.length > 1 && fortune === lastF) fortune = (fortune + 1 + Math.floor(Math.random() * (FORTUNES.length - 1))) % FORTUNES.length;
     store.set("lastFortune", fortune);
-    picked = { box: i, fortune, code: makeCode(), at: Date.now() };
+    picked = { box: i, fortune, gift: drawGift(), code: makeCode(), at: Date.now() };
     // tải sẵn hình của tấm phiếu trong lúc hộp còn đang lắc
     const m = matchMedia("(max-width: 760px)").matches ? "m" : "";
     [`paper${i}`, `garland${i}${m}`, `scene${i}${m}`, `shine${m}`, "bows", "treat", "seal"].forEach((k) => { new Image().src = `img/art/${k}.webp`; });
