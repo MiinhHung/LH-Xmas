@@ -1,5 +1,5 @@
 """Hình vẽ cho trang chính, cùng nét với màn mở đầu -> img/art/*.webp
-Chạy: python tools/art.py [village|tree|items|boxes|card|envelope]   (dùng chung nét vẽ trong tools/church.py)"""
+Chạy: python tools/art.py [village|tree|items|boxes|bonus|card|envelope]   (dùng chung nét vẽ trong tools/church.py)"""
 import math, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
@@ -425,12 +425,45 @@ def PLAID(x, y, w, h):
 WRAP = [rep(lambda r, k: star(0, 0, 2.6 if (r + k) % 2 else 1.7, "#f0c768"), 11, 9), rep(lambda r, k: flake(0, 0, 4, "#e9f2ea", .8), 13, 11), rep(lambda r, k: f'<g transform="scale(1.15)">{DEER(r, k) if r % 2 else PINES(r, k)}</g>', 14, 11),
         rep(lambda r, k: star(0, 0, 2.4, "#dbe6fb") if r % 2 else f'<circle r="1.1" fill="#dbe6fb"/>', 11, 8), lambda x, y, w, h: "".join(P(f"M{x+k*7+3.5} {y}v{h}", stroke="#c9973f", stroke_width=1.3) for k in range(int(w / 7) + 1)), PLAID]
 
+def glint(x, y, r, c="#fffbe8"):
+    """Ngôi sao 4 cánh lấp lánh."""
+    q = r * .13
+    return P(f"M{x} {y-r}Q{x+q} {y-q} {x+r} {y}Q{x+q} {y+q} {x} {y+r}Q{x-q} {y+q} {x-r} {y}Q{x-q} {y-q} {x} {y-r}Z", fill=c)
+
+def dust(x, y, w, h, n):
+    """Kim tuyến rắc trên giấy, dày ở phía trên rồi thưa dần."""
+    return "".join(f'<circle cx="{u(x,x+w):.1f}" cy="{y+h*u(0,1)**1.6:.1f}" r="{u(.18,.5):.2f}" fill="{R.choice(("#fff6d2","#ffe08a","#ffffff"))}" opacity="{u(.45,1):.2f}"/>' for _ in range(n))
+
+def satin(c, x2=1, y2=0):
+    """Màu lụa bóng: sáng tối xen kẽ."""
+    return grad(shade(c, .72), c, mix(c, "#ffffff", .62), c, shade(c, .8), mix(c, "#ffffff", .35), shade(c, .72), x2=x2, y2=y2)
+
+def mix(a, b, k):
+    return "#" + "".join(f"{round(int(a[j:j+2],16)*(1-k)+int(b[j:j+2],16)*k):02x}" for j in (1, 3, 5))
+
+TRIM = "#ffe39a"
+def richbow(x, y, s, c):
+    """Nơ lụa nhiều cánh, viền nhũ vàng, nút đính đá."""
+    dark = shade(c, .5); g, h = satin(c, 1, 1), grad(mix(c, "#ffffff", .3), c, dark, x2=0, y2=1); o = ""
+    def loop(q, a, k):
+        t = f'<g transform="rotate({a}) scale({q*k} {k})">'
+        t += P("M0 0C4 -14 21 -20 23 -9C24 0 9 3 0 0Z", fill=g, stroke=TRIM, stroke_width=.9, stroke_linejoin="round")
+        t += P("M3 -2C8 -9 17 -13 18.5 -7.5C18 -3 9 -1 3 -2Z", fill=dark, opacity=.75) + P("M4.5 -7.5Q12 -15.5 19.5 -13", stroke="#fff", stroke_width=1.3, fill="none", opacity=.8, stroke_linecap="round")
+        return t + "</g>"
+    for q in (-1, 1):
+        o += P(f"M0 0Q{q*8} 6 {q*14} 16L{q*9} 14.5L{q*6} 19Q{q*3} 8 0 0Z", fill=h, stroke=TRIM, stroke_width=.7, stroke_linejoin="round")
+    o += loop(-1, 34, .82) + loop(1, -34, .82) + loop(-1, 0, 1) + loop(1, 0, 1)
+    o += f'<circle cy="-.6" r="5" fill="{grad("#fff3c0", "#e0a035", "#8a5414", x2=1, y2=1)}"/><circle cy="-.6" r="3.6" fill="{rad("#ffffff", mix(c, "#ffffff", .55), c, dark)}"/>' + P("M-3.6 -.6L0 -4.2L3.6 -.6L0 3ZM-1.8 -2.4L1.8 1.2M1.8 -2.4L-1.8 1.2", stroke="#fff", stroke_width=.35, fill="none", opacity=.7) + glint(-1.2, -2, 2.6)
+    return f'<g transform="translate({x} {y}) scale({s})">{o}</g>'
+
 def drawbox(i, part):
     """Ô 100x100, đáy hộp ở y=83. Thân và nắp chồng khít nhau khi hộp đóng."""
     col, rib = PLAIN[i]; w, h = ((60, 44), (56, 49), (62, 46), (58, 48), (56, 45), (62, 42))[i]
     B, D, T = 83, 12, 6.5; x = 50 - (w + D) / 2; y = B - h; rd = shade(rib, .6); cx = x + w / 2
     if part == "box":
-        front = kraft(x, B, w, h, lambda *a: WRAP[i](*a) + "".join(P(d, stroke=c, stroke_width=z) for c, z in ((rd, 9), (rib, 7.4)) for d in (f"M{x} {y+h*.58:.1f}h{w}", f"M{cx} {y}v{h}")), col, D, T)
+        front = kraft(x, B, w, h, lambda *a: WRAP[i](*a) + "".join(P(d, stroke=c, stroke_width=z) for c, z in ((rd, 10.4), (TRIM, 9.4)) for d in (f"M{x} {y+h*.58:.1f}h{w}", f"M{cx} {y}v{h}"))
+                      + f'<rect x="{x}" y="{y+h*.58-3.8:.1f}" width="{w}" height="7.6" fill="{satin(rib, 1, .12)}"/><rect x="{cx-3.8}" y="{y}" width="7.6" height="{h}" fill="{satin(rib)}"/>'
+                      + dust(x, y, w, h, 90) + P(f"M{x+w*.62:.1f} {y}h{w*.13:.1f}L{x+w*.45:.1f} {y+h}h{-w*.13:.1f}Z", fill="#fff", opacity=.13) + P(f"M{x+w*.8:.1f} {y}h{w*.04:.1f}L{x+w*.54:.1f} {y+h}h{-w*.04:.1f}Z", fill="#fff", opacity=.13), col, D, T)
         front = front.replace(P(f"M{x} {y}l{D} {-T}h{w}l{-D} {T}Z", fill=shade(col, 1.16)), inside(x, y, w, D, T, col))   # mặt trên thay bằng lòng hộp
         yy = y + h * .58
         side = P(f"M{x+w} {yy-3.7:.1f}l{D} {-T}v7.4l{-D} {T}Z", fill=shade(rib, .55))
@@ -438,10 +471,11 @@ def drawbox(i, part):
     o, lx, lw, lh, ly = "", x - 2, w + 4, 12, y - 4
     o += P(f"M{lx+lw} {ly}l{D} {-T}v{lh}l{-D} {T}Z", fill=shade(col, .62)) + P(f"M{lx} {ly}l{D} {-T}h{lw}l{-D} {T}Z", fill=shade(col, 1.18))
     k = f"l{len(GR)}"; g = grad(shade(col, 1.1), col, shade(col, .88), x2=1, y2=1)
-    o += f'<clipPath id="{k}"><rect x="{lx}" y="{ly}" width="{lw}" height="{lh}"/></clipPath><rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" fill="{g}"/><g clip-path="url(#{k})">{WRAP[i](lx, ly, lw, lh)}</g>'
-    o += P(f"M{cx-4.5} {ly+lh}V{ly}l{D} {-T}h9l{-D} {T}V{ly+lh}Z", fill=rd) + P(f"M{cx-3.7} {ly+lh}V{ly}h7.4V{ly+lh}Z", fill=rib) + P(f"M{cx-3.7} {ly}l{D} {-T}h7.4l{-D} {T}Z", fill=shade(rib, 1.12))
-    o += P(f"M{lx} {ly+.3}h{lw}", stroke="#fff", stroke_width=.5, opacity=.45)
-    return o + bow(cx + D / 2, ly - T / 2 - 1, 1.02, rib, shade(rib, .55))
+    o += f'<clipPath id="{k}"><rect x="{lx}" y="{ly}" width="{lw}" height="{lh}"/></clipPath><rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" fill="{g}"/><g clip-path="url(#{k})">{WRAP[i](lx, ly, lw, lh)}{dust(lx, ly, lw, lh, 50)}</g>'
+    o += P(f"M{cx-4.7} {ly+lh}V{ly}l{D} {-T}h9.4l{-D} {T}V{ly+lh}Z", fill=TRIM) + P(f"M{cx-3.8} {ly+lh}V{ly}h7.6V{ly+lh}Z", fill=satin(rib)) + P(f"M{cx-3.7} {ly}l{D} {-T}h7.4l{-D} {T}Z", fill=shade(rib, 1.12))
+    # viền nhũ vàng quanh mép nắp
+    o += f'<rect x="{lx}" y="{ly+lh-1.7}" width="{lw}" height="1.7" fill="{GOLD}"/>' + P(f"M{lx+lw} {ly+lh-1.7}l{D} {-T}v1.7l{-D} {T}Z", fill="#a8701f") + P(f"M{lx} {ly+.3}h{lw}l{D} {-T}", stroke="#fff3c4", stroke_width=.7, fill="none", opacity=.9)
+    return o + richbow(cx + D / 2, ly - T / 2 - 1.5, 1.12, rib) + glint(lx + 5, ly + 1, 3.4) + glint(lx + lw - 7, ly + 6, 2.2)
 
 def inside(x, y, w, D, T, col):
     """Lòng hộp có giấy lụa vàng ló lên."""
@@ -454,6 +488,20 @@ def inside(x, y, w, D, T, col):
 def boxes():
     R.seed(24); cells = lambda f: "".join(f'<svg x="{i*100}" y="{r*100}" width="100" height="100" viewBox="0 0 100 100">{drawbox(i, p)}</svg>' for i in range(6) for r, p in enumerate(("box", "lid")) if f(i, r))
     return [("gifts", cells(lambda i, r: True), 0, 0, 600, 200, 3.6, 86)] + [(n, drawbox(i, "box") + drawbox(i, "lid"), 6, 2, 88, 88, 160 / 88, 84) for n, i in (("giftR", 0), ("giftG", 1), ("giftY", 2))]
+
+def bonus():
+    """Bảng giải đặc biệt là một hộp quà lớn: ô giấy gói lặp, nơ, dải tuyết dưới chân (máy tính, điện thoại)."""
+    R.seed(7); red, gold = PLAIN[0]; tile = f'<rect width="66" height="54" fill="{red}"/>'
+    for r_ in range(7):
+        for k in range(7): tile += star(k * 11 + (5.5 if r_ % 2 else 0), r_ * 9, 2.6 if (r_ // 2 + k) % 2 and k % 6 else 1.7, "#f0c768")
+    tile += dust(2, 2, 62, 50, 60)
+    def foot(W):
+        big = W > 500; G = 92; T = lambda x, h, li=True: pine(x, G, h, h * .5, lights=li)
+        o = T(26, 84) + T(58, 56, False) + box3(2, 98 if big else 84, G + 8, 58 if big else 46) + T(W - 24, 80) + box3(1, W - 74 if big else W - 66, G + 8, 62 if big else 46)
+        if big: o += put("cane", 142, G + 6, .7, -8) + put("lolli", W - 122, G + 6, .7, 8) + put("ginger", W - 150, G + 7, .58, -5)
+        a = W // (8 if big else 4)
+        return o + P(f"M0 120Q1 {G+4} 14 {G+3}L{a//2} {G+3}" + "".join(f"Q{x+a/2} {G+3-u(3,9):.0f} {x+a} {G+3+u(-2,2):.0f}" for x in range(a // 2, W - a, a)) + f"L{W-14} {G+3}Q{W-1} {G+4} {W} 120Z", fill=grad("#ffffff", "#dfe8fb", "#aebfec", x2=0, y2=1)) + "".join(f'<circle cx="{u(4,W-4):.0f}" cy="{u(G+3,118):.0f}" r="{u(.5,1.3):.1f}" fill="#fff"/>' for _ in range(W // 6))
+    return [("wrap", tile, 0, 0, 66, 54, 4, 84), ("bow", richbow(28, 26, 1, gold), 0, 0, 56, 48, 6, 86), ("bonus-foot", foot(760), 0, 0, 760, 120, 2, 82), ("bonus-footm", foot(380), 0, 0, 380, 120, 2, 82)]
 
 # ------------------------------------------------ trang trí 6 tấm phiếu quà (cùng thứ tự với 6 hộp)
 #        màu hai loại quả châu, màu nơ
@@ -650,7 +698,7 @@ def stamp():
     bg.convert("RGB").resize((240, 300), Image.LANCZOS).save(OUT / "stamp.webp", quality=80); print("stamp")
 
 if __name__ == "__main__":
-    for k in sys.argv[1:] or ["village", "tree", "items", "boxes", "card", "envelope"]:
+    for k in sys.argv[1:] or ["village", "tree", "items", "boxes", "bonus", "card", "envelope"]:
         R.seed(24); GR[2:] = []
         if k == "items": stamp()
-        sheet([("village", village(), 0, 0, 1600, 330, 1.7, 72)] if k == "village" else [("tree", bigtree(), 0, 0, 400, 440, 3.2, 80)] if k == "tree" else boxes() if k == "boxes" else card() if k == "card" else envelope() if k == "envelope" else items())
+        sheet([("village", village(), 0, 0, 1600, 330, 1.7, 72)] if k == "village" else [("tree", bigtree(), 0, 0, 400, 440, 3.2, 80)] if k == "tree" else boxes() if k == "boxes" else bonus() if k == "bonus" else card() if k == "card" else envelope() if k == "envelope" else items())

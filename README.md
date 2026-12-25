@@ -2,6 +2,8 @@
 
 Trang chúc Giáng sinh 2026 của **Team Ma Cà Tưng** gửi Anh, Chị, Em nhà LightHuman.
 
+Tổng hợp quà, phân bổ, câu chúc, thể lệ và cách vận hành: xem [docs](docs/README.md).
+
 ## Câu chuyện
 0. **Nhà thờ trong đêm tuyết** – kéo dây chuông 3 lần → cửa nhà thờ mở, bay xuyên qua cửa
 1. **Merry Christmas** – logo LightHuman, trăng, phố tuyết
@@ -45,6 +47,7 @@ Hình được vẽ bằng code, muốn đổi thì sửa rồi xuất lại (c�
 - `tools/human.html`: tạo ảnh đầu không sừng `img/team/tl-N-h.webp` từ `tl-N.webp`, chạy lại khi đổi ảnh
 - `python tools/church.py [church|door|town]`: nhà thờ và phố Noel màn mở đầu
 - `python tools/art.py boxes`: 6 hộp quà ở màn bốc quà và hộp quà rơi, cùng nét với hộp dưới gốc thông (màu giấy, ruy băng trong `PLAIN`, họa tiết trong `WRAP`). Đổi xong chạy thêm `card` và `envelope` để hộp nhỏ trên thiệp, phong bì đổi theo
+- `python tools/art.py bonus`: bảng giải đặc biệt hình hộp quà lớn (giấy gói `wrap`, nơ `bow`, dải tuyết `bonus-foot`), khung hộp dựng bằng CSS ở `.bonus`
 - `python tools/gifts.py`: nơ và giấy gói của 6 tấm thiệp, dựng 3D (three.js). Cần mạng khi chạy
 - `python tools/art.py card`: cành thông, đèn và cảnh tuyết trang trí 6 tấm phiếu quà
 - `python tools/art.py envelope`: phong bì đỏ ở màn thư (thân, nắp, giấy lót, đèn)

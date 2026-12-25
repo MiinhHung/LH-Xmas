@@ -1231,7 +1231,8 @@
   // 6 mẫu giấy gói nằm chung một ảnh: hàng trên là thân hộp, hàng dưới là nắp
   $("#giftGrid").innerHTML = Array.from({ length: 6 }, (_, i) => `
     <button class="gift" type="button" style="--i:${i}" aria-label="Mở hộp quà số ${i + 1}">
-      <span class="gift__box" aria-hidden="true"></span><span class="gift__lid" aria-hidden="true"></span>
+      <span class="gift__box" aria-hidden="true"></span><span class="gift__lid" aria-hidden="true"></span><span class="gift__shine" aria-hidden="true"></span>
+      ${[[24, 20, 1], [78, 34, .7], [70, 74, .8]].map(([x, y, s], k) => `<svg class="gift__glint" viewBox="-10 -10 20 20" aria-hidden="true" style="left:${x}%;top:${y}%;width:${17 * s}%;--k:${k}"><path fill="#fffdf2" d="M0-10L1-1L10 0L1 1L0 10L-1 1L-10 0L-1-1Z"/></svg>`).join("")}
     </button>`).join("");
   gsap.from(".gift", { y: 80, scale: .5, opacity: 0, rotation: () => rand(-20, 20), duration: .9, stagger: .08, ease: "back.out(1.8)", scrollTrigger: { trigger: "#giftGrid", start: "top 85%" } });
 
