@@ -1296,7 +1296,8 @@
     $("#cardWish").textContent = t.wish;
     $("#fortuneText").replaceChildren(...FORTUNES[picked.fortune].map((line) => Object.assign(document.createElement("span"), { textContent: line })));
     $("#voucherGift").textContent = picked.gift;
-    $("#voucherSweet").hidden = !picked.snack; $("#voucherSweet").textContent = picked.snack ? "+ " + picked.snack : ""; // phiếu CEO không kèm bánh kẹo
+    $("#voucherSweet").hidden = !picked.snack; $("#voucherSweet").textContent = picked.snack ? "+ " + picked.snack : "";
+    $("#voucherBonus").hidden = !picked.bonus || !VOUCHER.enabled; $("#bonusGift").textContent = picked.bonus || ""; // ôm, cà phê, ăn trưa cùng CEO: chỉ vài người có
     $("#voucherHow").textContent = VOUCHER.how;
     $("#voucherCode").textContent = picked.code;
     $(".gcard__gift").hidden = !VOUCHER.enabled;
@@ -1344,7 +1345,7 @@
     c.font = `700 66px ${S}`; c.fillText("Merry Christmas 2026", W / 2, 202); c.shadowBlur = 0;
 
     // tấm vé vẽ riêng ra một lớp để bấm răng cưa hai mép
-    const x = 48, y = 262, w = W - 96, h = 758, e = 15, split = w * .75;
+    const x = 48, y = 262, w = W - 96, bonus = VOUCHER.enabled && picked.bonus, h = bonus ? 836 : 758, e = 15, split = w * .75;
     const tk = document.createElement("canvas"); tk.width = w; tk.height = h; const k = tk.getContext("2d");
     k.beginPath(); k.roundRect(0, 0, w, h, 26); k.clip();
     for (let yy = 0; yy < h; yy += 240) for (let xx = 0; xx < w; xx += 240) k.drawImage(paper, xx, yy, 240, 240);
@@ -1372,6 +1373,12 @@
       do k.font = `700 ${ss}px ${F}`; while (k.measureText(snack).width > iw - 98 && --ss > 16);
       k.fillText(snack, lx + 98, 507);
       k.fillStyle = "#6b5a45"; k.font = `500 21px ${F}`; k.fillText(VOUCHER.howImage, lx + 98, snack ? 537 : 508, iw - 98);
+      if (bonus) { // dải thưởng thêm, thiệp cao hơn một chút để có chỗ
+        k.fillStyle = t.ink; k.beginPath(); k.roundRect(lx - 6, 560, iw + 12, 54, 8); k.fill();
+        k.strokeStyle = "#ffe39a"; k.lineWidth = 2; k.beginPath(); k.roundRect(lx - 2, 564, iw + 4, 46, 6); k.stroke();
+        k.fillStyle = "#ffe39a"; k.font = `700 32px ${S}`; k.fillText("Thưởng thêm", lx + 14, 597); const bx = lx + 28 + k.measureText("Thưởng thêm").width;
+        k.fillStyle = "#fff6df"; let bs = 25; do k.font = `800 ${bs}px ${F}`; while (k.measureText(bonus).width > lx + iw - 12 - bx && --bs > 16); k.fillText(bonus, bx, 596, lx + iw - 12 - bx);
+      }
     }
     // cuống vé: mã + con dấu
     const rx = split + (w - e - split) / 2;

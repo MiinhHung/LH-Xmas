@@ -23,13 +23,13 @@ Kho nằm ở dự án Supabase **LH-Xmas-Gifts**. Mở SQL Editor, dán lệnh 
 
 > **Chỉ chạy trước khi gửi link.** Lệnh này xóa hết danh sách trúng. Chạy sau khi mọi người đã bốc là mất dữ liệu phát quà.
 
-Chạy lệnh số 2 để kiểm tra lại, kho phải còn đủ 36 món quà và 30 phần bánh kẹo.
+Chạy lệnh số 2 để kiểm tra lại, kho phải còn đủ 26 món quà, 30 phần bánh kẹo và 10 phần thưởng.
 
 ## 4. Phát quà
 
 1. Người trúng đưa ảnh thiệp có mã `MCT-XXXX`.
 2. Chạy lệnh số 1 trong `tools/gifts.sql` để xem ai trúng món gì.
-3. Dò mã trên thiệp với danh sách. Khớp mã và món thì phát quà.
+3. Dò mã trên thiệp với danh sách. Khớp mã và món thì phát quà, nhớ xem cột thưởng thêm.
 
 Ai không ghi tên lúc bốc thì cột tên để trống, khi đó dò theo mã.
 
