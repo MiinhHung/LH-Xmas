@@ -56,7 +56,7 @@ Câu chúc không bị trừ đi như quà, nên hai người có thể nhận c
 
 | Ai | Danh hiệu | Lời chúc |
 |---|---|---|
-| **Sếp Minh** (Ông già Noel) | Quyền lực nhất đoàn xe | Ho ho ho! Anh là Minh aka Sếp Minh aka Ông già Noel. Giáng sinh tới, anh tặng cả nhà vài câu thơ: **Xe anh chở nặng tình thương, / Đưa nhà Light vượt gió sương đêm nay. / Quà vui chia đủ mỗi tay, / Cả nhà hạnh phúc, tháng ngày an yên!** |
+| **Sếp Minh** (Ông già Noel) | Quyền lực nhất đoàn xe | Ho ho ho! Xe này tuần lộc kéo, còn đi đâu là Sếp Minh quyết. Lệnh đêm nay: cả nhà LightHuman phải vui, phải ấm, phải có quà! Chúc mọi người một mùa Giáng sinh an lành bên người mình thương. |
 | **Trựn** (Trượng) | Rudolph mũi đỏ soi đường | Em là Trượng AKA Trựn AKA Trượng có gì vui. Nhân dịp NOEL em xin phép làm vài miếng thơ: **Noel gõ cửa an lành, / Light Human rộn rã, lung linh sắc màu. / Bé Trựn xin chúc mọi người, / Ấm vui, hạnh phúc, năm sau phát tài! 🎄** |
 | **Kẹt** (Kiệt) | Chuyên gia gỡ kẹt | Em là Kiệt aka Kẹt aka BOM BIẾT TUỐT. Nhân dịp Giáng sinh, em xin làm vài câu thơ: **Noel rực rỡ ánh đèn, / Chúc nhà Light mãi vững bền, vươn xa. / Giáng sinh ấm áp cả nhà, / Bình an, hạnh phúc, chan hòa yêu thương.** |
 | **Bống** (Bảo) | Người giữ kho báu | Em là Bảo aka Lê Báo aka Lê Bống. Nhân dịp Noel, em xin góp vài câu thơ: **Kho em quà chất đầy sân, / Mà em quý nhất người thân nhà mình. / Noel ấm áp nghĩa tình, / Ai ai cũng khỏe, lung linh nụ cười!** |

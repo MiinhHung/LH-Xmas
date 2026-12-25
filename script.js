@@ -31,8 +31,7 @@
   // Sếp Minh, ông già Noel cầm cương: đứng đầu ở phần điểm danh, thư và màn kết
   const SANTA = {
     nick: "Sếp Minh", full: "Ông già Noel", role: "Quyền lực nhất đoàn xe", color: "#ffd27a", img: "img/art/santa-head.webp",
-    wish: "Ho ho ho! Anh là Minh aka Sếp Minh aka Ông già Noel. Giáng sinh tới, anh tặng cả nhà vài câu thơ:",
-    verse: ["Xe anh chở nặng tình thương,", "Đưa nhà Light vượt gió sương đêm nay.", "Quà vui chia đủ mỗi tay,", "Cả nhà hạnh phúc, tháng ngày an yên!"],
+    wish: "Ho ho ho! Xe này tuần lộc kéo, còn đi đâu là Sếp Minh quyết. Lệnh đêm nay: cả nhà LightHuman phải vui, phải ấm, phải có quà! Chúc mọi người một mùa Giáng sinh an lành bên người mình thương.",
   };
 
   // Thứ tự treo trên cây thông: [x, y] là tâm quả châu, trong khung 400×440. Hùm ở trên cùng.
@@ -669,7 +668,7 @@
       <h3 class="card__name">${SANTA.nick}<small>${SANTA.full}</small></h3>
       <p class="card__role">${SANTA.role}</p>
       <p class="card__wish">${SANTA.wish}</p>
-      <p class="card__verse">${SANTA.verse.map((l) => `<span>${l}</span>`).join("")}</p>
+      ${SANTA.verse ? `<p class="card__verse">${SANTA.verse.map((l) => `<span>${l}</span>`).join("")}</p>` : ""}
     </article>` + TEAM.map((m, i) => `
     <article class="card" style="--c:${m.color}" data-i="${i}">
       <span class="card__no">0${i + 1} / 0${TEAM.length}</span>
