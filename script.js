@@ -24,7 +24,7 @@
       wish: "Tên Hùm mà hiền khô, gắn sừng vô là thành tuần lộc liền. Kéo xe đêm tuyết lạnh mà có anh em kế bên nên ấm ru. Chúc cả nhà Giáng sinh cũng ấm y vậy, có người thương, có đồ ăn ngon!" },
   ];
 
-  // Sếp Minh, ông già Noel cầm cương: thẻ cuối phần điểm danh, đứng đầu hàng ở thư và màn kết
+  // Sếp Minh, ông già Noel cầm cương: đứng đầu ở phần điểm danh, thư và màn kết
   const SANTA = {
     nick: "Sếp Minh", full: "Ông già Noel", role: "Quyền lực nhất đoàn xe", color: "#ffd27a", img: "img/art/santa-head.webp",
     wish: "Ho ho ho! Xe này tuần lộc kéo, còn đi đâu là Sếp Minh quyết. Lệnh đêm nay: cả nhà LightHuman phải vui, phải ấm, phải có quà! Chúc mọi người một mùa Giáng sinh an lành bên người mình thương.",
@@ -656,7 +656,16 @@
   }).join("");
 
   // Thẻ điểm danh
-  $("#rail").innerHTML = TEAM.map((m, i) => `
+  $("#rail").innerHTML = `
+    <article class="card card--santa" style="--c:${SANTA.color}">
+      <span class="card__badge">${icon("crown")} Sếp lớn</span>
+      <button class="card__face" type="button" id="santaFace" aria-label="Bấm vào Sếp Minh để nhận mưa quà">
+        <img src="${SANTA.img}" width="406" height="582" alt="Sếp Minh hóa trang ông già Noel, đội mũ đỏ, râu trắng" decoding="async" />
+      </button>
+      <h3 class="card__name">${SANTA.nick}<small>${SANTA.full}</small></h3>
+      <p class="card__role">${SANTA.role}</p>
+      <p class="card__wish">“${SANTA.wish}”</p>
+    </article>` + TEAM.map((m, i) => `
     <article class="card" style="--c:${m.color}" data-i="${i}">
       <span class="card__no">0${i + 1} / 0${TEAM.length}</span>
       <div class="card__face">
@@ -666,16 +675,7 @@
       <h3 class="card__name">${m.nick}<small>${m.full}</small></h3>
       <p class="card__role">${m.role}</p>
       <p class="card__wish">“${m.wish}”</p>
-    </article>`).join("") + `
-    <article class="card card--santa" style="--c:${SANTA.color}">
-      <span class="card__badge">${icon("crown")} Sếp lớn</span>
-      <button class="card__face" type="button" id="santaFace" aria-label="Bấm vào Sếp Minh để nhận mưa quà">
-        <img src="${SANTA.img}" width="406" height="582" alt="Sếp Minh hóa trang ông già Noel, đội mũ đỏ, râu trắng" decoding="async" />
-      </button>
-      <h3 class="card__name">${SANTA.nick}<small>${SANTA.full}</small></h3>
-      <p class="card__role">${SANTA.role}</p>
-      <p class="card__wish">“${SANTA.wish}”</p>
-    </article>`;
+    </article>`).join("");
   $("#dots").innerHTML = $$(".card").map(() => "<i></i>").join("");
 
   // Quả châu
