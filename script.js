@@ -36,11 +36,10 @@
   // Canh mặt vào giữa quả châu: [tâm mặt theo chiều ngang, vành mũ, cằm], tính theo % bề ngang ảnh. Đổi ảnh thì đo lại
   const ORN_FACE = { Trựn: [48.7, 26, 95], Kẹt: [49, 26.7, 99.3], Bống: [49.7, 28.3, 105], Hùm: [50.3, 34.3, 126.7], Fuc: [50, 26.7, 105] };
 
-  // Phần quà trong thiệp: bật / tắt và sửa tên món quà ở đây. sweets: bánh kẹo của 6 thiệp, theo thứ tự 6 hộp.
-  // Tên và số lượng món quà nằm ở kho quà chung trên Supabase, xem tools/gifts.sql
+  // Phần quà trong thiệp: bật / tắt và sửa tên món quà ở đây.
+  // Tên và số lượng món quà, bánh kẹo nằm ở kho quà chung trên Supabase, xem tools/gifts.sql
   const VOUCHER = {
     enabled: true,
-    sweets: ["Kẹo ngọt ngào, bánh giòn tan", "Kẹo yêu thương, bánh ấm lòng", "Kẹo vui vẻ, bánh thơm lừng", "Kẹo lấp lánh, bánh may mắn", "Kẹo dịu dàng, bánh mềm môi", "Kẹo rộn ràng, bánh no nê"],
     how: "Tải ảnh thiệp (hoặc chụp màn hình) rồi tìm team Ma Cà Tưng để nhận quà nha!",
     howImage: "Đưa thiệp cho team Ma Cà Tưng để nhận quà nha!",
   };
@@ -1296,7 +1295,7 @@
     $("#cardWish").textContent = t.wish;
     $("#fortuneText").replaceChildren(...FORTUNES[picked.fortune].map((line) => Object.assign(document.createElement("span"), { textContent: line })));
     $("#voucherGift").textContent = picked.gift;
-    $("#voucherSweet").textContent = "+ " + VOUCHER.sweets[picked.box];
+    $("#voucherSweet").hidden = !picked.snack; $("#voucherSweet").textContent = picked.snack ? "+ " + picked.snack : ""; // phiếu CEO không kèm bánh kẹo
     $("#voucherHow").textContent = VOUCHER.how;
     $("#voucherCode").textContent = picked.code;
     $(".gcard__gift").hidden = !VOUCHER.enabled;
@@ -1368,8 +1367,10 @@
     if (VOUCHER.enabled) {
       k.drawImage(treat, lx - 8, 450, 88, 88);
       k.fillStyle = "#33251a"; let gs = 32; do k.font = `800 ${gs}px ${F}`; while (k.measureText(picked.gift).width > iw - 98 && --gs > 20); k.fillText(picked.gift, lx + 98, 474, iw - 98);
-      k.font = `700 24px ${F}`; k.fillText("+ " + VOUCHER.sweets[picked.box], lx + 98, 507, iw - 98);
-      k.fillStyle = "#6b5a45"; k.font = `500 21px ${F}`; k.fillText(VOUCHER.howImage, lx + 98, 537, iw - 98);
+      const snack = picked.snack ? "+ " + picked.snack : ""; let ss = 24;
+      do k.font = `700 ${ss}px ${F}`; while (k.measureText(snack).width > iw - 98 && --ss > 16);
+      k.fillText(snack, lx + 98, 507);
+      k.fillStyle = "#6b5a45"; k.font = `500 21px ${F}`; k.fillText(VOUCHER.howImage, lx + 98, snack ? 537 : 508, iw - 98);
     }
     // cuống vé: mã + con dấu
     const rx = split + (w - e - split) / 2;

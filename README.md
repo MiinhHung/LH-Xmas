@@ -19,7 +19,7 @@ Mở `script.js`, phần đầu file:
 - `TEAM`: biệt danh (`nick`), tên thật (`full`), chức danh vui, lời chúc, màu
 - `SANTA`: tên, chức danh, lời chúc của Sếp Minh (ông già Noel) ở phần điểm danh, thư và màn kết
 - `ORN_POS`: vị trí treo quả châu của từng người trên cây thông
-- `VOUCHER`: bật/tắt phần quà trong thiệp và sửa bánh kẹo của 6 thiệp (`sweets`), tên và số lượng món quà nằm trong kho Supabase, cách xem danh sách trúng và đặt lại kho ở `tools/gifts.sql`
+- `VOUCHER`: bật/tắt phần quà trong thiệp; tên và số lượng món quà, bánh kẹo nằm trong kho Supabase, cách xem danh sách trúng và đặt lại kho ở `tools/gifts.sql`
 - `FORTUNES`: 30 lời chúc lục bát in trong thiệp, mỗi lời gồm câu 6 và câu 8 chữ
 - `CARDS`: lời chúc và màu chữ của 6 tấm thiệp, theo thứ tự 6 hộp quà. Mỗi máy chỉ bốc được 1 hộp, tải lại trang vẫn ra thiệp cũ
 - `BROS`: câu nói, quần áo của 5 anh em ở màn chuyến bay
