@@ -31,7 +31,7 @@ Thiệp ghi tên vui, lúc phát thì dò cột **Món thật** để đưa đú
 
 | Tên trên thiệp | Món thật | Số phần |
 |---|---|---:|
-| Bánh Socola Bỉ Cao Cấp | Bánh xốp nhân socola Nabati | 4 |
+| Bánh Socola Bỉ Cao Cấp | Bánh xốp socola Nabati | 4 |
 | Mì Tôm Hùm Thượng Hạng | Mì Hảo Hảo tôm chua cay | 4 |
 | Snack Cà Phê Hoàng Gia | Snack cà phê Akiko Oishi | 3 |
 | Snack Tôm Hùm Alaska | Snack tôm cay đặc biệt Oishi | 2 |
@@ -39,18 +39,18 @@ Thiệp ghi tên vui, lúc phát thì dò cột **Món thật** để đưa đú
 | Snack Hải Sản Thái Thượng Hạng | Snack hải sản Namprik Thái Bento | 1 |
 | Snack Hải Sản Địa Trung Hải | Snack hải sản vị cay Bento | 1 |
 | Snack hình cua vị tảo biển Poca | Snack hình cua vị tảo biển Poca | 1 |
-| Snack Gà Quay Hoàng Gia | Snack gà quay da giòn Poca Partyz | 1 |
+| Snack Gà Quay Hoàng Gia | Snack gà quay Poca Partyz | 1 |
 | Snack Bắp Mỹ Thượng Hạng | Snack Poca vị bắp ngọt | 1 |
-| Snack Socola Dubai | Snack vị socola Puff Corn | 1 |
-| Snack Cua Hoàng Đế | Snack vị cua Kinh Đô | 1 |
+| Snack Socola Dubai | Snack socola Puff Corn | 1 |
+| Snack Cua Hoàng Đế | Snack cua Kinh Đô | 1 |
 | Snack Tôm Hùm Sốt Cay | Snack tôm cay Oishi | 1 |
 | Snack Nhẫn Kim Cương | Snack hành Oishi Onion Rings | 1 |
-| Snack Rong Biển Nhật Bản | Snack vị tảo biển Lay's | 1 |
-| Snack Bò Bít Tết Châu Âu | Snack mì bò bít tết Oki Oki | 1 |
+| Snack Rong Biển Nhật Bản | Snack tảo biển Lay's | 1 |
+| Snack Bò Bít Tết Châu Âu | Snack mì bò bít tết Oki | 1 |
 | Snack Mì Cay Hoàng Gia | Snack mì ớt cấp độ 1 Enaak | 1 |
-| Kẹo Dẻo Hoàng Gia | Kẹo dẻo hỗn hợp Orion King hải tặc | 1 |
-| Champagne Chanh Thượng Hạng | Chai Pepsi không calo vị chanh 1,5 lít | 1 |
-| Champagne Chanh Mini | Lon Pepsi không calo vị chanh | 1 |
+| Kẹo Dẻo Hoàng Gia | Kẹo dẻo Orion King | 1 |
+| Champagne Chanh Thượng Hạng | Pepsi không calo vị chanh 1.5 lít | 1 |
+| Champagne Chanh Mini | Pepsi không calo vị chanh 320ml | 1 |
 | **Tổng** | | **30** |
 
 ## Cách chia quà
