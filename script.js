@@ -42,27 +42,38 @@
   // Kho quà chung: khóa này là khóa công khai, chỉ gọi được 2 hàm draw_gift và my_gift
   const POOL = { url: "https://yahllihcerhnuaygyirh.supabase.co/rest/v1/rpc/", key: "sb_publishable_Rsc-yK5CmXszMrQJdqxAFA_kEW0kLip" };
 
+  // Lời chúc lục bát in trong thiệp: [câu 6 chữ, câu 8 chữ]
   const FORTUNES = [
-    "Phòng họp đang bí, bạn buột miệng nói một câu mà cả phòng “à” lên. Năm 2027 còn nhiều cú như vậy lắm.",
-    "Lương thưởng về đúng lúc giỏ hàng vừa đầy. Ông già Noel chỉ dặn: chốt đơn từ từ thôi nha.",
-    "Deadline sẽ tự dời đúng hôm bạn định xin dời. Nhớ giả bộ tiếc một chút.",
-    "Bạn mới than “nhiều việc quá” là có ba người kéo ghế qua phụ. Nhớ khao trà sữa nha!",
-    "Hôm nào bạn mệt mà không nói, vẫn sẽ có người để ý và hỏi: “Ổn không đó?”",
-    "Người khó tính nhất bạn gặp năm 2027 sẽ trả lời bạn đúng hai chữ: “Duyệt nha!”",
-    "Sẽ có một sáng thứ Hai bạn dậy trước cả báo thức mà vẫn thấy vui. Chuyện thật, không phải mơ.",
-    "Bạn tới thì thang máy mở, bạn về thì trời tạnh mưa. Cả năm toàn chuyện may nho nhỏ mà vui ghê.",
-    "Cuộc họp một tiếng sẽ xong trong 15 phút. 45 phút còn lại là quà của ông già Noel.",
-    "11 giờ đêm, nhóm công việc nhắn tin. Bạn hít một hơi rồi mở ra: “Mai ai ăn bún bò không?”",
-    "Sẽ có người hay “lỡ mua dư một ly”, mà lạ cái là ly nào cũng đúng món bạn thích.",
-    "Máy treo lúc bạn chưa kịp lưu, mở lên file vẫn còn nguyên. Phép màu này xài được hết năm 2027.",
-    "1/1/2027 rơi đúng thứ Sáu. Mới ngày đầu năm đã được nghỉ, năm này hợp mệnh bạn quá rồi!",
-    "Sếp nhắn: “Qua gặp chút nha.” Cứ cười tươi mà qua, lần này là tin vui.",
-    "Ông già Noel dò danh sách bé ngoan và thấy tên bạn. Ổng có ngập ngừng ba giây, nhưng vẫn đóng dấu nha!",
-    "Việc bạn cứ hẹn “để năm sau” sẽ xong trong năm 2027. Kẹt chỗ nào thì gọi Kẹt qua gỡ cho.",
-    "Ảnh tập thể cuối năm: người nhắm mắt, người quay đi, riêng bạn đẹp xuất sắc. Và tấm đó được đăng!",
-    "Đang họp nghiêm túc, bạn ráng nhịn cười mà không nổi. Kết quả là cả phòng cười theo.",
-    "Năm 2027, bạn đặt lưng xuống là ngủ ngon, không giật mình nhớ ra việc nào chưa xong.",
-    "Cuối năm 2027 sẽ có người cảm ơn bạn vì một chuyện nhỏ mà chính bạn đã quên.",
+    ["Noel bớt kén chọn đi", "Kẻo ngồi đợi mãi tới khi bạc đầu!"],
+    ["Chuyên gia gỡ rối tình trường", "Gỡ xong chưa thấy người thương đâu à?"],
+    ["Mong cho crush sáng mắt ra", "Thấy mình ngon nghẻ như hoa trên cành!"],
+    ["Thả tim dạo thế đủ rồi", "Năm sau có cặp có đôi đi cùng!"],
+    ["Đừng than ế suốt cả năm", "Ông già nghe miết cũng nằm khóc theo!"],
+    ["Nước lên tới cổ thì bơi", "Mùa đông nước lạnh, đừng ngồi đó than!"],
+    ["Bỏ câu “năm phút nữa thôi”", "Làm người tử tế, nộp rồi hãy chơi!"],
+    ["Gõ bài tốc độ thật nhanh", "Như khi cãi lý với anh bàn kề!"],
+    ["Giáng sinh chúc não tỉnh ra", "Đừng treo như máy hôm qua họp hành!"],
+    ["Noel duyệt hoãn đơn rồi", "Riêng phần sếp duyệt thì trời biết thôi!"],
+    ["Số ơi, đừng có trốn đi", "Mỗi lần mở bảng, tim thì đứng im!"],
+    ["Chốt đơn cho lẹ, cho nhanh", "Như khi kiếm cớ loanh quanh trốn về!"],
+    ["Số xanh như lá thông già", "Đừng như mặt sếp lúc la cả phòng!"],
+    ["Phép màu đẩy số nhảy cao", "Chứ tình hình ấy, ông nào dám tin!"],
+    ["Trăm phần trăm đủ chỉ tiêu", "Ngẩng cao đầu bước vào chiều tất niên!"],
+    ["Dù cho lạnh thấu trời đông", "Nhắn cho người cũ là không được rồi!"],
+    ["Quay xe chi nữa lối mòn", "Mình dân công sở, đâu còn trẻ con!"],
+    ["Rác phân loại, bỏ đi rồi", "Đêm nay cấm có ra ngồi bới lên!"],
+    ["Tỉnh đi hỡi bạn mình ơi", "Người ta chỉ nhắn lúc trời đổ mưa!"],
+    ["Nhớ hồi khóc lóc thảm sầu", "Mà nay điện thoại cầm lâu thế này?"],
+    ["Noel ăn ít lại thôi", "Kẻo đàn tuần lộc phải ngồi thở ra!"],
+    ["Càng ngày nhan sắc thăng hoa", "Ngoài đời với ảnh chẳng xa chút nào!"],
+    ["Giáng sinh tém cái mỏ này", "Kẻo mà nghiệp quật, khóc ngay tại bàn!"],
+    ["Bớt câu “rảnh sẽ cà phê”", "Hẹn từ năm ngoái, lê thê tới giờ!"],
+    ["Cuối năm chiếc ví dày lên", "Mì tôm chào nhé, ta quên nhau rồi!"],
+    ["Đi chơi giữ lấy trí khôn", "Kẻo mai ảnh xấu cả thôn xem rồi!"],
+    ["Quà này chứa cả tấm lòng", "Lỡ không ưng ý cũng không trả về!"],
+    ["Bớt sân si chuyện nhà người", "Để dành hơi đó mà cười dưỡng da!"],
+    ["Noel cười nhỏ lại nha", "Cả phòng đang họp, sếp qua bây giờ!"],
+    ["Bao xui dồn hết lá này", "Sang năm mở mắt gặp may ngập đầu!"],
   ];
 
   /* Hình rơi: vẽ bằng tools/art.py, nằm trong img/art */
@@ -1261,7 +1272,7 @@
     for (const [v, f] of [["paper", "paper#"], ["garland", "garland#"], ["garland-m", "garland#m"], ["scene", "scene#"], ["scene-m", "scene#m"]])
       gcard.style.setProperty("--" + v, `url("${new URL(`img/art/${f.replace("#", picked.box)}.webp`, document.baseURI)}")`);
     $("#cardWish").textContent = t.wish;
-    $("#fortuneText").textContent = FORTUNES[picked.fortune];
+    $("#fortuneText").replaceChildren(...FORTUNES[picked.fortune].map((line) => Object.assign(document.createElement("span"), { textContent: line })));
     $("#voucherGift").textContent = picked.gift;
     $("#voucherSweet").textContent = "+ " + VOUCHER.sweets[picked.box];
     $("#voucherHow").textContent = VOUCHER.how;
@@ -1293,23 +1304,6 @@
 
   // ---- Tải ảnh thiệp: vẽ lại thiệp lên canvas rồi xuất PNG ----
   const loadImg = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
-  function wrapText(c, text, x, y, maxW, lh) {
-    const words = text.split(" "); let line = "", yy = y;
-    for (const w of words) {
-      const test = line ? line + " " + w : w;
-      if (c.measureText(test).width > maxW && line) { c.fillText(line, x, yy); line = w; yy += lh; } else line = test;
-    }
-    if (line) c.fillText(line, x, yy);
-    return yy + lh;
-  }
-  function countLines(c, text, maxW) {
-    let line = "", n = 1;
-    for (const w of text.split(" ")) {
-      const test = line ? line + " " + w : w;
-      if (c.measureText(test).width > maxW && line) { n++; line = w; } else line = test;
-    }
-    return n;
-  }
   async function renderCard() {
     if (!picked) return null;
     const F = '"Be Vietnam Pro", system-ui, sans-serif', S = '"Dancing Script", cursive', b = picked.box, t = CARDS[b];
@@ -1344,13 +1338,11 @@
     k.fillStyle = t.ink; k.font = `700 74px ${S}`; k.fillText(t.wish, lx - 4, 172 + ty);
     k.font = `500 29px ${F}`; k.fillStyle = "#5c4a36"; k.fillText("Phiếu quà dành cho ", lx, 222 + ty); const lw = k.measureText("Phiếu quà dành cho ").width;
     k.font = `800 29px ${F}`; k.fillStyle = t.ink; k.fillText(viewerName || "bạn", lx + lw, 222 + ty, iw - lw);
-    const text = FORTUNES[picked.fortune]; let fs = 38; k.font = `700 ${fs}px ${F}`;
-    if (countLines(k, "Dự báo 2027: " + text, iw) > 3) { fs = 33; k.font = `700 ${fs}px ${F}`; }
-    // thu hẹp bề ngang tới khi các dòng dài đều nhau, khỏi rớt một chữ xuống dòng cuối
-    const n = countLines(k, text, iw); let tw = iw;
-    while (tw > iw * .5 && countLines(k, text, tw - 10) === n) tw -= 10;
-    k.fillStyle = "#6b5a45"; k.font = `500 26px ${F}`; k.fillText("Dự báo 2027 của bạn", lx, 280 + ty);
-    k.fillStyle = "#33251a"; k.font = `700 ${fs}px ${F}`; wrapText(k, text, lx, 328 + ty, tw, fs * 1.4);
+    // hai câu lục bát, cỡ chữ thu nhỏ tới khi câu tám nằm gọn một dòng
+    const verse = FORTUNES[picked.fortune]; let fs = 40;
+    do k.font = `700 ${fs}px ${F}`; while (Math.max(...verse.map((line) => k.measureText(line).width)) > iw && --fs > 20);
+    k.fillStyle = "#6b5a45"; k.font = `500 26px ${F}`; k.fillText("Lời chúc Giáng sinh", lx, 290 + ty);
+    k.fillStyle = "#33251a"; k.font = `700 ${fs}px ${F}`; verse.forEach((line, i) => k.fillText(line, lx, 346 + ty + i * fs * 1.55));
     if (VOUCHER.enabled) {
       k.drawImage(treat, lx - 8, 450, 88, 88);
       k.fillStyle = "#33251a"; let gs = 32; do k.font = `800 ${gs}px ${F}`; while (k.measureText(picked.gift).width > iw - 98 && --gs > 20); k.fillText(picked.gift, lx + 98, 474, iw - 98);

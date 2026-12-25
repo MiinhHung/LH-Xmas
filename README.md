@@ -8,7 +8,7 @@ Trang chúc Giáng sinh 2026 của **Team Ma Cà Tưng** gửi Anh, Chị, Em nh
 2. **Chuyến bay** – cuộn tới đâu, 5 anh em lần lượt nhảy ra tới đó (người thường, mỗi người một câu) → hô biến thành 5 tuần lộc → xe trượt sà tới, cả đàn kéo ông già Noel bay qua mặt trăng (bấm vào xe!)
 3. **Điểm danh tuần lộc** – cuộn dọc → trượt ngang từng thẻ, bấm vào mũi đỏ
 4. **Cây thông LightHuman** – thắp 5 quả châu, đỉnh cây là logo LightHuman
-5. **Bốc quà dự báo 2027**
+5. **Bốc quà Giáng sinh**
 6. **Thư từ Bắc Cực** – cuộn để mở phong bì
 7. **Kết** – tuyết tụ thành logo LightHuman, pháo hoa, đếm ngược năm mới
 
@@ -19,7 +19,7 @@ Mở `script.js`, phần đầu file:
 - `TEAM`: biệt danh (`nick`), tên thật (`full`), chức danh vui, lời chúc, màu
 - `ORN_POS`: vị trí treo quả châu của từng người trên cây thông
 - `VOUCHER`: bật/tắt phần quà trong thiệp và sửa bánh kẹo của 6 thiệp (`sweets`), tên và số lượng món quà nằm trong kho Supabase, cách xem danh sách trúng và đặt lại kho ở `tools/gifts.sql`
-- `FORTUNES`: các lời dự báo 2027 in trong thiệp
+- `FORTUNES`: 30 lời chúc lục bát in trong thiệp, mỗi lời gồm câu 6 và câu 8 chữ
 - `CARDS`: lời chúc và màu chữ của 6 tấm thiệp, theo thứ tự 6 hộp quà. Mỗi máy chỉ bốc được 1 hộp, tải lại trang vẫn ra thiệp cũ
 - `BROS`: câu nói, quần áo của 5 anh em ở màn chuyến bay
 - `PLAYLIST`: danh sách nhạc (mã video YouTube, tên bài, ca sĩ)
