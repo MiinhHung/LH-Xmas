@@ -31,17 +31,16 @@
   const ORN_FACE = { Trựn: [48.7, 26, 95], Kẹt: [49, 26.7, 99.3], Bống: [49.7, 28.3, 105], Hùm: [50.3, 34.3, 126.7], Fuc: [50, 26.7, 105] };
 
   // Phần quà trong thiệp: bật / tắt và sửa tên món quà ở đây. sweets: bánh kẹo của 6 thiệp, theo thứ tự 6 hộp.
-  // gifts: [tên món, số lượng], số lượng càng nhiều càng dễ trúng. Web không trừ được số quà đã trúng ở máy khác
+  // Tên và số lượng món quà nằm ở kho quà chung trên Supabase, xem tools/gifts.sql
   const VOUCHER = {
     enabled: true,
     sweets: ["Kẹo ngọt ngào, bánh giòn tan", "Kẹo yêu thương, bánh ấm lòng", "Kẹo vui vẻ, bánh thơm lừng", "Kẹo lấp lánh, bánh may mắn", "Kẹo dịu dàng, bánh mềm môi", "Kẹo rộn ràng, bánh no nê"],
-    gifts: [
-      ["1 chiếc cài tóc xinh", 4], ["1 chiếc vòng tay", 3], ["1 chiếc đồng hồ", 13], ["1 chiếc nhẫn", 6],
-      ["1 cái ôm nồng cháy với 1 bạn tùy chọn", 4], ["1 ly cà phê CEO mời", 3], ["1 bữa trưa thân thương cùng CEO", 3],
-    ],
     how: "Tải ảnh thiệp (hoặc chụp màn hình) rồi tìm team Ma Cà Tưng để nhận quà nha!",
     howImage: "Đưa thiệp cho team Ma Cà Tưng để nhận quà nha!",
   };
+
+  // Kho quà chung: khóa này là khóa công khai, chỉ gọi được 2 hàm draw_gift và my_gift
+  const POOL = { url: "https://yahllihcerhnuaygyirh.supabase.co/rest/v1/rpc/", key: "sb_publishable_Rsc-yK5CmXszMrQJdqxAFA_kEW0kLip" };
 
   const FORTUNES = [
     "Phòng họp đang bí, bạn buột miệng nói một câu mà cả phòng “à” lên. Năm 2027 còn nhiều cú như vậy lắm.",
@@ -1226,26 +1225,31 @@
     const r = nameInput.getBoundingClientRect();
     FX.sparkle(r.left + r.width * .5, r.top + r.height / 2, 18);
     Sound.chime(3);
+    if (viewerName && picked) pool("my_gift", { p_name: viewerName }).catch(() => {}); // bốc xong mới ghi tên thì cập nhật vào kho
     if (viewerName) say(picked ? `Đã ghi tên ${viewerName} lên thiệp rồi nha.` : `Chào ${viewerName}! Giờ chọn một hộp quà nào.`);
   });
-  function makeCode() {
-    const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let c = ""; for (let i = 0; i < 4; i++) c += abc[(Math.random() * abc.length) | 0];
-    return "MCT-" + c;
+  // Mã riêng của máy này, để kho quà nhớ máy nào đã bốc món gì
+  let device = store.get("device");
+  if (!device) {
+    const h = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+    device = h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5"); store.set("device", device);
+  }
+  async function pool(fn, args) {
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 12000);
+    try {
+      const res = await fetch(POOL.url + fn, { method: "POST", signal: stop.signal, headers: { apikey: POOL.key, "Content-Type": "application/json" }, body: JSON.stringify({ p_device: device, ...args }) });
+      if (!res.ok) throw new Error("Kho quà trả lỗi " + res.status);
+      return await res.json();
+    } finally { clearTimeout(t); }
   }
   // Sáu tấm phiếu quà, thứ tự khớp với sáu hộp: giấy gói, cành thông và cảnh tuyết nằm trong img/art (paper, garland, scene + số 0..5)
   const CARDS = [
     { wish: "Giáng sinh rực rỡ", ink: "#a5121f" }, { wish: "Giáng sinh an lành", ink: "#14513a" }, { wish: "Giáng sinh ấm áp", ink: "#8d1c18" },
     { wish: "Giáng sinh lấp lánh", ink: "#234a86" }, { wish: "Giáng sinh dịu dàng", ink: "#7c1326" }, { wish: "Giáng sinh rộn ràng", ink: "#1c5a3d" },
   ];
-  // Mỗi lần tải lại trang đều có thể mở một hộp quà mới với đầy đủ hiệu ứng.
-  store.set("pick", null);
-  let picked = null;
+  // Mỗi máy chỉ bốc một món, tải lại trang vẫn ra đúng thiệp cũ
+  let picked = null, drawing = false;
 
-  function drawGift() {
-    let n = Math.random() * VOUCHER.gifts.reduce((s, g) => s + g[1], 0);
-    return VOUCHER.gifts.find((g) => (n -= g[1]) < 0)[0];
-  }
   function say(text) {
     giftStatus.hidden = false; giftStatus.textContent = text;
     gsap.fromTo(giftStatus, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: .4 });
@@ -1278,10 +1282,14 @@
     if (lenis) lenis.scrollTo(y, { duration: 1.3 }); else scrollTo({ top: y, behavior: "smooth" });
   }
   applyName();
-  if (picked) {
+  function restore(got) {
+    picked = got; picked.fortune %= FORTUNES.length;
+    if (!viewerName) viewerName = got.name || "";
     fillCard(); lockOthers(); gsap.set(gifts[picked.box].querySelector(".gift__lid"), { opacity: 0 });
-    giftStatus.hidden = false; giftStatus.textContent = SECRET;
+    giftStatus.hidden = false; giftStatus.textContent = `Đây là món quà bạn đã bốc. ${SECRET}`;
+    ScrollTrigger.refresh();
   }
+  if (store.get("drew")) pool("my_gift", {}).then((got) => { if (got && !picked && !drawing) restore(got); else if (!got) store.set("drew", null); }).catch(() => {});
 
   // ---- Tải ảnh thiệp: vẽ lại thiệp lên canvas rồi xuất PNG ----
   const loadImg = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
@@ -1395,7 +1403,8 @@
   vmodal.addEventListener("click", (e) => { if (e.target === vmodal) closeModal(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !vmodal.hidden) closeModal(); });
 
-  gifts.forEach((g, i) => g.addEventListener("click", () => {
+  gifts.forEach((g, i) => g.addEventListener("click", async () => {
+    if (drawing) return;
     if (picked) { // đã bốc rồi: hộp của mình thì đưa tới thiệp, hộp khác thì lắc đầu
       if (i === picked.box) { toCard(); return; }
       gsap.fromTo(g, { x: 0 }, { keyframes: [{ x: -6 }, { x: 6 }, { x: -4 }, { x: 4 }, { x: 0 }], duration: .4, ease: "none" });
@@ -1406,7 +1415,16 @@
     const lastF = store.get("lastFortune");
     if (FORTUNES.length > 1 && fortune === lastF) fortune = (fortune + 1 + Math.floor(Math.random() * (FORTUNES.length - 1))) % FORTUNES.length;
     store.set("lastFortune", fortune);
-    picked = { box: i, fortune, gift: drawGift(), code: makeCode(), at: Date.now() };
+    drawing = true;
+    const wait = gsap.to(g, { keyframes: [{ rotation: -4 }, { rotation: 4 }, { rotation: 0 }], duration: .45, ease: "none", repeat: -1 });
+    let got = null;
+    try { got = await pool("draw_gift", { p_name: viewerName, p_box: i, p_fortune: fortune }); } catch (e) {}
+    wait.kill(); gsap.set(g, { rotation: 0 }); drawing = false;
+    if (!got) { say("Mạng hơi chập chờn, hộp chưa mở được. Bạn bấm lại giúp ông già Noel nha!"); return; }
+    if (got.empty) { say("Ông già Noel phát hết quà mất rồi! Hẹn bạn Giáng sinh năm sau nha."); return; }
+    store.set("drew", true);
+    if (got.box !== i) { restore(got); toCard(); return; } // máy này đã bốc trước đó rồi
+    picked = got; picked.fortune %= FORTUNES.length;
     // tải sẵn hình của tấm phiếu trong lúc hộp còn đang lắc
     const m = matchMedia("(max-width: 760px)").matches ? "m" : "";
     [`paper${i}`, `garland${i}${m}`, `scene${i}${m}`, `shine${m}`, "bows", "treat", "seal"].forEach((k) => { new Image().src = `img/art/${k}.webp`; });

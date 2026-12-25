@@ -18,9 +18,9 @@ Easter egg: gõ `hohoho` để mưa quà · lắc điện thoại · chạm ch�
 Mở `script.js`, phần đầu file:
 - `TEAM`: biệt danh (`nick`), tên thật (`full`), chức danh vui, lời chúc, màu
 - `ORN_POS`: vị trí treo quả châu của từng người trên cây thông
-- `VOUCHER`: bật/tắt phần quà trong thiệp và sửa bánh kẹo của 6 thiệp (`sweets`), các món quà và số lượng (`gifts`, số lượng càng nhiều càng dễ trúng)
+- `VOUCHER`: bật/tắt phần quà trong thiệp và sửa bánh kẹo của 6 thiệp (`sweets`), tên và số lượng món quà nằm trong kho Supabase, cách xem danh sách trúng và đặt lại kho ở `tools/gifts.sql`
 - `FORTUNES`: các lời dự báo 2027 in trong thiệp
-- `CARDS`: lời chúc và màu chữ của 6 tấm thiệp, theo thứ tự 6 hộp quà. Mỗi lần mở trang chỉ bốc được 1 hộp, tải lại trang thì bốc hộp mới
+- `CARDS`: lời chúc và màu chữ của 6 tấm thiệp, theo thứ tự 6 hộp quà. Mỗi máy chỉ bốc được 1 hộp, tải lại trang vẫn ra thiệp cũ
 - `BROS`: câu nói, quần áo của 5 anh em ở màn chuyến bay
 - `PLAYLIST`: danh sách nhạc (mã video YouTube, tên bài, ca sĩ)
 
