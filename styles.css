@@ -773,8 +773,14 @@ body.is-locked .layer--snow { z-index: 55; }
 .bonus__paper b { font-weight: 800; }
 .bonus__place b, .bonus__lead b, .bonus__deadline b { color: #a5121f; }
 /* hashtag viết trên thẻ quà giấy nâu, có lỗ xỏ dây */
-.bonus__tag { margin: 18px 0 0; filter: drop-shadow(0 4px 5px #6b4a1e66); transform: rotate(-1.5deg); }
+.bonus__tag { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; margin: 18px 0 0; filter: drop-shadow(0 4px 5px #6b4a1e66); transform: rotate(-1.5deg); }
 .bonus__tag span { display: inline-block; padding: 12px 26px 12px 50px; background: radial-gradient(circle at 26px 50%, #0000 6px, #a5121f 6.5px 9px, #0000 9.5px), linear-gradient(120deg, #e6c08a, #d3a468); -webkit-mask: radial-gradient(circle at 26px 50%, #0000 6px, #000 6.5px); mask: radial-gradient(circle at 26px 50%, #0000 6px, #000 6.5px); clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 calc(100% - 16px), 0 16px); color: #5e0a1a; font-size: clamp(16px, 4.7vw, 23px); font-weight: 800; user-select: all; -webkit-user-select: all; }
+.bonus__more { margin: 14px 0 0; font-size: 15px; line-height: 1.7; }
+.bonus__more b { color: #1f6a42; white-space: nowrap; margin: 0 3px; }
+.bonus__copy { margin: 10px 0 0; padding: 9px 20px; border: 0; border-radius: 6px; background: #a5121f; color: #fff6df; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #5e0a1a; }
+.bonus__copy:hover { background: #b91f2c; }
+.bonus__copy:active { transform: translateY(2px); box-shadow: 0 1px 0 #5e0a1a; }
+.bonus__copy:focus-visible { outline: 3px solid #1f6a42; outline-offset: 3px; }
 /* điểm số trên 3 quả châu treo dây */
 .bonus__points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 480px; margin: 22px auto 0; padding: 0; list-style: none; border-top: 3px solid #1f6a42; border-radius: 3px; }
 .bonus__points li { --h: 20px; position: relative; padding-top: calc(var(--h) + 9px); transform-origin: 50% 0; animation: baubleSwing 4s ease-in-out infinite alternate; }

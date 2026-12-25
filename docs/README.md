@@ -16,7 +16,7 @@
 | Câu chúc | 30 câu lục bát, bốc ngẫu nhiên |
 | Giải đặc biệt | 4 giải ăn Giáng sinh tại Nhà hàng ChanKanKun |
 | Chốt điểm giải đặc biệt | 12:00 trưa 26/12/2026 |
-| Hashtag | #NoelLightHuman2026 |
+| Hashtag bắt buộc | #NoelLightHuman2026 và #LightHuman |
 
 ## Người xem sẽ thấy gì
 

@@ -61,7 +61,7 @@ Câu chúc không bị trừ đi như quà, nên hai người có thể nhận c
 | **Kẹt** (Kiệt) | Chuyên gia gỡ kẹt | Tên Kẹt nhưng chuyên đi gỡ kẹt. Chúc cả nhà đêm Noel đi chơi không kẹt xe, chụp hình không kẹt người, mở quà không kẹt nơ. Có kẹt thì chỉ kẹt giữa một rổ tiếng cười thôi! |
 | **Bống** (Bảo) | Người giữ kho báu | Em tên Bảo, chuyên giữ kho quà cho ông già Noel. Kiểm kho xong thấy quý nhất vẫn là Anh, Chị, Em nhà mình. Chúc mọi người Giáng sinh được cưng như báu vật, lạnh một chút là có người quàng khăn! |
 | **Fuc** (Phúc) | Đại sứ chữ Phúc | Nhà có Phúc là có thiệt, em đứng đây nè! Chúc cả nhà Giáng sinh an lành, tất treo đầy quà, bàn tiệc đầy món, mặt ai cũng đầy nụ cười. Muốn xin vía thì ghé bàn em, miễn phí, khỏi bốc số! |
-| **Hùm** (Hùng) | Hổ giả dạng tuần lộc | Tên Hùm mà hiền khô, gắn sừng vô là thành tuần lộc liền. Kéo xe đêm tuyết lạnh mà có anh em kế bên nên ấm ru. Chúc cả nhà Giáng sinh cũng ấm y vậy, có người thương, có đồ ăn ngon! |
+| **Hùm** (Hùng) | Hổ giả dạng tuần lộc | Hùm mà chịu đeo sừng kéo xe là vì thương cả nhà đó! Đêm tuyết đi một mình thì lạnh, đi chung thì đường xa mấy cũng thấy gần. Chúc mọi người Giáng sinh luôn có người đi cùng và một nơi ấm áp để về. |
 
 ## Muốn sửa chữ
 

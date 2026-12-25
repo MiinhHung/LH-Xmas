@@ -21,7 +21,7 @@
     { nick: "Fuc", full: "Phúc", role: "Đại sứ chữ Phúc", color: "#3ee08f", img: "img/team/tl-5.webp", nose: [57.5, 67.4],
       wish: "Nhà có Phúc là có thiệt, em đứng đây nè! Chúc cả nhà Giáng sinh an lành, tất treo đầy quà, bàn tiệc đầy món, mặt ai cũng đầy nụ cười. Muốn xin vía thì ghé bàn em, miễn phí, khỏi bốc số!" },
     { nick: "Hùm", full: "Hùng", role: "Hổ giả dạng tuần lộc", front: true, color: "#ffd27a", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
-      wish: "Tên Hùm mà hiền khô, gắn sừng vô là thành tuần lộc liền. Kéo xe đêm tuyết lạnh mà có anh em kế bên nên ấm ru. Chúc cả nhà Giáng sinh cũng ấm y vậy, có người thương, có đồ ăn ngon!" },
+      wish: "Hùm mà chịu đeo sừng kéo xe là vì thương cả nhà đó! Đêm tuyết đi một mình thì lạnh, đi chung thì đường xa mấy cũng thấy gần. Chúc mọi người Giáng sinh luôn có người đi cùng và một nơi ấm áp để về." },
   ];
 
   // Sếp Minh, ông già Noel cầm cương: đứng đầu ở phần điểm danh, thư và màn kết
@@ -1468,6 +1468,16 @@
         gsap.fromTo("#voucherSave", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6, delay: 1.7 });
       }, "-=.35");
   }));
+
+  // chép cả bộ hashtag trong bảng giải đặc biệt
+  $("#tagCopy").addEventListener("click", async (e) => {
+    const b = e.currentTarget, tags = $$("#bonus [data-tag]").map((t) => t.textContent).join(" ");
+    let ok = true;
+    try { await navigator.clipboard.writeText(tags); }
+    catch (err) { const t = document.createElement("textarea"); t.value = tags; t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove(); b.focus({ preventScroll: true }); }
+    b.textContent = ok ? "Đã chép, dán vào bài đăng nha!" : "Máy không cho chép, bạn gõ tay giúp nha!";
+    clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = "Chép cả 5 hashtag"; }, 3000);
+  });
 
   // --- MÀN 6: thư từ Bắc Cực ---
   const paper = $("#paper"), paperBody = $(".paper__body"), envBack = $(".env__back");
