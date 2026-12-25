@@ -24,6 +24,12 @@
       wish: "Năm nay làm lead, mình hiểu ra: xe trượt đi xa không nhờ con tuần lộc đầu đàn, mà nhờ cả đàn cùng kéo về một hướng. Cảm ơn Anh, Chị, Em đã luôn chung tay như thế. Chúc nhà LightHuman một mùa Noel thật ấm, và năm 2027 mình lại cùng nhau đi thật xa nhé!" },
   ];
 
+  // Ông già Noel cầm cương: thẻ cuối phần điểm danh, đứng đầu hàng ở thư và màn kết
+  const SANTA = {
+    nick: "Ông già Noel", role: "Người cầm cương", color: "#ffd27a", img: "img/art/santa-head.webp",
+    wish: "Ho ho ho! Có năm chú tuần lộc này kéo xe thì đường xa mấy cũng tới. Chúc cả nhà LightHuman Giáng sinh ấm áp, năm mới cười thật nhiều!",
+  };
+
   // Thứ tự treo trên cây thông: [x, y] là tâm quả châu, trong khung 400×440. Hùm ở trên cùng.
   const ORN_POS = { Trựn: [132, 212], Hùm: [200, 122], Fuc: [268, 212], Bống: [94, 318], Kẹt: [306, 318] };
 
@@ -661,8 +667,16 @@
       <h3 class="card__name">${m.nick}<small>${m.full}</small></h3>
       <p class="card__role">${m.role}</p>
       <p class="card__wish">“${m.wish}”</p>
-    </article>`).join("");
-  $("#dots").innerHTML = TEAM.map(() => "<i></i>").join("");
+    </article>`).join("") + `
+    <article class="card card--santa" style="--c:${SANTA.color}">
+      <button class="card__face" type="button" id="santaFace" aria-label="Bấm vào ông già Noel để nhận mưa quà">
+        <img src="${SANTA.img}" width="406" height="582" alt="Ông già Noel đội mũ đỏ, râu trắng" decoding="async" />
+      </button>
+      <h3 class="card__name">${SANTA.nick}</h3>
+      <p class="card__role">${SANTA.role}</p>
+      <p class="card__wish">“${SANTA.wish}”</p>
+    </article>`;
+  $("#dots").innerHTML = $$(".card").map(() => "<i></i>").join("");
 
   // Quả châu
   $("#orns").innerHTML = TEAM.map((m, i) => {
@@ -676,8 +690,8 @@
   }).join("");
 
   // Mặt cả team ở thư & màn kết
-  $("#paperFaces").innerHTML = TEAM.map((m, i) => `<img src="${m.img}" alt="" style="--i:${i}" decoding="async" />`).join("");
-  $("#finaleFaces").innerHTML = TEAM.map((m, i) => `<figure style="--i:${i};--c:${m.color}"><img src="${m.img}" alt="" decoding="async" /><figcaption>${m.nick}</figcaption></figure>`).join("");
+  $("#paperFaces").innerHTML = `<img class="is-santa" src="${SANTA.img}" alt="" decoding="async" />` + TEAM.map((m, i) => `<img src="${m.img}" alt="" style="--i:${i}" decoding="async" />`).join("");
+  $("#finaleFaces").innerHTML = `<figure class="is-santa" style="--i:5;--c:${SANTA.color}"><img src="${SANTA.img}" alt="" decoding="async" /><figcaption>Ông Noel</figcaption></figure>` + TEAM.map((m, i) => `<figure style="--i:${i};--c:${m.color}"><img src="${m.img}" alt="" decoding="async" /><figcaption>${m.nick}</figcaption></figure>`).join("");
 
   // Đèn cây thông: đèn trên dây + đèn rải trong tán + tia lấp lánh trên đồ treo.
   // Gom vào 4 lớp, mỗi lớp nháy một nhịp, để trình duyệt chỉ phải đổi độ mờ 4 lần thay vì cả trăm bóng.
@@ -1143,7 +1157,7 @@
     ease: "none",
     scrollTrigger: {
       trigger: "#rosterTrack", start: "top top", end: "bottom bottom", scrub: .8, invalidateOnRefresh: true,
-      onUpdate: (s) => setActive(Math.round(s.progress * (TEAM.length - 1))),
+      onUpdate: (s) => setActive(Math.round(s.progress * (cards.length - 1))),
     },
   });
   gsap.from(["#rail"], { opacity: 0, duration: 1, scrollTrigger: { trigger: "#rosterTrack", start: "top 70%", toggleActions: "play none none reverse" } });
@@ -1160,6 +1174,14 @@
     FX.pop(r.left + r.width / 2, r.top, LOVE_SET, 7, 2.5);
     FX.sparkle(r.left + r.width / 2, r.top + r.height / 2, 14, ["#ff5a6e", "#ffb1ba", "#fff"]);
   }));
+
+  $("#santaFace").addEventListener("click", (e) => {
+    e.stopPropagation(); Sound.chime(4);
+    const face = e.currentTarget, r = face.getBoundingClientRect();
+    gsap.fromTo(face, { scaleX: 1.1, scaleY: .9 }, { scaleX: 1, scaleY: 1, duration: .8, ease: "elastic.out(1.2, .3)" });
+    FX.pop(r.left + r.width / 2, r.top + r.height * .3, GIFT_SET, 12, 3);
+    FX.sparkle(r.left + r.width / 2, r.top + r.height * .4, 16);
+  });
 
   // --- MÀN 4: cây thông ---
   const tree = $("#tree");

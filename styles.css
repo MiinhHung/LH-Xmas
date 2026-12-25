@@ -390,7 +390,7 @@ main { position: relative; z-index: 2; }
 .countdown__grid span::before { left: -5px; right: -5px; top: -7px; height: 15px; aspect-ratio: auto; background-size: 260px 15px; }
 
 /* ---------- ROSTER ---------- */
-.roster__track { height: 520vh; }
+.roster__track { height: 620vh; }
 .roster__stage { display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2.4vh, 26px); }
 .roster__head { text-align: center; padding: 0 20px; }
 .roster__tip { margin: .5rem 0 0; font-size: 14px; color: var(--muted); }
@@ -432,6 +432,8 @@ main { position: relative; z-index: 2; }
 }
 .card.is-active .nose::after { opacity: .7; animation: noseGlow2 1.2s ease-in-out infinite alternate; }
 @keyframes noseGlow2 { to { box-shadow: 0 0 26px 12px #ff3b4d; } }
+/* thẻ ông già Noel: ảnh cao hơn vì có râu nên thu bề ngang lại */
+.card--santa .card__face { display: block; width: min(56%, calc(var(--vh) * .215)); padding: 0; border: 0; background: none; cursor: pointer; }
 .card__name { margin: 0; font-size: clamp(20px, 3vh, 24px); font-weight: 800; }
 .card__role { margin: 4px 0 10px; font-family: var(--script); font-size: clamp(19px, 2.8vh, 23px); color: var(--c); text-shadow: 0 0 12px color-mix(in srgb, var(--c) 60%, transparent); }
 .card__wish { margin: 0; font-size: clamp(14px, 1.9vh, 16px); line-height: 1.55; color: #d6ddff; }
@@ -579,8 +581,9 @@ main { position: relative; z-index: 2; }
 .paper__body p { margin: 0 0 .7em; font-size: clamp(13.5px, 3.4vw, 15.5px); line-height: 1.6; }
 .paper__sign { text-align: right; }
 .paper__sign .script { font-size: 1.6em; color: #b5121f; }
-.paper__faces { display: flex; justify-content: flex-end; margin-top: -4px; }
+.paper__faces { display: flex; align-items: flex-end; justify-content: flex-end; margin-top: -4px; }
 .paper__faces img { width: 40px; height: auto; margin-left: -6px; filter: drop-shadow(0 2px 3px #0004); }
+.paper__faces .is-santa { width: 36px; margin-right: 6px; }
 .letter__hint { position: absolute; left: 0; right: 0; bottom: max(24px, 6vh); margin: 0; text-align: center; color: var(--muted); font-size: 14px; }
 
 /* ---------- FINALE ---------- */
@@ -718,7 +721,9 @@ body.is-locked .layer--snow { z-index: 55; }
 .finale__faces figure img { animation: none; margin: 0; }
 .finale__faces figcaption { margin-top: 2px; font-size: 12px; font-weight: 800; color: var(--c, var(--gold)); }
 .finale__faces { align-items: flex-end; }
-.finale__faces figure img { width: auto; height: clamp(58px, 13vw, 88px); }
+.finale__faces figure img { width: auto; height: clamp(50px, 13vw, 88px); }
+.finale__faces .is-santa { margin-right: 6px; }
+.finale__faces .is-santa img { height: clamp(62px, 16.5vw, 112px); }
 
 /* thẻ của lead team */
 .card__badge {
