@@ -13,21 +13,21 @@
   // Thứ tự = thứ tự thẻ điểm danh, đổi chỗ thoải mái vì mỗi người có ảnh riêng ở img. front: true → đứng đầu hàng kéo xe trượt
   const TEAM = [
     { nick: "Trựn", full: "Trượng", role: "Rudolph mũi đỏ soi đường", color: "#ff5a6e", img: "img/team/tl-1.webp", nose: [43.7, 66.2],
-      wish: "Mũi em đỏ là do trời sinh, không phải do tất niên nha! Đường năm mới có tối cỡ nào, cả nhà cứ nhìn mũi em mà đi, bảo đảm tới nơi có quà." },
+      wish: "Mũi em đỏ là do trời lạnh, không phải do ly rượu vang nha! Đêm Noel có tối cỡ nào, cả nhà cứ nhìn mũi em mà đi, bảo đảm tới đúng chỗ có quà." },
     { nick: "Kẹt", full: "Kiệt", role: "Chuyên gia gỡ kẹt", color: "#c39bff", img: "img/team/tl-2.webp", nose: [49.2, 66.0],
-      wish: "Tên Kẹt nhưng chuyên đi gỡ kẹt. Chúc cả nhà năm mới đường không kẹt xe, việc không kẹt deadline, ví không kẹt tiền. Có kẹt thì chỉ kẹt lịch đi chơi thôi!" },
+      wish: "Tên Kẹt nhưng chuyên đi gỡ kẹt. Chúc cả nhà đêm Noel đi chơi không kẹt xe, chụp hình không kẹt người, mở quà không kẹt nơ. Có kẹt thì chỉ kẹt giữa một rổ tiếng cười thôi!" },
     { nick: "Bống", full: "Bảo", role: "Người giữ kho báu", color: "#6fd2ff", img: "img/team/tl-3.webp", nose: [46.7, 70.3],
-      wish: "Em tên Bảo, chuyên giữ đồ quý. Kiểm kho cuối năm thấy quý nhất vẫn là Anh, Chị, Em nhà mình. Chúc mọi người năm mới được cưng như báu vật, trầy một chút là có người xuýt xoa!" },
+      wish: "Em tên Bảo, chuyên giữ kho quà cho ông già Noel. Kiểm kho xong thấy quý nhất vẫn là Anh, Chị, Em nhà mình. Chúc mọi người Giáng sinh được cưng như báu vật, lạnh một chút là có người quàng khăn!" },
     { nick: "Fuc", full: "Phúc", role: "Đại sứ chữ Phúc", color: "#3ee08f", img: "img/team/tl-5.webp", nose: [57.5, 67.4],
-      wish: "Nhà có Phúc là có thiệt, em đứng đây nè! Chúc cả nhà năm mới phúc đầy nhà, lộc đầy túi, cười đầy mặt. Ai muốn xin vía thì ghé bàn em, miễn phí, khỏi bốc số!" },
+      wish: "Nhà có Phúc là có thiệt, em đứng đây nè! Chúc cả nhà Giáng sinh an lành, tất treo đầy quà, bàn tiệc đầy món, mặt ai cũng đầy nụ cười. Muốn xin vía thì ghé bàn em, miễn phí, khỏi bốc số!" },
     { nick: "Hùm", full: "Hùng", role: "Hổ giả dạng tuần lộc", front: true, color: "#ffd27a", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
-      wish: "Tên Hùm mà hiền khô, gắn sừng vô là thành tuần lộc liền. Kéo xe cùng anh em, vui nhất là không ai bỏ ai giữa đường. Chúc cả nhà năm 2027 khỏe như hùm, việc gì cũng xong cái vèo!" },
+      wish: "Tên Hùm mà hiền khô, gắn sừng vô là thành tuần lộc liền. Kéo xe đêm tuyết lạnh mà có anh em kế bên nên ấm ru. Chúc cả nhà Giáng sinh cũng ấm y vậy, có người thương, có đồ ăn ngon!" },
   ];
 
   // Sếp Minh, ông già Noel cầm cương: thẻ cuối phần điểm danh, đứng đầu hàng ở thư và màn kết
   const SANTA = {
     nick: "Sếp Minh", full: "Ông già Noel", role: "Quyền lực nhất đoàn xe", color: "#ffd27a", img: "img/art/santa-head.webp",
-    wish: "Ho ho ho! Xe này tuần lộc kéo, còn đi đâu là Sếp Minh quyết. Lệnh đầu tiên: cả nhà LightHuman phải vui! Chúc mọi người Giáng sinh ấm áp, năm mới bình an, quà đầy túi.",
+    wish: "Ho ho ho! Xe này tuần lộc kéo, còn đi đâu là Sếp Minh quyết. Lệnh đêm nay: cả nhà LightHuman phải vui, phải ấm, phải có quà! Chúc mọi người một mùa Giáng sinh an lành bên người mình thương.",
   };
 
   // Thứ tự treo trên cây thông: [x, y] là tâm quả châu, trong khung 400×440. Hùm ở trên cùng.
