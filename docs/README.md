@@ -1,6 +1,6 @@
 # Tổng hợp chương trình Noel LightHuman 2026
 
-Đọc trang này là nắm được chương trình. Cần chi tiết thì mở từng file:
+Đọc trang này là nắm được chương trình. Cần chi tiết thì xem từng phần:
 
 1. [Quà và cách phân bổ](1-qua-va-phan-bo.md)
 2. [Câu chúc](2-cau-chuc.md)
@@ -33,4 +33,4 @@
 - [ ] Đặt lại kho quà về đủ 36 món và 30 phần bánh kẹo
 - [ ] Gửi link cho cả nhà
 
-Làm đúng thứ tự này, cách làm từng bước nằm ở [file số 4](4-van-hanh.md).
+Làm đúng thứ tự này, cách làm từng bước nằm ở [phần 4](4-van-hanh.md).

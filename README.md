@@ -2,7 +2,7 @@
 
 Trang chúc Giáng sinh 2026 của **Team Ma Cà Tưng** gửi Anh, Chị, Em nhà LightHuman.
 
-Tổng hợp quà, phân bổ, câu chúc, thể lệ và cách vận hành: xem [docs](docs/README.md).
+Tổng hợp quà, phân bổ, câu chúc, thể lệ và cách vận hành: xem [docs](docs/README.md), hoặc mở `docs/tong-hop.html` bằng trình duyệt. Sửa file `.md` xong chạy `node tools/docs.js` để cập nhật trang HTML.
 
 ## Câu chuyện
 0. **Nhà thờ trong đêm tuyết** – kéo dây chuông 3 lần → cửa nhà thờ mở, bay xuyên qua cửa

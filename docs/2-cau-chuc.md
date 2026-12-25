@@ -65,4 +65,4 @@ Câu chúc không bị trừ đi như quà, nên hai người có thể nhận c
 
 ## Muốn sửa chữ
 
-Mở `script.js`, phần đầu file: `FORTUNES` là câu lục bát, `CARDS` là tên thiệp, `TEAM` và `SANTA` là lời chúc điểm danh. Sửa xong thì cập nhật lại file này cho khớp.
+Mở `script.js`, phần đầu file: `FORTUNES` là câu lục bát, `CARDS` là tên thiệp, `TEAM` và `SANTA` là lời chúc điểm danh. Sửa xong thì cập nhật `docs/2-cau-chuc.md` rồi chạy `node tools/docs.js` để trang tổng hợp khớp theo.
