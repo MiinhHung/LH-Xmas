@@ -56,12 +56,12 @@ Câu chúc không bị trừ đi như quà, nên hai người có thể nhận c
 
 | Ai | Danh hiệu | Lời chúc |
 |---|---|---|
-| **Sếp Minh** (Ông già Noel) | Quyền lực nhất đoàn xe | Ho ho ho! Xe này tuần lộc kéo, còn đi đâu là Sếp Minh quyết. Lệnh đêm nay: cả nhà LightHuman phải vui, phải ấm, phải có quà! Chúc mọi người một mùa Giáng sinh an lành bên người mình thương. |
-| **Trựn** (Trượng) | Rudolph mũi đỏ soi đường | Mũi em đỏ là do trời lạnh, không phải do ly rượu vang nha! Đêm Noel có tối cỡ nào, cả nhà cứ nhìn mũi em mà đi, bảo đảm tới đúng chỗ có quà. |
-| **Kẹt** (Kiệt) | Chuyên gia gỡ kẹt | Tên Kẹt nhưng chuyên đi gỡ kẹt. Chúc cả nhà đêm Noel đi chơi không kẹt xe, chụp hình không kẹt người, mở quà không kẹt nơ. Có kẹt thì chỉ kẹt giữa một rổ tiếng cười thôi! |
-| **Bống** (Bảo) | Người giữ kho báu | Em tên Bảo, chuyên giữ kho quà cho ông già Noel. Kiểm kho xong thấy quý nhất vẫn là Anh, Chị, Em nhà mình. Chúc mọi người Giáng sinh được cưng như báu vật, lạnh một chút là có người quàng khăn! |
-| **Fuc** (Phúc) | Đại sứ chữ Phúc | Nhà có Phúc là có thiệt, em đứng đây nè! Chúc cả nhà Giáng sinh an lành, tất treo đầy quà, bàn tiệc đầy món, mặt ai cũng đầy nụ cười. Muốn xin vía thì ghé bàn em, miễn phí, khỏi bốc số! |
-| **Hùm** (Hùng) | Hổ giả dạng tuần lộc | Hùm mà chịu đeo sừng kéo xe là vì thương cả nhà đó! Đêm tuyết đi một mình thì lạnh, đi chung thì đường xa mấy cũng thấy gần. Chúc mọi người Giáng sinh luôn có người đi cùng và một nơi ấm áp để về. |
+| **Sếp Minh** (Ông già Noel) | Quyền lực nhất đoàn xe | Ho ho ho! Anh là Minh aka Sếp Minh aka Ông già Noel. Giáng sinh tới, anh tặng cả nhà vài câu thơ: **Xe anh chở nặng tình thương, / Đưa nhà Light vượt gió sương đêm nay. / Quà vui chia đủ mỗi tay, / Cả nhà hạnh phúc, tháng ngày an yên!** |
+| **Trựn** (Trượng) | Rudolph mũi đỏ soi đường | Em là Trượng aka Trựn aka Trượng có gì vui. Nhân dịp Noel, em xin phép làm vài miếng thơ: **Noel gõ cửa an lành, / Nhà Light rộn rã, long lanh sắc màu. / Bé Trựn xin chúc đôi câu: / Ấm vui, hạnh phúc, năm sau phát tài!** |
+| **Kẹt** (Kiệt) | Chuyên gia gỡ kẹt | Em là Kiệt aka Kẹt aka BOM BIẾT TUỐT. Nhân dịp Giáng sinh, em xin làm vài câu thơ: **Noel rực rỡ ánh đèn, / Chúc nhà Light mãi vững bền, vươn xa. / Giáng sinh ấm áp cả nhà, / Bình an, hạnh phúc, chan hòa yêu thương.** |
+| **Bống** (Bảo) | Người giữ kho báu | Em là Bảo aka Lê Báo aka Lê Bống. Nhân dịp Noel, em xin góp vài câu thơ: **Kho em quà chất đầy sân, / Mà em quý nhất người thân nhà mình. / Noel ấm áp nghĩa tình, / Ai ai cũng khỏe, lung linh nụ cười!** |
+| **Fuc** (Phúc) | Đại sứ chữ Phúc | Lại là Phúc đây! Đẹp trai, nhiều tiền, vui tính, hoàn hảo... là những thứ em không có. Nhưng được cái luôn biết cách tự tạo niềm vui cho mình, thỉnh thoảng cũng có vài pha xử lý đi vào lòng đất. Merry Christmas, Chít mớt, Chít mớt 🎄 |
+| **Hùm** (Hùng) | Hổ giả dạng tuần lộc | Em là Hùng aka LeeMinHoo aka Hùm. Nhân dịp Noel, em xin thả vài câu thơ: **Hùm nay đội gạc kéo xe, / Đường xa tuyết lạnh vẫn khoe miệng cười. / Chúc cho tất cả mọi người / Có nhau sưởi ấm, rạng ngời đêm đông!** |
 
 ## Muốn sửa chữ
 

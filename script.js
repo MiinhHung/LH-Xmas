@@ -13,21 +13,26 @@
   // Thứ tự = thứ tự thẻ điểm danh, đổi chỗ thoải mái vì mỗi người có ảnh riêng ở img. front: true → đứng đầu hàng kéo xe trượt
   const TEAM = [
     { nick: "Trựn", full: "Trượng", role: "Rudolph mũi đỏ soi đường", color: "#ff5a6e", img: "img/team/tl-1.webp", nose: [43.7, 66.2],
-      wish: "Mũi em đỏ là do trời lạnh, không phải do ly rượu vang nha! Đêm Noel có tối cỡ nào, cả nhà cứ nhìn mũi em mà đi, bảo đảm tới đúng chỗ có quà." },
+      wish: "Em là Trượng aka Trựn aka Trượng có gì vui. Nhân dịp Noel, em xin phép làm vài miếng thơ:",
+      verse: ["Noel gõ cửa an lành,", "Nhà Light rộn rã, long lanh sắc màu.", "Bé Trựn xin chúc đôi câu:", "Ấm vui, hạnh phúc, năm sau phát tài!"] },
     { nick: "Kẹt", full: "Kiệt", role: "Chuyên gia gỡ kẹt", color: "#c39bff", img: "img/team/tl-2.webp", nose: [49.2, 66.0],
-      wish: "Tên Kẹt nhưng chuyên đi gỡ kẹt. Chúc cả nhà đêm Noel đi chơi không kẹt xe, chụp hình không kẹt người, mở quà không kẹt nơ. Có kẹt thì chỉ kẹt giữa một rổ tiếng cười thôi!" },
+      wish: "Em là Kiệt aka Kẹt aka BOM BIẾT TUỐT. Nhân dịp Giáng sinh, em xin làm vài câu thơ:",
+      verse: ["Noel rực rỡ ánh đèn,", "Chúc nhà Light mãi vững bền, vươn xa.", "Giáng sinh ấm áp cả nhà,", "Bình an, hạnh phúc, chan hòa yêu thương."] },
     { nick: "Bống", full: "Bảo", role: "Người giữ kho báu", color: "#6fd2ff", img: "img/team/tl-3.webp", nose: [46.7, 70.3],
-      wish: "Em tên Bảo, chuyên giữ kho quà cho ông già Noel. Kiểm kho xong thấy quý nhất vẫn là Anh, Chị, Em nhà mình. Chúc mọi người Giáng sinh được cưng như báu vật, lạnh một chút là có người quàng khăn!" },
+      wish: "Em là Bảo aka Lê Báo aka Lê Bống. Nhân dịp Noel, em xin góp vài câu thơ:",
+      verse: ["Kho em quà chất đầy sân,", "Mà em quý nhất người thân nhà mình.", "Noel ấm áp nghĩa tình,", "Ai ai cũng khỏe, lung linh nụ cười!"] },
     { nick: "Fuc", full: "Phúc", role: "Đại sứ chữ Phúc", color: "#3ee08f", img: "img/team/tl-5.webp", nose: [57.5, 67.4],
-      wish: "Nhà có Phúc là có thiệt, em đứng đây nè! Chúc cả nhà Giáng sinh an lành, tất treo đầy quà, bàn tiệc đầy món, mặt ai cũng đầy nụ cười. Muốn xin vía thì ghé bàn em, miễn phí, khỏi bốc số!" },
+      wish: "Lại là Phúc đây! Đẹp trai, nhiều tiền, vui tính, hoàn hảo... là những thứ em không có. Nhưng được cái luôn biết cách tự tạo niềm vui cho mình, thỉnh thoảng cũng có vài pha xử lý đi vào lòng đất. Merry Christmas, Chít mớt, Chít mớt 🎄" },
     { nick: "Hùm", full: "Hùng", role: "Hổ giả dạng tuần lộc", front: true, color: "#ffd27a", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
-      wish: "Hùm mà chịu đeo sừng kéo xe là vì thương cả nhà đó! Đêm tuyết đi một mình thì lạnh, đi chung thì đường xa mấy cũng thấy gần. Chúc mọi người Giáng sinh luôn có người đi cùng và một nơi ấm áp để về." },
+      wish: "Em là Hùng aka LeeMinHoo aka Hùm. Nhân dịp Noel, em xin thả vài câu thơ:",
+      verse: ["Hùm nay đội gạc kéo xe,", "Đường xa tuyết lạnh vẫn khoe miệng cười.", "Chúc cho tất cả mọi người", "Có nhau sưởi ấm, rạng ngời đêm đông!"] },
   ];
 
   // Sếp Minh, ông già Noel cầm cương: đứng đầu ở phần điểm danh, thư và màn kết
   const SANTA = {
     nick: "Sếp Minh", full: "Ông già Noel", role: "Quyền lực nhất đoàn xe", color: "#ffd27a", img: "img/art/santa-head.webp",
-    wish: "Ho ho ho! Xe này tuần lộc kéo, còn đi đâu là Sếp Minh quyết. Lệnh đêm nay: cả nhà LightHuman phải vui, phải ấm, phải có quà! Chúc mọi người một mùa Giáng sinh an lành bên người mình thương.",
+    wish: "Ho ho ho! Anh là Minh aka Sếp Minh aka Ông già Noel. Giáng sinh tới, anh tặng cả nhà vài câu thơ:",
+    verse: ["Xe anh chở nặng tình thương,", "Đưa nhà Light vượt gió sương đêm nay.", "Quà vui chia đủ mỗi tay,", "Cả nhà hạnh phúc, tháng ngày an yên!"],
   };
 
   // Thứ tự treo trên cây thông: [x, y] là tâm quả châu, trong khung 400×440. Hùm ở trên cùng.
@@ -663,7 +668,8 @@
       </button>
       <h3 class="card__name">${SANTA.nick}<small>${SANTA.full}</small></h3>
       <p class="card__role">${SANTA.role}</p>
-      <p class="card__wish">“${SANTA.wish}”</p>
+      <p class="card__wish">${SANTA.wish}</p>
+      <p class="card__verse">${SANTA.verse.map((l) => `<span>${l}</span>`).join("")}</p>
     </article>` + TEAM.map((m, i) => `
     <article class="card" style="--c:${m.color}" data-i="${i}">
       <span class="card__no">0${i + 1} / 0${TEAM.length}</span>
@@ -673,7 +679,8 @@
       </div>
       <h3 class="card__name">${m.nick}<small>${m.full}</small></h3>
       <p class="card__role">${m.role}</p>
-      <p class="card__wish">“${m.wish}”</p>
+      <p class="card__wish">${m.wish}</p>
+      ${m.verse ? `<p class="card__verse">${m.verse.map((l) => `<span>${l}</span>`).join("")}</p>` : ""}
     </article>`).join("");
   $("#dots").innerHTML = $$(".card").map(() => "<i></i>").join("");
 
