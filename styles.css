@@ -383,7 +383,7 @@ main { position: relative; z-index: 2; }
 }
 
 /* lớp tuyết đọng trên mép khung */
-.card::before, .countdown__grid span::before {
+.card::before, .bonus::before, .countdown__grid span::before {
   content: ""; position: absolute; left: -7px; right: -7px; top: -11px; aspect-ratio: 1000 / 75;
   background: url(img/art/snowcap.webp) center / 100% 100%; pointer-events: none;
 }
@@ -739,6 +739,34 @@ body.is-locked .layer--snow { z-index: 55; }
 /* nút tải thiệp + khung xem ảnh */
 .voucher-actions { display: flex; justify-content: center; margin-top: 16px; }
 .btn[disabled] { opacity: .6; cursor: progress; }
+
+/* thể lệ giải đặc biệt, dưới phần bốc quà */
+.bonus {
+  position: relative; max-width: 680px; margin: 72px auto 0; padding: 40px 36px 32px;
+  border-radius: 28px; border: 1px solid #ffd27a4d;
+  background: linear-gradient(180deg, #26307aee, #131947f2);
+  box-shadow: 0 0 50px #ffd27a1f, 0 20px 60px #0006;
+}
+.bonus::before { aspect-ratio: auto; height: 32px; }
+.bonus__title { margin: 4px 0 0; font-family: var(--script); font-size: clamp(32px, 5.4vw, 48px); line-height: 1.15; color: var(--gold-hi); text-shadow: 0 0 6px #ffbf5a99, 0 0 22px #ff9a3a66; text-wrap: balance; }
+.bonus__place { margin: 8px 0 0; font-size: 17px; }
+.bonus__place b { color: var(--gold-hi); }
+.bonus__count { display: inline-block; margin-left: 6px; padding: 3px 12px; border-radius: 99px; background: linear-gradient(180deg, #ffe39b, #f6b44b); color: #3a2108; font-size: 14px; font-weight: 800; white-space: nowrap; }
+.bonus__lead { margin: 16px auto 0; max-width: 33em; line-height: 1.6; color: #d6ddff; text-wrap: pretty; }
+.bonus__points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.bonus__points li { display: flex; flex-direction: column; align-items: center; padding: 14px 6px; border-radius: 16px; background: #0b1034a6; }
+.bonus__points .ic { width: 26px; height: 26px; color: var(--gold); }
+.bonus__points b { margin-top: 6px; font-size: clamp(18px, 4.6vw, 22px); color: var(--gold-hi); white-space: nowrap; }
+.bonus__points span { font-size: 13.5px; color: var(--muted); }
+.bonus__deadline { margin: 20px 0 0; font-size: 17px; }
+.bonus__deadline .ic { color: var(--gold); }
+.bonus__deadline b { color: var(--gold-hi); white-space: nowrap; }
+.bonus__notes { margin-top: 24px; padding-top: 18px; border-top: 1px dashed #ffffff33; text-align: left; }
+.bonus__notes h4 { margin: 0 0 8px; font-size: 15px; color: var(--gold); }
+.bonus__notes ul { margin: 0; padding-left: 1.2em; }
+.bonus__notes li { margin-top: 6px; font-size: 15px; line-height: 1.55; color: #d6ddff; }
+.bonus__notes li::marker { color: var(--gold); }
+@media (max-width: 520px) { .bonus { padding: 34px 18px 24px; border-radius: 24px; } .bonus__points { gap: 8px; } .bonus__points span { font-size: 12.5px; } }
 a.btn { text-decoration: none; }
 .vmodal {
   position: fixed; inset: 0; z-index: 90;

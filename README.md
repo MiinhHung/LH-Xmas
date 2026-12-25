@@ -25,7 +25,7 @@ Mở `script.js`, phần đầu file:
 - `BROS`: câu nói, quần áo của 5 anh em ở màn chuyến bay
 - `PLAYLIST`: danh sách nhạc (mã video YouTube, tên bài, ca sĩ)
 
-Nội dung lá thư nằm trong `index.html` (tìm `paper__body`).
+Nội dung lá thư nằm trong `index.html` (tìm `paper__body`). Thể lệ giải đặc biệt cũng ở đó (tìm `bonus`).
 
 ## Chạy thử
 ```
