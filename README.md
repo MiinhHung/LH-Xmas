@@ -44,7 +44,8 @@ Hình được vẽ bằng code, muốn đổi thì sửa rồi xuất lại (c�
 - `tools/wagon.html`: vẽ 2 xe chở quà nối đuôi `img/art/wagon-1.webp`, `wagon-2.webp` (màu xe, cách chất quà nằm trong `WAGONS`)
 - `tools/human.html`: tạo ảnh đầu không sừng `img/team/tl-N-h.webp` từ `tl-N.webp`, chạy lại khi đổi ảnh
 - `python tools/church.py [church|door|town]`: nhà thờ và phố Noel màn mở đầu
-- `python tools/gifts.py`: 6 hộp quà dựng 3D (three.js) ở màn bốc quà, nơ và giấy gói của 6 tấm thiệp, hộp quà rơi. Cần mạng khi chạy
+- `python tools/art.py boxes`: 6 hộp quà ở màn bốc quà và hộp quà rơi, cùng nét với hộp dưới gốc thông (màu giấy, ruy băng trong `PLAIN`, họa tiết trong `WRAP`). Đổi xong chạy thêm `card` và `envelope` để hộp nhỏ trên thiệp, phong bì đổi theo
+- `python tools/gifts.py`: nơ và giấy gói của 6 tấm thiệp, dựng 3D (three.js). Cần mạng khi chạy
 - `python tools/art.py card`: cành thông, đèn và cảnh tuyết trang trí 6 tấm phiếu quà
 - `python tools/art.py envelope`: phong bì đỏ ở màn thư (thân, nắp, giấy lót, đèn)
 - `python tools/art.py [village|tree|items]`: phố, rừng thông, xe trượt, cây thông, hộp quà, phiếu quà… trong `img/art`

@@ -1,5 +1,5 @@
-"""Hộp quà dựng 3D bằng three.js rồi chụp thành ảnh -> img/art/gifts.webp (6 thân hộp, 6 nắp), giftR/G/Y.webp,
-bows.webp (6 nơ) và paper0..5.webp (giấy gói) cho tấm thiệp
+"""Nơ và giấy gói dựng 3D bằng three.js rồi chụp thành ảnh -> img/art/bows.webp (6 nơ), paper0..5.webp cho tấm thiệp
+Hộp quà ở màn bốc quà không lấy từ đây nữa mà vẽ trong tools/art.py (python tools/art.py boxes)
 Chạy: python tools/gifts.py   (cần Chrome, Pillow và mạng để tải three.js từ jsdelivr)"""
 import base64, io, re, subprocess, tempfile
 from pathlib import Path
@@ -154,12 +154,7 @@ def main():
     for k, q in enumerate(bows): strip.paste(q, (k * CELL, 0))
     strip.save(OUT / "bows.webp", quality=86, method=6)
     for k, q in enumerate(papers): q.convert("RGB").resize((400, 400), Image.LANCZOS).save(OUT / f"paper{k}.webp", quality=80, method=6)
-    sheet = Image.new("RGBA", (CELL * 6, CELL * 2))
-    for k, q in enumerate(im): sheet.paste(q, (k // 2 * CELL, k % 2 * CELL))
-    sheet.save(OUT / "gifts.webp", quality=86, method=6)
-    for n, i in (("giftR", 0), ("giftG", 1), ("giftY", 2)):
-        a = im[i * 2].copy(); a.alpha_composite(im[i * 2 + 1]); a.resize((160, 160), Image.LANCZOS).save(OUT / f"{n}.webp", quality=84, method=6)
-    print("gifts", sheet.size, (OUT / "gifts.webp").stat().st_size // 1024, "KB")
+    print("bows, paper0..5")
 
 if __name__ == "__main__":
     main()

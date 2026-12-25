@@ -1,5 +1,5 @@
 """Hình vẽ cho trang chính, cùng nét với màn mở đầu -> img/art/*.webp
-Chạy: python tools/art.py [village|tree|items|card|envelope]   (dùng chung nét vẽ trong tools/church.py)"""
+Chạy: python tools/art.py [village|tree|items|boxes|card|envelope]   (dùng chung nét vẽ trong tools/church.py)"""
 import math, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
@@ -415,6 +415,46 @@ def items():
          ("cloud", cloud(), 0, 20, 400, 140, 1.6, 70), ("forest", forest(), 0, 0, 1600, 230, 1.2, 70), ("snowcap", snow([(3, 12), (397, 12)], 10, .1), 0, 0, 400, 30, 2.5, 84)]
     return L + [(k, sprite(k), 0, 0, 64, 64, 4 if k in ("treat", "seal", "holly") else 2.5, 84) for k in SPR]
 
+# ------------------------------------------------ 6 hộp quà màn bốc quà, cùng nét với hộp dưới gốc thông
+PLAIN = [("#b3232e", "#e3ae3c"), ("#24704a", "#f1e8d6"), ("#dcb176", "#b3232e"), ("#2f5fa8", "#e6ebf5"), ("#f1e8d6", "#a3202c"), ("#c22f38", "#24704a")]   # màu giấy, màu ruy băng
+def PLAID(x, y, w, h):
+    o = ""
+    for c, q, z, a in (("#1d5a3c", 0, 5, .55), ("#f4e6c6", 6.5, .8, .8), ("#f4e6c6", -6.5, .8, .8)):
+        o += "".join(P(f"M{x+k*16+8+q} {y}v{h}", stroke=c, stroke_width=z, opacity=a) for k in range(-1, int(w / 16) + 2)) + "".join(P(f"M{x} {y+k*16+8+q}h{w}", stroke=c, stroke_width=z, opacity=a) for k in range(-1, int(h / 16) + 2))
+    return o
+WRAP = [rep(lambda r, k: star(0, 0, 2.6 if (r + k) % 2 else 1.7, "#f0c768"), 11, 9), rep(lambda r, k: flake(0, 0, 4, "#e9f2ea", .8), 13, 11), rep(lambda r, k: f'<g transform="scale(1.15)">{DEER(r, k) if r % 2 else PINES(r, k)}</g>', 14, 11),
+        rep(lambda r, k: star(0, 0, 2.4, "#dbe6fb") if r % 2 else f'<circle r="1.1" fill="#dbe6fb"/>', 11, 8), lambda x, y, w, h: "".join(P(f"M{x+k*7+3.5} {y}v{h}", stroke="#c9973f", stroke_width=1.3) for k in range(int(w / 7) + 1)), PLAID]
+
+def drawbox(i, part):
+    """Ô 100x100, đáy hộp ở y=83. Thân và nắp chồng khít nhau khi hộp đóng."""
+    col, rib = PLAIN[i]; w, h = ((60, 44), (56, 49), (62, 46), (58, 48), (56, 45), (62, 42))[i]
+    B, D, T = 83, 12, 6.5; x = 50 - (w + D) / 2; y = B - h; rd = shade(rib, .6); cx = x + w / 2
+    if part == "box":
+        front = kraft(x, B, w, h, lambda *a: WRAP[i](*a) + "".join(P(d, stroke=c, stroke_width=z) for c, z in ((rd, 9), (rib, 7.4)) for d in (f"M{x} {y+h*.58:.1f}h{w}", f"M{cx} {y}v{h}")), col, D, T)
+        front = front.replace(P(f"M{x} {y}l{D} {-T}h{w}l{-D} {T}Z", fill=shade(col, 1.16)), inside(x, y, w, D, T, col))   # mặt trên thay bằng lòng hộp
+        yy = y + h * .58
+        side = P(f"M{x+w} {yy-3.7:.1f}l{D} {-T}v7.4l{-D} {T}Z", fill=shade(rib, .55))
+        return front + side + f'<rect x="{x}" y="{y}" width="{w}" height="16" fill="{grad("#05082299", "#05082233", "#05082200", x2=0, y2=1)}"/>'
+    o, lx, lw, lh, ly = "", x - 2, w + 4, 12, y - 4
+    o += P(f"M{lx+lw} {ly}l{D} {-T}v{lh}l{-D} {T}Z", fill=shade(col, .62)) + P(f"M{lx} {ly}l{D} {-T}h{lw}l{-D} {T}Z", fill=shade(col, 1.18))
+    k = f"l{len(GR)}"; g = grad(shade(col, 1.1), col, shade(col, .88), x2=1, y2=1)
+    o += f'<clipPath id="{k}"><rect x="{lx}" y="{ly}" width="{lw}" height="{lh}"/></clipPath><rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" fill="{g}"/><g clip-path="url(#{k})">{WRAP[i](lx, ly, lw, lh)}</g>'
+    o += P(f"M{cx-4.5} {ly+lh}V{ly}l{D} {-T}h9l{-D} {T}V{ly+lh}Z", fill=rd) + P(f"M{cx-3.7} {ly+lh}V{ly}h7.4V{ly+lh}Z", fill=rib) + P(f"M{cx-3.7} {ly}l{D} {-T}h7.4l{-D} {T}Z", fill=shade(rib, 1.12))
+    o += P(f"M{lx} {ly+.3}h{lw}", stroke="#fff", stroke_width=.5, opacity=.45)
+    return o + bow(cx + D / 2, ly - T / 2 - 1, 1.02, rib, shade(rib, .55))
+
+def inside(x, y, w, D, T, col):
+    """Lòng hộp có giấy lụa vàng ló lên."""
+    o = P(f"M{x} {y}l{D} {-T}h{w}l{-D} {T}Z", fill=shade(col, .4)); n = 5
+    for r, (c, dy) in enumerate((("#d9962f", 3.4), ("#f3c563", 0), ("#ffe3a0", -2.2))):
+        a, b = x + D * (1 - r * .42) - 1 + r, x + w + D * (1 - r * .42) - 2; q = (b - a) / n
+        o += P(f"M{a:.1f} {y}" + "".join(f"Q{a+q*(j+.15):.1f} {y-T-dy-1+(j*5+r*3)%4*.7:.1f} {a+q*(j+.55):.1f} {y-T-dy+(j*5+r*3)%4*.7:.1f}T{a+q*(j+1):.1f} {y-3.5-dy*.7:.1f}" for j in range(n)) + f"L{min(b, x+w):.1f} {y}Z", fill=c)
+    return o
+
+def boxes():
+    R.seed(24); cells = lambda f: "".join(f'<svg x="{i*100}" y="{r*100}" width="100" height="100" viewBox="0 0 100 100">{drawbox(i, p)}</svg>' for i in range(6) for r, p in enumerate(("box", "lid")) if f(i, r))
+    return [("gifts", cells(lambda i, r: True), 0, 0, 600, 200, 3.6, 86)] + [(n, drawbox(i, "box") + drawbox(i, "lid"), 6, 2, 88, 88, 160 / 88, 84) for n, i in (("giftR", 0), ("giftG", 1), ("giftY", 2))]
+
 # ------------------------------------------------ trang trí 6 tấm phiếu quà (cùng thứ tự với 6 hộp)
 #        màu hai loại quả châu, màu nơ
 CARD = [(("#ff8d84", "#cf2434", "#5e0a1a"), ("#fff0b8", "#e2a533", "#6b400a"), "#e3b23f"), (("#fff0b8", "#e2a533", "#6b400a"), ("#ffffff", "#cdd3e0", "#5a627e"), "#f1ead9"),
@@ -467,7 +507,7 @@ def shine(W, n):
     return "".join(f'<circle cx="{x:.1f}" cy="{y+1:.1f}" r="13" fill="{g}"/>' for x, y, k in lamps(W, n))
 
 def box3(i, x, base, s):
-    """Hộp quà 3D cắt từ gifts.webp (thân hàng trên, nắp hàng dưới)."""
+    """Hộp quà cắt từ gifts.webp (thân hàng trên, nắp hàng dưới)."""
     im = lambda r: f'<svg x="{x-s/2}" y="{base-s*.83}" width="{s}" height="{s}" viewBox="{i*360} {r*360} 360 360"><image href="{(OUT/"gifts.webp").as_uri()}" width="2160" height="720"/></svg>'
     return im(0) + im(1)
 
@@ -610,7 +650,7 @@ def stamp():
     bg.convert("RGB").resize((240, 300), Image.LANCZOS).save(OUT / "stamp.webp", quality=80); print("stamp")
 
 if __name__ == "__main__":
-    for k in sys.argv[1:] or ["village", "tree", "items", "card", "envelope"]:
+    for k in sys.argv[1:] or ["village", "tree", "items", "boxes", "card", "envelope"]:
         R.seed(24); GR[2:] = []
         if k == "items": stamp()
-        sheet([("village", village(), 0, 0, 1600, 330, 1.7, 72)] if k == "village" else [("tree", bigtree(), 0, 0, 400, 440, 3.2, 80)] if k == "tree" else card() if k == "card" else envelope() if k == "envelope" else items())
+        sheet([("village", village(), 0, 0, 1600, 330, 1.7, 72)] if k == "village" else [("tree", bigtree(), 0, 0, 400, 440, 3.2, 80)] if k == "tree" else boxes() if k == "boxes" else card() if k == "card" else envelope() if k == "envelope" else items())
