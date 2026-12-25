@@ -68,7 +68,7 @@
     ["Sếp kêu qua gặp chút nha", "Chúc cho chỉ để chia quà, vậy thôi!"],
     ["Mong sao thứ Bảy thật dài", "Dài luôn qua khỏi thứ Hai càng mừng!"],
     ["Chúc nhau bớt mụn, bớt sầu", "Tóc trên đầu vẫn ở đầu, đừng rơi!"],
-    ["Trà chiều ai lỡ đặt dư", "Xin thương mang tới, em từ chối đâu!"],
+    ["Ai mời trà sữa chiều nay", "Chúc cho trúng lớn, về tay đầy quà!"],
     ["Đói thì chia bánh, chia trà", "Vui thì chia tiếng cười ra cả phòng!"],
     ["Ăn hoài mà chẳng thấy tròn", "Quần năm ngoái mặc vẫn còn rộng ghê!"],
     ["Sáng ra thang máy mở liền", "Chấm công vừa kịp, hồn nhiên bước vào!"],
