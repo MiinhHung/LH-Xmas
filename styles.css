@@ -752,7 +752,9 @@ body.is-locked .layer--snow { z-index: 55; }
 .bonus__place { margin: 8px 0 0; font-size: 17px; }
 .bonus__place b { color: var(--gold-hi); }
 .bonus__count { display: inline-block; margin-left: 6px; padding: 3px 12px; border-radius: 99px; background: linear-gradient(180deg, #ffe39b, #f6b44b); color: #3a2108; font-size: 14px; font-weight: 800; white-space: nowrap; }
-.bonus__lead { margin: 16px auto 0; max-width: 33em; line-height: 1.6; color: #d6ddff; text-wrap: pretty; }
+.bonus__lead { margin: 16px auto 0; max-width: 33em; line-height: 1.6; color: #d6ddff; text-wrap: balance; }
+.bonus__lead b { color: var(--gold-hi); }
+.bonus__tag { display: inline-block; margin: 14px 0 0; padding: 8px 20px; border-radius: 99px; border: 1.5px dashed #ffd27a99; background: #0b1034a6; color: var(--gold-hi); font-size: clamp(17px, 5vw, 22px); font-weight: 800; user-select: all; -webkit-user-select: all; }
 .bonus__points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
 .bonus__points li { display: flex; flex-direction: column; align-items: center; padding: 14px 6px; border-radius: 16px; background: #0b1034a6; }
 .bonus__points .ic { width: 26px; height: 26px; color: var(--gold); }
