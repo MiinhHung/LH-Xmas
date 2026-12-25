@@ -13,8 +13,8 @@
   // Thứ tự = thứ tự thẻ điểm danh, đổi chỗ thoải mái vì mỗi người có ảnh riêng ở img. front: true → đứng đầu hàng kéo xe trượt
   const TEAM = [
     { nick: "Trựn", full: "Trượng", role: "Rudolph mũi đỏ soi đường", color: "#ff5a6e", img: "img/team/tl-1.webp", nose: [43.7, 66.2],
-      wish: "Em là Trượng aka Trựn aka Trượng có gì vui. Nhân dịp Noel, em xin phép làm vài miếng thơ:",
-      verse: ["Noel gõ cửa an lành,", "Nhà Light rộn rã, long lanh sắc màu.", "Bé Trựn xin chúc đôi câu:", "Ấm vui, hạnh phúc, năm sau phát tài!"] },
+      wish: "Em là Trượng AKA Trựn AKA Trượng có gì vui. Nhân dịp NOEL em xin phép làm vài miếng thơ:",
+      verse: ["Noel gõ cửa an lành,", "Light Human rộn rã, lung linh sắc màu.", "Bé Trựn xin chúc mọi người,", "Ấm vui, hạnh phúc, năm sau phát tài! 🎄"] },
     { nick: "Kẹt", full: "Kiệt", role: "Chuyên gia gỡ kẹt", color: "#c39bff", img: "img/team/tl-2.webp", nose: [49.2, 66.0],
       wish: "Em là Kiệt aka Kẹt aka BOM BIẾT TUỐT. Nhân dịp Giáng sinh, em xin làm vài câu thơ:",
       verse: ["Noel rực rỡ ánh đèn,", "Chúc nhà Light mãi vững bền, vươn xa.", "Giáng sinh ấm áp cả nhà,", "Bình an, hạnh phúc, chan hòa yêu thương."] },
