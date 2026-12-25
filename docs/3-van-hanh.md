@@ -29,7 +29,7 @@ Chạy lệnh số 2 để kiểm tra lại, kho phải còn đủ 26 món quà,
 
 1. Người trúng đưa ảnh thiệp có mã `MCT-XXXX`.
 2. Chạy lệnh số 1 trong `tools/gifts.sql` để xem ai trúng món gì.
-3. Dò mã trên thiệp với danh sách. Khớp mã và món thì phát quà, nhớ xem cột thưởng thêm.
+3. Dò mã trên thiệp với danh sách. Khớp mã và món thì phát quà, nhớ xem cột thưởng thêm. Bánh kẹo ghi tên vui, dò món thật ở [bảng bánh kẹo](1-qua-va-phan-bo.md).
 
 Ai không ghi tên lúc bốc thì cột tên để trống, khi đó dò theo mã.
 

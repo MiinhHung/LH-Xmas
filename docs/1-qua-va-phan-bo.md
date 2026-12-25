@@ -27,29 +27,31 @@ Phần thưởng rải ngẫu nhiên trong 26 lượt, mỗi người nhiều nh
 
 ## 30 phần bánh kẹo
 
-| Bánh kẹo | Số phần |
-|---|---:|
-| Bánh xốp nhân socola Nabati | 4 |
-| Mì Hảo Hảo tôm chua cay | 4 |
-| Snack cà phê Akiko Oishi | 3 |
-| Snack tôm cay đặc biệt Oishi | 2 |
-| Xúc xích Siuto cay Tứ Xuyên | 2 |
-| Snack hải sản cay ngọt Bento | 1 |
-| Snack hải sản cay dịu Bento | 1 |
-| Snack hình cua vị tảo biển Poca | 1 |
-| Snack gà quay da giòn Poca Partyz | 1 |
-| Snack Poca vị bắp ngọt | 1 |
-| Snack vị socola Puff Corn | 1 |
-| Snack vị cua Kinh Đô | 1 |
-| Snack tôm cay Oishi | 1 |
-| Snack hành Oishi Onion Rings | 1 |
-| Snack vị tảo biển Lay's | 1 |
-| Snack mì bò bít tết Oki Oki | 1 |
-| Snack mì ớt cấp độ 1 Enaak | 1 |
-| Kẹo dẻo hỗn hợp Orion King hải tặc | 1 |
-| Chai Pepsi không calo vị chanh 1,5 lít | 1 |
-| Lon Pepsi không calo vị chanh | 1 |
-| **Tổng** | **30** |
+Thiệp ghi tên vui, lúc phát thì dò cột **Món thật** để đưa đúng món.
+
+| Tên trên thiệp | Món thật | Số phần |
+|---|---|---:|
+| Bánh Socola Bỉ Cao Cấp | Bánh xốp nhân socola Nabati | 4 |
+| Mì Tôm Hùm Thượng Hạng | Mì Hảo Hảo tôm chua cay | 4 |
+| Snack Cà Phê Hoàng Gia | Snack cà phê Akiko Oishi | 3 |
+| Snack Tôm Hùm Alaska | Snack tôm cay đặc biệt Oishi | 2 |
+| Xúc Xích Sườn Hầm Hoàng Gia | Xúc xích Siuto vị sườn hầm bắp Mỹ | 2 |
+| Snack Hải Sản Thái Thượng Hạng | Snack hải sản Namprik Thái Bento | 1 |
+| Snack Hải Sản Địa Trung Hải | Snack hải sản vị cay Bento | 1 |
+| Snack hình cua vị tảo biển Poca | Snack hình cua vị tảo biển Poca | 1 |
+| Snack Gà Quay Hoàng Gia | Snack gà quay da giòn Poca Partyz | 1 |
+| Snack Bắp Mỹ Thượng Hạng | Snack Poca vị bắp ngọt | 1 |
+| Snack Socola Dubai | Snack vị socola Puff Corn | 1 |
+| Snack Cua Hoàng Đế | Snack vị cua Kinh Đô | 1 |
+| Snack Tôm Hùm Sốt Cay | Snack tôm cay Oishi | 1 |
+| Snack Nhẫn Kim Cương | Snack hành Oishi Onion Rings | 1 |
+| Snack Rong Biển Nhật Bản | Snack vị tảo biển Lay's | 1 |
+| Snack Bò Bít Tết Châu Âu | Snack mì bò bít tết Oki Oki | 1 |
+| Snack Mì Cay Hoàng Gia | Snack mì ớt cấp độ 1 Enaak | 1 |
+| Kẹo Dẻo Hoàng Gia | Kẹo dẻo hỗn hợp Orion King hải tặc | 1 |
+| Champagne Chanh Thượng Hạng | Chai Pepsi không calo vị chanh 1,5 lít | 1 |
+| Champagne Chanh Mini | Lon Pepsi không calo vị chanh | 1 |
+| **Tổng** | | **30** |
 
 ## Cách chia quà
 
