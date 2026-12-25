@@ -725,7 +725,7 @@ body.is-locked .layer--snow { z-index: 55; }
 .finale__faces .is-santa { margin-right: 6px; }
 .finale__faces .is-santa img { height: clamp(62px, 16.5vw, 112px); }
 
-/* thẻ của lead team */
+/* huy hiệu trên thẻ Sếp Minh */
 .card__badge {
   position: absolute; top: 24px; right: 14px; z-index: 2;
   display: inline-flex; align-items: center; gap: 4px;
@@ -735,7 +735,6 @@ body.is-locked .layer--snow { z-index: 55; }
   box-shadow: 0 0 16px #ffd27a77;
 }
 .card__badge .ic { width: 14px; height: 14px; vertical-align: 0; }
-.card--lead .card__wish { font-size: clamp(13.5px, 1.8vh, 15.5px); }
 
 /* nút tải thiệp + khung xem ảnh */
 .voucher-actions { display: flex; justify-content: center; margin-top: 16px; }

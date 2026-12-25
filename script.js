@@ -10,24 +10,24 @@
      nick: biệt danh (hiện to), full: tên thật
      nose: vị trí cái mũi đỏ trong ảnh (% ngang, % dọc)
      ---------------------------------------------------------- */
-  // Thứ tự = thứ tự thẻ điểm danh, đổi chỗ thoải mái vì mỗi người có ảnh riêng ở img. lead: true → tuần lộc đầu đàn (đi đầu xe trượt, có huy hiệu)
+  // Thứ tự = thứ tự thẻ điểm danh, đổi chỗ thoải mái vì mỗi người có ảnh riêng ở img. front: true → đứng đầu hàng kéo xe trượt
   const TEAM = [
     { nick: "Trựn", full: "Trượng", role: "Rudolph mũi đỏ soi đường", color: "#ff5a6e", img: "img/team/tl-1.webp", nose: [43.7, 66.2],
-      wish: "Mũi em đỏ để soi đường cho cả xe. Chúc mỗi người nhà LightHuman cũng là một ngọn đèn nhỏ: tự sáng, và soi đường cho người bên cạnh." },
+      wish: "Mũi em đỏ là do trời sinh, không phải do tất niên nha! Đường năm mới có tối cỡ nào, cả nhà cứ nhìn mũi em mà đi, bảo đảm tới nơi có quà." },
     { nick: "Kẹt", full: "Kiệt", role: "Chuyên gia gỡ kẹt", color: "#c39bff", img: "img/team/tl-2.webp", nose: [49.2, 66.0],
-      wish: "Chúc mọi người năm mới không kẹt xe, không kẹt deadline, không kẹt tiền. Chỉ được kẹt mãi trong tình thương của nhà LightHuman thôi!" },
+      wish: "Tên Kẹt nhưng chuyên đi gỡ kẹt. Chúc cả nhà năm mới đường không kẹt xe, việc không kẹt deadline, ví không kẹt tiền. Có kẹt thì chỉ kẹt lịch đi chơi thôi!" },
     { nick: "Bống", full: "Bảo", role: "Người giữ kho báu", color: "#6fd2ff", img: "img/team/tl-3.webp", nose: [46.7, 70.3],
-      wish: "Bảo là báu vật. Mà ở LightHuman, báu vật lớn nhất chính là con người. Chúc mọi người luôn được trân quý, được lắng nghe và được thương." },
+      wish: "Em tên Bảo, chuyên giữ đồ quý. Kiểm kho cuối năm thấy quý nhất vẫn là Anh, Chị, Em nhà mình. Chúc mọi người năm mới được cưng như báu vật, trầy một chút là có người xuýt xoa!" },
     { nick: "Fuc", full: "Phúc", role: "Đại sứ chữ Phúc", color: "#3ee08f", img: "img/team/tl-5.webp", nose: [57.5, 67.4],
-      wish: "Tên em là Phúc nên em xin gửi trọn chữ Phúc: chúc cả nhà Noel an lành, năm mới phúc lộc đầy nhà, hạnh phúc đầy tim, may mắn đầy túi như túi quà ông già Noel. Ai gặp em cũng được thêm chút phúc nha!" },
-    { nick: "Hùm", full: "Hùng", role: "Tuần lộc đầu đàn", lead: true, color: "#ffd27a", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
-      wish: "Năm nay làm lead, mình hiểu ra: xe trượt đi xa không nhờ con tuần lộc đầu đàn, mà nhờ cả đàn cùng kéo về một hướng. Cảm ơn Anh, Chị, Em đã luôn chung tay như thế. Chúc nhà LightHuman một mùa Noel thật ấm, và năm 2027 mình lại cùng nhau đi thật xa nhé!" },
+      wish: "Nhà có Phúc là có thiệt, em đứng đây nè! Chúc cả nhà năm mới phúc đầy nhà, lộc đầy túi, cười đầy mặt. Ai muốn xin vía thì ghé bàn em, miễn phí, khỏi bốc số!" },
+    { nick: "Hùm", full: "Hùng", role: "Hổ giả dạng tuần lộc", front: true, color: "#ffd27a", img: "img/team/tl-4.webp", nose: [48.8, 70.6],
+      wish: "Tên Hùm mà hiền khô, gắn sừng vô là thành tuần lộc liền. Kéo xe cùng anh em, vui nhất là không ai bỏ ai giữa đường. Chúc cả nhà năm 2027 khỏe như hùm, việc gì cũng xong cái vèo!" },
   ];
 
-  // Ông già Noel cầm cương: thẻ cuối phần điểm danh, đứng đầu hàng ở thư và màn kết
+  // Sếp Minh, ông già Noel cầm cương: thẻ cuối phần điểm danh, đứng đầu hàng ở thư và màn kết
   const SANTA = {
-    nick: "Ông già Noel", role: "Người cầm cương", color: "#ffd27a", img: "img/art/santa-head.webp",
-    wish: "Ho ho ho! Có năm chú tuần lộc này kéo xe thì đường xa mấy cũng tới. Chúc cả nhà LightHuman Giáng sinh ấm áp, năm mới cười thật nhiều!",
+    nick: "Sếp Minh", full: "Ông già Noel", role: "Quyền lực nhất đoàn xe", color: "#ffd27a", img: "img/art/santa-head.webp",
+    wish: "Ho ho ho! Xe này tuần lộc kéo, còn đi đâu là Sếp Minh quyết. Lệnh đầu tiên: cả nhà LightHuman phải vui! Chúc mọi người Giáng sinh ấm áp, năm mới bình an, quà đầy túi.",
   };
 
   // Thứ tự treo trên cây thông: [x, y] là tâm quả châu, trong khung 400×440. Hùm ở trên cùng.
@@ -594,8 +594,8 @@
     </svg>`;
 
   // Xe trượt: tuần lộc #1 dẫn đầu (bên phải ngoài cùng)
-  // tuần lộc đầu đàn đứng ngoài cùng bên phải (đi đầu), các bạn còn lại theo sau
-  const sleighOrder = TEAM.map((m, i) => ({ m, i })).sort((a, b) => (b.m.lead ? 1 : 0) - (a.m.lead ? 1 : 0));
+  // bạn có front: true đứng ngoài cùng bên phải (đi đầu), các bạn còn lại theo sau
+  const sleighOrder = TEAM.map((m, i) => ({ m, i })).sort((a, b) => (b.m.front ? 1 : 0) - (a.m.front ? 1 : 0));
   $("#deers").innerHTML = sleighOrder.reverse().map(({ m, i }) => `
     <span class="deer" style="--i:${i}">
       ${DEER_SVG}
@@ -657,9 +657,8 @@
 
   // Thẻ điểm danh
   $("#rail").innerHTML = TEAM.map((m, i) => `
-    <article class="card${m.lead ? " card--lead" : ""}" style="--c:${m.color}" data-i="${i}">
+    <article class="card" style="--c:${m.color}" data-i="${i}">
       <span class="card__no">0${i + 1} / 0${TEAM.length}</span>
-      ${m.lead ? `<span class="card__badge">${icon("crown")} Lead team</span>` : ""}
       <div class="card__face">
         <img src="${m.img}" alt="${m.full} (${m.nick}) đội mũ Noel, gắn sừng và mũi đỏ tuần lộc" decoding="async" />
         <button class="nose" type="button" style="left:${m.nose[0]}%;top:${m.nose[1]}%" aria-label="Bấm vào mũi của ${m.nick}"></button>
@@ -669,10 +668,11 @@
       <p class="card__wish">“${m.wish}”</p>
     </article>`).join("") + `
     <article class="card card--santa" style="--c:${SANTA.color}">
-      <button class="card__face" type="button" id="santaFace" aria-label="Bấm vào ông già Noel để nhận mưa quà">
-        <img src="${SANTA.img}" width="406" height="582" alt="Ông già Noel đội mũ đỏ, râu trắng" decoding="async" />
+      <span class="card__badge">${icon("crown")} Sếp lớn</span>
+      <button class="card__face" type="button" id="santaFace" aria-label="Bấm vào Sếp Minh để nhận mưa quà">
+        <img src="${SANTA.img}" width="406" height="582" alt="Sếp Minh hóa trang ông già Noel, đội mũ đỏ, râu trắng" decoding="async" />
       </button>
-      <h3 class="card__name">${SANTA.nick}</h3>
+      <h3 class="card__name">${SANTA.nick}<small>${SANTA.full}</small></h3>
       <p class="card__role">${SANTA.role}</p>
       <p class="card__wish">“${SANTA.wish}”</p>
     </article>`;
@@ -691,7 +691,7 @@
 
   // Mặt cả team ở thư & màn kết
   $("#paperFaces").innerHTML = `<img class="is-santa" src="${SANTA.img}" alt="" decoding="async" />` + TEAM.map((m, i) => `<img src="${m.img}" alt="" style="--i:${i}" decoding="async" />`).join("");
-  $("#finaleFaces").innerHTML = `<figure class="is-santa" style="--i:5;--c:${SANTA.color}"><img src="${SANTA.img}" alt="" decoding="async" /><figcaption>Ông Noel</figcaption></figure>` + TEAM.map((m, i) => `<figure style="--i:${i};--c:${m.color}"><img src="${m.img}" alt="" decoding="async" /><figcaption>${m.nick}</figcaption></figure>`).join("");
+  $("#finaleFaces").innerHTML = `<figure class="is-santa" style="--i:5;--c:${SANTA.color}"><img src="${SANTA.img}" alt="" decoding="async" /><figcaption>${SANTA.nick}</figcaption></figure>` + TEAM.map((m, i) => `<figure style="--i:${i};--c:${m.color}"><img src="${m.img}" alt="" decoding="async" /><figcaption>${m.nick}</figcaption></figure>`).join("");
 
   // Đèn cây thông: đèn trên dây + đèn rải trong tán + tia lấp lánh trên đồ treo.
   // Gom vào 4 lớp, mỗi lớp nháy một nhịp, để trình duyệt chỉ phải đổi độ mờ 4 lần thay vì cả trăm bóng.
